@@ -324,8 +324,8 @@ tbody tr:hover { background: var(--blue-50); }
     <div class="login-sub" id="loginSub">Sign in to your workspace</div>
 
     <div id="signInForm">
-      <div class="field"><label>Email or Local Username</label><input class="input" id="loginUser" value="admin" /></div>
-      <div class="field"><label>Password</label><input class="input" id="loginPass" type="password" value="admin123" /></div>
+      <div class="field"><label>Email or Local Username</label><input class="input" id="loginUser" autocomplete="username" placeholder="Enter username or email" /></div>
+      <div class="field"><label>Password</label><input class="input" id="loginPass" type="password" autocomplete="current-password" placeholder="Enter password" /></div>
       <button class="btn btn-primary btn-block btn-lg" onclick="login()">Sign In</button>
     </div>
 
