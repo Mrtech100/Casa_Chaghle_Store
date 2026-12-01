@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>NexusPOS — Retail & Wholesale</title>
+<title>Casa_Chaghle — Retail & Wholesale</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -320,7 +320,7 @@ tbody tr:hover { background: var(--blue-50); }
 <div class="login-screen" id="loginScreen">
   <div class="login-card">
     <div class="login-logo">N</div>
-    <div class="login-title">NexusPOS</div>
+    <div class="login-title">Casa_Chaghle</div>
     <div class="login-sub" id="loginSub">Sign in to your workspace</div>
 
     <div id="signInForm">
@@ -341,7 +341,7 @@ tbody tr:hover { background: var(--blue-50); }
   <aside class="sidebar">
     <div class="brand">
       <div class="brand-logo">N</div>
-      <div class="brand-text"><div class="brand-name">NexusPOS</div><div class="brand-tag">Retail & Wholesale</div></div>
+      <div class="brand-text"><div class="brand-name">Casa_Chaghle</div><div class="brand-tag">Retail & Wholesale</div></div>
     </div>
     <nav>
       <div class="nav-section">
@@ -734,12 +734,12 @@ window.dispatchEvent(new CustomEvent('firebase-ready'));
 <!-- MAIN APP -->
 <script>
 const DB = {
-  get(k, fb) { try { const v = localStorage.getItem('nexuspos_' + k); return v ? JSON.parse(v) : fb; } catch { return fb; } },
-  set(k, v) { localStorage.setItem('nexuspos_' + k, JSON.stringify(v)); }
+  get(k, fb) { try { const v = localStorage.getItem('Casa_Chaghle_' + k); return v ? JSON.parse(v) : fb; } catch { return fb; } },
+  set(k, v) { localStorage.setItem('Casa_Chaghle_' + k, JSON.stringify(v)); }
 };
 const toArr = v => Array.isArray(v) ? v : [];
 // Start this upgraded build with a clean local workspace (one-time migration).
-if (!localStorage.getItem('nexuspos_clean_build_20261201')) { Object.keys(localStorage).filter(k => k.startsWith('nexuspos_')).forEach(k => localStorage.removeItem(k)); localStorage.setItem('nexuspos_clean_build_20261201', '1'); window.NEXUSPOS_FRESH_INSTALL = true; }
+if (!localStorage.getItem('Casa_Chaghle_clean_build_20261201')) { Object.keys(localStorage).filter(k => k.startsWith('Casa_Chaghle_')).forEach(k => localStorage.removeItem(k)); localStorage.setItem('Casa_Chaghle_clean_build_20261201', '1'); window.Casa_Chaghle_FRESH_INSTALL = true; }
 
 const ALL_PERMISSIONS = [
   { key: 'pos', label: 'Point of Sale' }, { key: 'products', label: 'Products' },
@@ -2180,7 +2180,7 @@ function exportData() {
   const data = { users: state.users, products: state.products, customers: state.customers, suppliers: state.suppliers, receipts: state.receipts, expenses: state.expenses, debtHistory: state.debtHistory, settings: state.settings, exportedAt: new Date().toISOString() };
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
-  const a = document.createElement('a'); a.href = url; a.download = `nexuspos-export-${Date.now()}.json`; a.click();
+  const a = document.createElement('a'); a.href = url; a.download = `Casa_Chaghle-export-${Date.now()}.json`; a.click();
   URL.revokeObjectURL(url);
   toast('Data exported', 'success');
 }
@@ -2229,9 +2229,9 @@ document.addEventListener('keydown', (e) => {
 /* ============================================================
    INIT
    ============================================================ */
-window.addEventListener('firebase-ready', async () => { updateSyncBadge(); if (window.NEXUSPOS_FRESH_INSTALL && !localStorage.getItem('nexuspos_cloud_cleaned_20261201')) { await window.FB.clearWorkspace(); localStorage.setItem('nexuspos_cloud_cleaned_20261201','1'); window.NEXUSPOS_FRESH_INSTALL = false; } });
+window.addEventListener('firebase-ready', async () => { updateSyncBadge(); if (window.Casa_Chaghle_FRESH_INSTALL && !localStorage.getItem('Casa_Chaghle_cloud_cleaned_20261201')) { await window.FB.clearWorkspace(); localStorage.setItem('Casa_Chaghle_cloud_cleaned_20261201','1'); window.Casa_Chaghle_FRESH_INSTALL = false; } });
 setTimeout(updateSyncBadge, 1000);
-console.log('[NexusPOS] Ready. Edit-receipt functions are globals:', typeof openEditReceipt);
+console.log('[Casa_Chaghle] Ready. Edit-receipt functions are globals:', typeof openEditReceipt);
 </script>
 </body>
 </html>
