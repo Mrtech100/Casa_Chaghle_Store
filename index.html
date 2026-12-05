@@ -33,10 +33,7 @@ html, body { height: 100%; font-family: 'Inter', system-ui, sans-serif; backgrou
 ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 4px; }
 button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
 input, select, textarea { font-family: inherit; }
-
 .app { display: grid; grid-template-columns: var(--sidebar-w) 1fr; height: 100vh; }
-
-/* SIDEBAR */
 .sidebar { background: var(--sidebar-bg); border-right: 1px solid var(--sidebar-border); display: flex; flex-direction: column; padding: 20px 0; overflow-y: auto; }
 .brand { display: flex; align-items: center; gap: 12px; padding: 0 20px 24px; border-bottom: 1px solid var(--sidebar-border); margin-bottom: 16px; }
 .brand-logo { width: 40px; height: 40px; border-radius: 10px; background: linear-gradient(135deg, var(--blue-500), var(--violet)); display: grid; place-items: center; font-weight: 800; font-size: 18px; color: white; box-shadow: var(--shadow-glow); flex-shrink: 0; }
@@ -58,8 +55,6 @@ input, select, textarea { font-family: inherit; }
 .user-info { flex: 1; min-width: 0; }
 .user-name { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text-900); }
 .user-role { font-size: 11px; color: var(--text-500); text-transform: capitalize; }
-
-/* MAIN */
 .main { display: flex; flex-direction: column; overflow: hidden; background: var(--bg-app); }
 .topbar { height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 28px; border-bottom: 1px solid var(--border); background: white; flex-shrink: 0; }
 .page-title { font-size: 18px; font-weight: 700; letter-spacing: -.02em; color: var(--text-900); }
@@ -72,13 +67,11 @@ input, select, textarea { font-family: inherit; }
 .view { display: none; animation: fadeIn .35s ease; }
 .view.active { display: block; }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-
 .sync-badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 20px; font-size: 11.5px; font-weight: 700; }
 .sync-badge.online { background: var(--emerald-50); color: var(--emerald-700); }
 .sync-badge.offline { background: var(--amber-50); color: var(--amber-700); }
 .sync-badge::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: pulse 2s infinite; }
 @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
-
 .grid { display: grid; gap: 16px; }
 .grid-4 { grid-template-columns: repeat(4, 1fr); }
 .grid-3 { grid-template-columns: repeat(3, 1fr); }
@@ -96,7 +89,6 @@ input, select, textarea { font-family: inherit; }
 .stat-delta.neg { color: var(--rose-700); }
 .section-title { font-size: 15px; font-weight: 700; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; color: var(--text-900); }
 .section-title small { font-size: 12px; font-weight: 500; color: var(--text-500); }
-
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 18px; border-radius: 9px; font-size: 13.5px; font-weight: 600; transition: all var(--transition); border: 1px solid transparent; white-space: nowrap; }
 .btn-primary { background: linear-gradient(135deg, var(--blue-500), var(--blue-600)); color: white; box-shadow: 0 4px 12px rgba(59,130,246,.3); }
 .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(59,130,246,.4); }
@@ -111,7 +103,6 @@ input, select, textarea { font-family: inherit; }
 .btn-sm { padding: 6px 12px; font-size: 12px; }
 .btn-block { width: 100%; }
 .btn:disabled { opacity: .5; cursor: not-allowed; transform: none !important; }
-
 .input, .select, textarea { width: 100%; padding: 10px 14px; background: white; border: 1px solid var(--border); border-radius: 9px; color: var(--text-900); font-size: 13.5px; transition: all var(--transition); outline: none; }
 .input:focus, .select:focus, textarea:focus { border-color: var(--blue-500); box-shadow: 0 0 0 3px rgba(59,130,246,.15); }
 .input::placeholder { color: var(--text-400); }
@@ -120,7 +111,6 @@ input, select, textarea { font-family: inherit; }
 .search-wrap { position: relative; }
 .search-wrap .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-400); pointer-events: none; }
 .search-wrap .input { padding-left: 42px; }
-
 .table-wrap { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
 table { width: 100%; border-collapse: collapse; }
 th { text-align: left; padding: 14px 16px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--text-500); background: var(--bg-subtle); border-bottom: 1px solid var(--border); white-space: nowrap; }
@@ -139,7 +129,6 @@ tbody tr:hover { background: var(--blue-50); }
 .mono { font-family: 'JetBrains Mono', monospace; font-weight: 500; }
 .barcode-cell { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-500); font-weight: 600; }
 .barcode-cell.empty { color: var(--text-400); font-style: italic; font-weight: 500; }
-
 .pos-grid { display: grid; grid-template-columns: 1fr 420px; gap: 20px; height: calc(100vh - 64px - 48px); }
 .pos-products { display: flex; flex-direction: column; gap: 16px; overflow: hidden; }
 .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; overflow-y: auto; padding-right: 4px; padding-bottom: 8px; }
@@ -182,13 +171,11 @@ tbody tr:hover { background: var(--blue-50); }
 .mode-toggle { display: flex; background: var(--bg-subtle); border-radius: 9px; padding: 3px; gap: 2px; margin-bottom: 12px; border: 1px solid var(--border); }
 .mode-toggle button { flex: 1; padding: 7px; border-radius: 6px; font-size: 12px; font-weight: 700; color: var(--text-500); }
 .mode-toggle button.active { background: white; color: var(--blue-600); box-shadow: var(--shadow-sm); }
-
 .barcode-scan-wrap { position: relative; }
 .barcode-scan-wrap .scan-btn { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); padding: 6px 10px; background: var(--blue-50); color: var(--blue-600); border-radius: 6px; font-size: 11px; font-weight: 700; display: flex; align-items: center; gap: 4px; }
 .barcode-scan-wrap .scan-btn:hover { background: var(--blue-100); }
 .barcode-scan-wrap .input { padding-right: 90px; }
 .scan-active { box-shadow: 0 0 0 3px rgba(59,130,246,.25) !important; border-color: var(--blue-500) !important; }
-
 .modal-overlay { position: fixed; inset: 0; background: rgba(15,23,42,.35); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 20px; }
 .modal-overlay.active { display: flex; }
 .modal { background: white; border: 1px solid var(--border); border-radius: var(--radius-lg); width: 100%; max-width: 540px; max-height: 90vh; overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow-lg); }
@@ -199,7 +186,6 @@ tbody tr:hover { background: var(--blue-50); }
 .modal-close:hover { background: var(--bg-subtle); color: var(--text-900); }
 .modal-body { padding: 24px; overflow-y: auto; flex: 1; background: white; }
 .modal-footer { padding: 16px 24px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 10px; background: var(--bg-subtle); }
-
 .toast-container { position: fixed; top: 20px; right: 20px; z-index: 2000; display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
 .toast { background: white; border: 1px solid var(--border); border-left: 4px solid var(--blue-500); border-radius: 10px; padding: 12px 16px; min-width: 280px; display: flex; align-items: center; gap: 10px; box-shadow: var(--shadow-lg); pointer-events: auto; font-size: 13.5px; font-weight: 600; color: var(--text-900); }
 .toast.success { border-left-color: var(--emerald); }
@@ -210,17 +196,12 @@ tbody tr:hover { background: var(--blue-50); }
 .toast.error .toast-icon { color: var(--rose); }
 .toast.warn .toast-icon { color: var(--amber); }
 .toast.info .toast-icon { color: var(--blue-500); }
-
 .login-screen { position: fixed; inset: 0; display: grid; place-items: center; background: radial-gradient(circle at 30% 30%, #e0eaff 0%, var(--bg-app) 60%); z-index: 3000; padding: 20px; }
 .login-card { background: white; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 40px; width: 100%; max-width: 420px; box-shadow: var(--shadow-lg); }
 .login-logo { width: 60px; height: 60px; border-radius: 14px; background: linear-gradient(135deg, var(--blue-500), var(--violet)); display: grid; place-items: center; font-weight: 800; font-size: 26px; color: white; margin: 0 auto 20px; box-shadow: var(--shadow-glow); }
 .login-title { font-size: 22px; font-weight: 800; text-align: center; letter-spacing: -.03em; margin-bottom: 6px; color: var(--text-900); }
 .login-sub { font-size: 13px; color: var(--text-500); text-align: center; margin-bottom: 28px; }
 .login-hint { font-size: 11.5px; color: var(--text-500); text-align: center; margin-top: 20px; padding: 10px; background: var(--bg-subtle); border-radius: 8px; line-height: 1.6; }
-.login-tabs { display: flex; background: var(--bg-subtle); border-radius: 9px; padding: 3px; gap: 2px; margin-bottom: 20px; border: 1px solid var(--border); }
-.login-tabs button { flex: 1; padding: 8px; border-radius: 6px; font-size: 12.5px; font-weight: 700; color: var(--text-500); }
-.login-tabs button.active { background: white; color: var(--blue-600); box-shadow: var(--shadow-sm); }
-
 .chart-card { padding: 20px; }
 .chart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
 .chart-legend { display: flex; gap: 16px; font-size: 12px; color: var(--text-500); }
@@ -231,7 +212,6 @@ tbody tr:hover { background: var(--blue-50); }
 .bar { width: 100%; border-radius: 6px 6px 0 0; background: linear-gradient(180deg, var(--blue-400), var(--blue-600)); min-height: 4px; }
 .bar-label { font-size: 11px; color: var(--text-500); font-weight: 700; }
 .bar-value { font-size: 10px; color: var(--text-700); font-weight: 700; font-family: 'JetBrains Mono', monospace; }
-
 .receipt { background: white; color: var(--text-900); padding: 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; border-radius: 8px; border: 1px solid var(--border); max-height: 60vh; overflow-y: auto; }
 .receipt h3 { text-align: center; font-size: 15px; margin-bottom: 4px; color: var(--text-900); }
 .receipt .r-sub { text-align: center; font-size: 10px; color: var(--text-500); margin-bottom: 12px; }
@@ -244,14 +224,12 @@ tbody tr:hover { background: var(--blue-50); }
 .receipt .currency-summary { background: var(--bg-subtle); padding: 10px; border-radius: 8px; margin: 10px 0; }
 .receipt .currency-summary .cs-row { display: flex; justify-content: space-between; padding: 3px 0; font-size: 11px; }
 .receipt .currency-summary .cs-row.total { font-weight: 800; font-size: 13px; color: var(--text-900); border-top: 1px dashed var(--border-strong); padding-top: 6px; margin-top: 4px; }
-
 .edit-line { display: grid; grid-template-columns: 1fr 70px 80px 80px 32px; gap: 8px; align-items: center; padding: 10px; background: var(--bg-subtle); border-radius: 9px; margin-bottom: 6px; border: 1px solid var(--border); }
 .edit-line .el-name { font-weight: 700; font-size: 13px; color: var(--text-900); }
 .edit-line .el-sku { font-size: 11px; color: var(--text-500); font-family: 'JetBrains Mono', monospace; }
 .edit-line input { padding: 6px 8px; font-size: 12px; border: 1px solid var(--border); border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-weight: 700; text-align: right; background: white; color: var(--text-900); }
 .edit-line input:focus { outline: none; border-color: var(--blue-500); box-shadow: 0 0 0 2px rgba(59,130,246,.15); }
 .edit-line .el-total { font-family: 'JetBrains Mono', monospace; font-weight: 800; color: var(--blue-600); text-align: right; }
-
 .debt-grid { display: grid; grid-template-columns: 1fr 380px; gap: 20px; }
 .debt-summary { background: linear-gradient(135deg, var(--blue-500), var(--violet)); color: white; padding: 24px; border-radius: var(--radius-lg); box-shadow: var(--shadow-md); }
 .debt-summary .ds-label { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; opacity: .85; }
@@ -265,7 +243,6 @@ tbody tr:hover { background: var(--blue-50); }
 .debt-name { font-weight: 700; font-size: 14px; color: var(--text-900); }
 .debt-meta { font-size: 11.5px; color: var(--text-500); margin-top: 2px; }
 .debt-amount { font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 15px; color: var(--rose-700); }
-
 .user-access-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
 .access-card { background: white; border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
 .access-card:hover { border-color: var(--blue-100); box-shadow: var(--shadow-sm); }
@@ -276,7 +253,6 @@ tbody tr:hover { background: var(--blue-50); }
 .access-card .ac-perms { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
 .perm-chip { font-size: 10.5px; padding: 3px 8px; border-radius: 12px; background: var(--bg-subtle); color: var(--text-700); font-weight: 600; }
 .perm-chip.on { background: var(--blue-50); color: var(--blue-600); }
-
 .row { display: flex; align-items: center; gap: 10px; }
 .spacer { flex: 1; }
 .text-muted { color: var(--text-500); }
@@ -287,8 +263,6 @@ tbody tr:hover { background: var(--blue-50); }
 .empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 60px 20px; color: var(--text-400); text-align: center; gap: 12px; }
 .kbd { display: inline-block; padding: 2px 6px; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 4px; font-size: 10.5px; font-family: 'JetBrains Mono', monospace; color: var(--text-700); font-weight: 700; }
 .helper-text { font-size: 11px; color: var(--text-500); margin-top: 4px; line-height: 1.4; }
-
-/* Compact receipts list and thermal printer layout */
 #view-receipts th, #view-receipts td { padding: 7px 8px; font-size: 11px; }
 #view-receipts .btn-sm { padding: 4px 7px; font-size: 10px; }
 @media print {
@@ -319,16 +293,14 @@ tbody tr:hover { background: var(--blue-50); }
 <!-- LOGIN -->
 <div class="login-screen" id="loginScreen">
   <div class="login-card">
-    <div class="login-logo">N</div>
+    <div class="login-logo">C</div>
     <div class="login-title">Casa_Chaghle</div>
-    <div class="login-sub" id="loginSub">Sign in to your workspace</div>
-
+    <div class="login-sub">Sign in to your workspace</div>
     <div id="signInForm">
-      <div class="field"><label>Email or Local Username</label><input class="input" id="loginUser" autocomplete="username" placeholder="Enter username or email" /></div>
-      <div class="field"><label>Password</label><input class="input" id="loginPass" type="password" autocomplete="current-password" placeholder="Enter password" /></div>
+      <div class="field"><label>Username</label><input class="input" id="loginUser" autocomplete="username" placeholder="admin" /></div>
+      <div class="field"><label>Password</label><input class="input" id="loginPass" type="password" autocomplete="current-password" placeholder="admin123" /></div>
       <button class="btn btn-primary btn-block btn-lg" onclick="login()">Sign In</button>
     </div>
-
     <div class="login-hint">
       <div id="firebaseStatusLine">🔌 Firebase: initializing…</div>
       <div style="margin-top:6px" id="loginUserCount">1 user</div>
@@ -340,7 +312,7 @@ tbody tr:hover { background: var(--blue-50); }
 <div class="app" id="app" style="display:none">
   <aside class="sidebar">
     <div class="brand">
-      <div class="brand-logo">N</div>
+      <div class="brand-logo">C</div>
       <div class="brand-text"><div class="brand-name">Casa_Chaghle</div><div class="brand-tag">Retail & Wholesale</div></div>
     </div>
     <nav>
@@ -537,6 +509,10 @@ tbody tr:hover { background: var(--blue-50); }
         <div class="table-wrap">
           <table><thead><tr><th>SKU</th><th>Barcode</th><th>Product</th><th>Retail</th><th>Wholesale</th><th>Stock</th><th>Status</th><th>Actions</th></tr></thead><tbody id="productsTable"></tbody></table>
         </div>
+        <div class="card mt-4">
+          <div class="section-title">Stock Movement History <small>Latest 200 changes</small></div>
+          <div class="table-wrap"><table><thead><tr><th>Date & Time</th><th>Product</th><th>Quantity Change</th><th>Stock Before → After</th><th>Reason</th><th>Updated By</th></tr></thead><tbody id="stockHistoryTable"></tbody></table></div>
+        </div>
       </section>
 
       <!-- CUSTOMERS -->
@@ -635,7 +611,7 @@ tbody tr:hover { background: var(--blue-50); }
           </div>
           <div class="card">
             <div class="section-title">Receipt Details & Logo</div>
-            <div class="field"><label>Receipt / Store Name</label><input class="input" id="setReceiptName" placeholder="NEXUS POS" /></div>
+            <div class="field"><label>Receipt / Store Name</label><input class="input" id="setReceiptName" placeholder="Casa_Chaghle" /></div>
             <div class="field"><label>Receipt Subtitle</label><input class="input" id="setReceiptSubtitle" placeholder="Retail & Wholesale" /></div>
             <div class="field"><label>Phone / Address / Footer</label><textarea class="input" id="setReceiptFooter" rows="3" placeholder="Contact details or thank-you message"></textarea></div>
             <div class="field"><label>Logo (optional)</label><input class="input" id="setReceiptLogo" type="file" accept="image/*" onchange="loadReceiptLogo(event)" /><div class="helper-text">Upload a small PNG or JPG logo for printed receipts.</div><img id="receiptLogoPreview" style="display:none;max-width:120px;max-height:70px;margin-top:8px;object-fit:contain" /></div>
@@ -733,13 +709,61 @@ window.dispatchEvent(new CustomEvent('firebase-ready'));
 
 <!-- MAIN APP -->
 <script>
+// ============================================================
+// CLEAN BUILD — No seed data. Only default admin user remains.
+// ============================================================
 const DB = {
   get(k, fb) { try { const v = localStorage.getItem('Casa_Chaghle_' + k); return v ? JSON.parse(v) : fb; } catch { return fb; } },
-  set(k, v) { localStorage.setItem('Casa_Chaghle_' + k, JSON.stringify(v)); }
+  set(k, v) {
+    try { localStorage.setItem('Casa_Chaghle_' + k, JSON.stringify(v)); return true; }
+    catch (e) {
+      console.error('[Storage] Could not persist ' + k, e);
+      return false;
+    }
+  }
 };
+
+const UI_PAGE_LIMITS = { productGrid: 120, productsTable: 250, receiptsTable: 250, reportRows: 250 };
+let productSearchIndexSource = null;
+let productSearchIndex = [];
+let barcodeLookupSource = null;
+let barcodeLookup = new Map();
+function rebuildProductIndexes() {
+  productSearchIndexSource = state.products;
+  productSearchIndex = state.products.map(p => ({
+    product: p,
+    name: String(p.name || '').toLowerCase(),
+    sku: String(p.sku || '').toLowerCase(),
+    barcode: String(p.barcode || '').toLowerCase()
+  }));
+  barcodeLookupSource = state.products;
+  barcodeLookup = new Map();
+  state.products.forEach(p => { if (p.barcode) barcodeLookup.set(String(p.barcode).trim(), p); });
+}
+function getProductSearchIndex() {
+  if (productSearchIndexSource !== state.products) rebuildProductIndexes();
+  return productSearchIndex;
+}
+function getBarcodeLookup() {
+  if (barcodeLookupSource !== state.products) rebuildProductIndexes();
+  return barcodeLookup;
+}
+function productMatches(search) {
+  const q = String(search || '').trim().toLowerCase();
+  const index = getProductSearchIndex();
+  if (!q) return index.map(x => x.product);
+  return index.filter(x => x.name.includes(q) || x.sku.includes(q) || x.barcode.includes(q)).map(x => x.product);
+}
+function renderLimitNote(total, shown) {
+  return total > shown ? `<div class="text-sm text-muted" style="padding:10px;text-align:center">Showing ${shown.toLocaleString()} of ${total.toLocaleString()} matches. Refine your search to narrow results.</div>` : '';
+}
 const toArr = v => Array.isArray(v) ? v : [];
-// Start this upgraded build with a clean local workspace (one-time migration).
-if (!localStorage.getItem('Casa_Chaghle_clean_build_20261201')) { Object.keys(localStorage).filter(k => k.startsWith('Casa_Chaghle_')).forEach(k => localStorage.removeItem(k)); localStorage.setItem('Casa_Chaghle_clean_build_20261201', '1'); window.Casa_Chaghle_FRESH_INSTALL = true; }
+
+// One-time clean workspace migration (removes any previous seed data)
+if (!localStorage.getItem('Casa_Chaghle_clean_build_v2')) {
+  Object.keys(localStorage).filter(k => k.startsWith('Casa_Chaghle_')).forEach(k => localStorage.removeItem(k));
+  localStorage.setItem('Casa_Chaghle_clean_build_v2', '1');
+}
 
 const ALL_PERMISSIONS = [
   { key: 'pos', label: 'Point of Sale' }, { key: 'products', label: 'Products' },
@@ -765,9 +789,18 @@ const state = {
   receipts: toArr(DB.get('receipts', [])),
   expenses: toArr(DB.get('expenses', [])),
   debtHistory: toArr(DB.get('debtHistory', [])),
+  stockHistory: toArr(DB.get('stockHistory', [])),
   cart: [],
   priceMode: 'retail',
-  settings: DB.get('settings', { rate: 90000, receiptName: 'NEXUS POS', receiptSubtitle: 'Retail & Wholesale', receiptFooter: 'Thank you!', receiptLogo: '', cashSessionStart: new Date().toISOString(), cashClosings: [] }),
+  settings: DB.get('settings', {
+    rate: 90000,
+    receiptName: 'Casa_Chaghle',
+    receiptSubtitle: 'Retail & Wholesale',
+    receiptFooter: 'Thank you for your business!',
+    receiptLogo: '',
+    cashSessionStart: new Date().toISOString(),
+    cashClosings: []
+  }),
   editingProductId: null
 };
 
@@ -778,14 +811,77 @@ state.users = state.users.map(u => ({
 }));
 state.products = state.products.map(p => ({ barcode: '', ...p }));
 if (!state.settings || typeof state.settings.rate !== 'number') state.settings = { rate: 90000 };
-state.settings = { receiptName: 'NEXUS POS', receiptSubtitle: 'Retail & Wholesale', receiptFooter: 'Thank you!', receiptLogo: '', cashSessionStart: new Date().toISOString(), cashClosings: [], ...state.settings };
+state.settings = {
+  receiptName: 'Casa_Chaghle', receiptSubtitle: 'Retail & Wholesale',
+  receiptFooter: 'Thank you for your business!', receiptLogo: '',
+  cashSessionStart: new Date().toISOString(), cashClosings: [], ...state.settings
+};
 if (!state.settings.cashSessionStart) state.settings.cashSessionStart = new Date().toISOString();
 
 function persist() {
   DB.set('users', state.users); DB.set('products', state.products);
   DB.set('customers', state.customers); DB.set('suppliers', state.suppliers);
   DB.set('receipts', state.receipts); DB.set('expenses', state.expenses);
-  DB.set('debtHistory', state.debtHistory); DB.set('settings', state.settings);
+  DB.set('debtHistory', state.debtHistory); DB.set('stockHistory', state.stockHistory); DB.set('settings', state.settings);
+}
+
+function recordStockMovement(product, change, reason, receiptId = null, beforeOverride = null) {
+  const qtyChange = Number(change) || 0;
+  if (!product || !qtyChange) return;
+  const after = Number(product.stock) || 0;
+  const before = beforeOverride == null ? after - qtyChange : Number(beforeOverride);
+  const movement = {
+    id: uid(), productId: product.id, productName: product.name,
+    change: qtyChange, before, after, reason, receiptId,
+    date: new Date().toISOString(), by: state.user?.name || 'System'
+  };
+  state.stockHistory.unshift(movement);
+  syncDoc('stockHistory', movement);
+}
+
+function stockQuantityMap(items) {
+  const map = new Map();
+  (items || []).forEach(item => {
+    if (!item.productId) return;
+    map.set(item.productId, (map.get(item.productId) || 0) + (Number(item.qty) || 0));
+  });
+  return map;
+}
+
+function applyReceiptStockChange(oldItems, newItems, receipt) {
+  const oldQty = stockQuantityMap(oldItems), newQty = stockQuantityMap(newItems);
+  const ids = new Set([...oldQty.keys(), ...newQty.keys()]);
+  const changes = [];
+  for (const id of ids) {
+    const product = state.products.find(p => p.id === id);
+    if (!product) continue;
+    const delta = (oldQty.get(id) || 0) - (newQty.get(id) || 0);
+    if (!delta) continue;
+    const before = Number(product.stock) || 0;
+    if (before + delta < 0) {
+      return { ok: false, message: `Not enough stock for ${product.name}. Available: ${before}, additional required: ${Math.abs(delta)}.` };
+    }
+    changes.push({ product, delta, before });
+  }
+  changes.forEach(({ product, delta, before }) => {
+    product.stock = before + delta;
+    recordStockMovement(product, delta, `Receipt ${receipt.number} edited`, receipt.id, before);
+    syncDoc('products', product);
+  });
+  return { ok: true };
+}
+
+function renderStockHistory() {
+  const tbody = document.getElementById('stockHistoryTable');
+  if (!tbody) return;
+  const rows = [...(state.stockHistory || [])].sort((a,b) => new Date(b.date) - new Date(a.date)).slice(0, 200);
+  tbody.innerHTML = rows.length ? rows.map(m => `
+    <tr><td>${new Date(m.date).toLocaleString()}</td>
+      <td><strong>${esc(m.productName || 'Unknown product')}</strong></td>
+      <td><span class="badge ${m.change > 0 ? 'badge-green' : 'badge-red'}">${m.change > 0 ? '+' : ''}${m.change}</span></td>
+      <td>${m.before ?? '—'} → ${m.after ?? '—'}</td>
+      <td>${esc(m.reason || '')}</td><td>${esc(m.by || 'System')}</td></tr>`).join('')
+    : '<tr><td colspan="6"><div class="empty-state">No stock movements recorded yet</div></td></tr>';
 }
 
 function fbReady() { return window.FB && window.FB.ready; }
@@ -815,6 +911,7 @@ function applyRemote(key, docs) {
   const byId = new Map(local.map(x => [x.id, x]));
   docs.forEach(d => { if (d.id) byId.set(d.id, { ...(byId.get(d.id) || {}), ...d, id: d.id }); });
   state[key] = Array.from(byId.values());
+  if (key === 'products') rebuildProductIndexes();
   DB.set(key, state[key]);
   refreshUIFor(key);
 }
@@ -826,12 +923,13 @@ function refreshUIFor(key) {
   if (key === 'receipts') { renderReceipts(); renderReports(); refreshDashboard(); }
   if (key === 'expenses') renderExpenses();
   if (key === 'debtHistory') { renderDebts(); updateDebtBadge(); }
+  if (key === 'stockHistory') renderStockHistory();
   if (key === 'users') { renderUsers(); updateLoginUserCount(); }
 }
 
 function startFirebaseSync() {
   if (!fbReady()) { updateSyncBadge(); return; }
-  [['products','products'],['customers','customers'],['suppliers','suppliers'],['receipts','receipts'],['expenses','expenses'],['debtHistory','debtHistory'],['users','users']]
+  [['products','products'],['customers','customers'],['suppliers','suppliers'],['receipts','receipts'],['expenses','expenses'],['debtHistory','debtHistory'],['stockHistory','stockHistory'],['users','users']]
     .forEach(([coll, key]) => window.FB.subscribe(coll, docs => applyRemote(key, docs)));
   updateSyncBadge();
 }
@@ -845,6 +943,7 @@ function forceSync() {
   state.receipts.forEach(r => syncDoc('receipts', r));
   state.expenses.forEach(e => syncDoc('expenses', e));
   state.debtHistory.forEach(d => syncDoc('debtHistory', d));
+  state.stockHistory.forEach(m => syncDoc('stockHistory', m));
   state.users.forEach(u => syncDoc('users', u));
   window.FB.save('settings', 'main', state.settings);
   toast('Sync pushed to cloud', 'success');
@@ -856,7 +955,7 @@ const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 
 const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 function hasPerm(perm) { return state.user && state.user.permissions && state.user.permissions.includes(perm); }
-function findByBarcode(code) { const c = String(code || '').trim(); return c ? state.products.find(p => p.barcode && p.barcode === c) || null : null; }
+function findByBarcode(code) { const c = String(code || '').trim(); return c ? (getBarcodeLookup().get(c) || null) : null; }
 function barcodeExists(b, excl = null) { const c = String(b || '').trim(); return c ? state.products.some(p => p.barcode === c && p.id !== excl) : false; }
 function generateBarcode() {
   let code = '629';
@@ -880,14 +979,6 @@ function toast(msg, type = 'info') {
   setTimeout(() => { el.style.opacity = '0'; el.style.transform = 'translateX(20px)'; setTimeout(() => el.remove(), 300); }, 3000);
 }
 
-function switchAuthTab(tab) {
-  if (!document.getElementById('tabSignIn')) return;
-  document.getElementById('tabSignIn').classList.toggle('active', tab === 'signin');
-  document.getElementById('tabSignUp').classList.toggle('active', tab === 'signup');
-  document.getElementById('signInForm').style.display = tab === 'signin' ? 'block' : 'none';
-  document.getElementById('signUpForm').style.display = tab === 'signup' ? 'block' : 'none';
-  document.getElementById('loginSub').textContent = tab === 'signin' ? 'Sign in to your workspace' : 'Create your account';
-}
 function updateLoginUserCount() {
   const el = document.getElementById('loginUserCount');
   if (el) el.textContent = state.users.length + ' user' + (state.users.length !== 1 ? 's' : '') + ' registered';
@@ -897,18 +988,7 @@ updateLoginUserCount();
 async function login() {
   const u = document.getElementById('loginUser').value.trim();
   const p = document.getElementById('loginPass').value;
-  let user = state.users.find(x => (x.username === u || x.email === u) && x.password === p);
-  if (!user && fbReady() && u.includes('@')) {
-    try {
-      const cred = await window.FB.signIn(u, p);
-      const email = cred.user.email;
-      user = state.users.find(x => x.email === email);
-      if (!user) {
-        user = { id: cred.user.uid, username: email.split('@')[0], email, password: '(firebase)', name: cred.user.displayName || email.split('@')[0], role: 'cashier', permissions: ROLE_DEFAULTS.cashier, active: true };
-        state.users.push(user); persist(); syncDoc('users', user);
-      }
-    } catch (err) { console.warn('[Auth]', err.code || err.message); }
-  }
+  const user = state.users.find(x => (x.username === u || x.email === u) && x.password === p);
   if (!user) return toast('Invalid credentials', 'error');
   if (!user.active) return toast('Account deactivated', 'error');
   state.user = user;
@@ -922,26 +1002,6 @@ async function login() {
   refreshAll();
   showView('dashboard');
   startFirebaseSync();
-}
-
-async function register() {
-  const name = document.getElementById('regName').value.trim();
-  const email = document.getElementById('regEmail').value.trim();
-  const password = document.getElementById('regPass').value;
-  if (!name || !email || !password) return toast('All fields required', 'error');
-  if (password.length < 6) return toast('Password must be 6+ chars', 'error');
-  let newId = uid();
-  if (fbReady()) {
-    try { const cred = await window.FB.signUp(email, password, name); newId = cred.user.uid; toast('Firebase account created', 'success'); }
-    catch (err) { if (err.code === 'auth/email-already-in-use') return toast('Email already registered', 'error'); }
-  }
-  const newUser = { id: newId, username: email.split('@')[0], email, password, name, role: 'cashier', permissions: [...ROLE_DEFAULTS.cashier], active: true };
-  state.users.push(newUser); persist(); syncDoc('users', newUser);
-  updateLoginUserCount();
-  toast('Account created — sign in now', 'success');
-  switchAuthTab('signin');
-  document.getElementById('loginUser').value = email;
-  document.getElementById('loginPass').value = password;
 }
 
 async function logout() {
@@ -986,7 +1046,7 @@ function showView(view, btn) {
   if (view === 'dashboard') refreshDashboard();
   if (view === 'pos') { renderProductGrid(); renderCart(); setTimeout(() => document.getElementById('posSearch')?.focus(), 100); }
   if (view === 'receipts') renderReceipts();
-  if (view === 'products') renderProductsTable();
+  if (view === 'products') { renderProductsTable(); renderStockHistory(); }
   if (view === 'customers') renderCustomersTable();
   if (view === 'suppliers') renderSuppliersTable();
   if (view === 'debts') renderDebts();
@@ -994,10 +1054,21 @@ function showView(view, btn) {
   if (view === 'expenses') renderExpenses();
   if (view === 'cashclosing') renderCashClosing();
   if (view === 'users') renderUsers();
-  if (view === 'settings') { document.getElementById('setRate').value = state.settings.rate; document.getElementById('setReceiptName').value = state.settings.receiptName || ''; document.getElementById('setReceiptSubtitle').value = state.settings.receiptSubtitle || ''; document.getElementById('setReceiptFooter').value = state.settings.receiptFooter || ''; const im=document.getElementById('receiptLogoPreview'); if(state.settings.receiptLogo){im.src=state.settings.receiptLogo;im.style.display='block';} updateSyncBadge(); }
+  if (view === 'settings') {
+    document.getElementById('setRate').value = state.settings.rate;
+    document.getElementById('setReceiptName').value = state.settings.receiptName || '';
+    document.getElementById('setReceiptSubtitle').value = state.settings.receiptSubtitle || '';
+    document.getElementById('setReceiptFooter').value = state.settings.receiptFooter || '';
+    const im = document.getElementById('receiptLogoPreview');
+    if (state.settings.receiptLogo) { im.src = state.settings.receiptLogo; im.style.display = 'block'; }
+    updateSyncBadge();
+  }
 }
 
-function refreshAll() { refreshDashboard(); renderProductGrid(); renderCart(); updateDebtBadge(); }
+function refreshAll() {
+  refreshDashboard(); renderProductGrid(); renderCart();
+  renderProductsTable(); renderStockHistory(); updateDebtBadge();
+}
 
 function refreshDashboard() {
   const today = new Date().toDateString();
@@ -1080,7 +1151,8 @@ function handlePosSearchKey(e) {
     if (product.stock <= 0) return toast(`"${product.name}" out of stock`, 'warn');
     addToCart(product.id); input.value = ''; renderProductGrid(); toast(`Added: ${product.name}`, 'success'); return;
   }
-  const matches = state.products.filter(p => p.name.toLowerCase().includes(code.toLowerCase()) || p.sku.toLowerCase() === code.toLowerCase());
+  const q = code.toLowerCase();
+  const matches = productMatches(q).filter(p => String(p.sku || '').toLowerCase() === q || String(p.name || '').toLowerCase().includes(q));
   if (matches.length === 1) { addToCart(matches[0].id); input.value = ''; renderProductGrid(); toast(`Added: ${matches[0].name}`, 'success'); }
   else if (matches.length === 0) toast(`No product with "${code}"`, 'error');
   else toast(`${matches.length} matches — pick from grid`, 'info');
@@ -1088,10 +1160,11 @@ function handlePosSearchKey(e) {
 
 function renderProductGrid() {
   const search = (document.getElementById('posSearch')?.value || '').toLowerCase();
-  const filtered = state.products.filter(p => p.name.toLowerCase().includes(search) || p.sku.toLowerCase().includes(search) || (p.barcode && p.barcode.includes(search)));
+  const filtered = productMatches(search);
   const grid = document.getElementById('productGrid');
-  if (!filtered.length) { grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1">No products found</div>'; return; }
-  grid.innerHTML = filtered.map(p => {
+  if (!filtered.length) { grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1">No products found — add products first</div>'; return; }
+  const visible = filtered.slice(0, UI_PAGE_LIMITS.productGrid);
+  grid.innerHTML = visible.map(p => {
     const price = state.priceMode === 'wholesale' ? p.wholesale : p.retail;
     const out = p.stock === 0;
     const stockClass = out ? 'out' : (p.stock <= p.lowStock ? 'low' : '');
@@ -1103,7 +1176,7 @@ function renderProductGrid() {
         <div class="pc-price">${fmtUSD(price)}</div>
         <div class="pc-stock ${stockClass}">${out ? 'Out of stock' : p.stock + ' in stock'}</div>
       </div>`;
-  }).join('');
+  }).join('') + renderLimitNote(filtered.length, visible.length);
 }
 
 function addToCart(productId) {
@@ -1173,9 +1246,21 @@ function renderCart() {
   document.getElementById('checkoutBtn').disabled = !state.cart.length;
 }
 
-/* ============================================================
-   CHECKOUT
-   ============================================================ */
+// ========== MODAL ==========
+function openModal(title, body, footer, wide = false) {
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalBody').innerHTML = body;
+  document.getElementById('modalFooter').innerHTML = footer || '';
+  document.getElementById('modal').className = 'modal' + (wide ? ' wide' : '');
+  document.getElementById('modalOverlay').classList.add('active');
+}
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('active');
+  window._editReceiptId = null;
+  window._editItems = [];
+}
+
+// ========== CHECKOUT ==========
 function openCheckout() {
   const subtotal = state.cart.reduce((s, x) => s + x.price * x.qty, 0);
   const rate = state.settings.rate;
@@ -1193,7 +1278,7 @@ function openCheckout() {
         <label>Amount Tendered (USD)</label>
         <div class="row" style="gap:8px">
           <input class="input mono" id="coCashUSD" type="number" step="0.01" min="0" placeholder="0.00" oninput="updateChangeDisplay()" style="flex:1;font-weight:700;font-size:15px" />
-          <button class="btn btn-secondary" id="quickTenderBtn" onclick="quickTender()" title="Fill exact amount (Space)" style="padding:10px 14px">Quick <span class="kbd">Space</span></button>
+          <button class="btn btn-secondary" id="quickTenderBtn" onclick="quickTender()" title="Fill exact amount">Quick <span class="kbd">Space</span></button>
         </div>
       </div>
       <div id="coChangeBox" style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--bg-subtle);padding:8px 12px;border-radius:8px;border:1px dashed var(--border-strong)">
@@ -1211,7 +1296,7 @@ function openCheckout() {
         <label>Customer Name *</label>
         <select class="select" id="coCustomer" onchange="onCustomerSelect()">
           <option value="">— Select existing customer —</option>
-          ${state.customers.filter(c => c.active && c.id !== 'c1').map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('')}
+          ${state.customers.filter(c => c.active).map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('')}
           <option value="__new__">+ New customer</option>
         </select>
       </div>
@@ -1229,7 +1314,7 @@ function openCheckout() {
     </div>
   `, `
     <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
-    <button class="btn btn-success btn-lg" onclick="completeSale()" title="Press Enter">Complete Sale <span class="kbd">Enter</span></button>
+    <button class="btn btn-success btn-lg" onclick="completeSale()">Complete Sale <span class="kbd">Enter</span></button>
   `);
   setTimeout(() => document.getElementById('coCashUSD')?.focus(), 150);
 }
@@ -1312,7 +1397,12 @@ function completeSale() {
   };
   state.cart.forEach(item => {
     const p = state.products.find(x => x.id === item.productId);
-    if (p) { p.stock -= item.qty; syncDoc('products', p); }
+    if (p) {
+      const before = Number(p.stock) || 0;
+      p.stock -= item.qty;
+      recordStockMovement(p, -item.qty, `Sale ${receipt.number}`, receipt.id, before);
+      syncDoc('products', p);
+    }
   });
   if (payment === 'debt' && customerId) {
     const c = state.customers.find(x => x.id === customerId);
@@ -1325,42 +1415,145 @@ function completeSale() {
   closeModal(); showReceipt(receipt); toast('Sale completed', 'success');
 }
 
-/* ============================================================
-   EDIT RECEIPT
-   ============================================================ */
+// ========== RECEIPT DISPLAY ==========
+function showReceipt(receipt) {
+  const s = state.settings;
+  const itemsHtml = receipt.items.map(i => `
+    <div class="r-line">
+      <div style="flex:1">
+        <div>${esc(i.name)}</div>
+        <div style="font-size:10px;color:var(--text-500)">${i.qty} × ${fmtUSD(i.price)}</div>
+      </div>
+      <div class="r-dual">
+        <div class="usd">${fmtUSD(i.qty * i.price)}</div>
+        <div class="lbp">${fmtLBP(i.qty * i.price * receipt.rate)}</div>
+      </div>
+    </div>`).join('');
+  openModal('Receipt — ' + receipt.number, `
+    <div class="receipt" id="receiptPrint">
+      <h3>${esc(s.receiptName || 'Casa_Chaghle')}</h3>
+      <div class="r-sub">${esc(s.receiptSubtitle || '')}</div>
+      ${s.receiptLogo ? `<div style="text-align:center;margin-bottom:8px"><img src="${s.receiptLogo}" style="max-width:100px;max-height:50px;object-fit:contain" /></div>` : ''}
+      <div class="r-divider"></div>
+      <div class="r-line"><span>Receipt #</span><span>${esc(receipt.number)}</span></div>
+      <div class="r-line"><span>Date</span><span>${new Date(receipt.date).toLocaleString()}</span></div>
+      <div class="r-line"><span>Cashier</span><span>${esc(receipt.cashier)}</span></div>
+      <div class="r-line"><span>Customer</span><span>${esc(receipt.customerName || 'Walk-in')}</span></div>
+      <div class="r-line"><span>Mode</span><span>${receipt.mode === 'wholesale' ? 'Wholesale' : 'Retail'}</span></div>
+      <div class="r-divider"></div>
+      ${itemsHtml}
+      <div class="r-divider"></div>
+      <div class="currency-summary">
+        <div class="cs-row"><span>Subtotal USD</span><span>${fmtUSD(receipt.total)}</span></div>
+        <div class="cs-row"><span>Subtotal LBP</span><span>${fmtLBP(receipt.totalLBP)}</span></div>
+        <div class="cs-row"><span>Rate</span><span>${Number(receipt.rate).toLocaleString()} LBP/USD</span></div>
+        <div class="cs-row total"><span>Total USD</span><span>${fmtUSD(receipt.total)}</span></div>
+        ${receipt.payment === 'cash' && receipt.cashUSD != null ? `
+          <div class="cs-row"><span>Cash Tendered</span><span>${fmtUSD(receipt.cashUSD)}</span></div>
+          <div class="cs-row"><span>Change USD</span><span>${fmtUSD(receipt.changeUSD || 0)}</span></div>
+          <div class="cs-row"><span>Change LBP</span><span>${fmtLBP(receipt.changeLBP || 0)}</span></div>` : ''}
+      </div>
+      <div class="r-line"><span>Payment</span><span>${receipt.payment === 'debt' ? 'Debt' : 'Cash'}</span></div>
+      ${receipt.note ? `<div class="r-meta">Note: ${esc(receipt.note)}</div>` : ''}
+      <div class="r-meta">${esc(s.receiptFooter || '')}</div>
+    </div>
+  `, `
+    <button class="btn btn-secondary" onclick="closeModal()">Close</button>
+    <button class="btn btn-primary" onclick="window.print()">Print</button>
+  `);
+}
+
+// ========== DELETE RECEIPT ==========
+function deleteReceipt(receiptId) {
+  const r = state.receipts.find(x => x.id === receiptId);
+  if (!r) return toast('Receipt not found', 'error');
+  if (r.status === 'cancelled') return toast('Receipt already cancelled', 'warn');
+  openModal('Delete Receipt — ' + r.number, `
+    <div style="background:var(--rose-50);padding:16px;border-radius:10px;margin-bottom:16px;border:1px solid var(--rose);">
+      <div style="font-weight:800;color:var(--rose-700);margin-bottom:8px;">⚠ Permanent Deletion</div>
+      <div class="text-sm" style="color:var(--text-700);line-height:1.6">
+        This will <strong>permanently remove</strong> the receipt, restore stock quantities, 
+        reverse any debt charges, and update all reports.
+      </div>
+    </div>
+    <div style="background:var(--bg-subtle);padding:14px;border-radius:9px;margin-bottom:12px;">
+      <div class="row" style="justify-content:space-between;margin-bottom:4px;"><span class="text-sm text-muted">Receipt #</span><span class="mono" style="font-weight:700">${esc(r.number)}</span></div>
+      <div class="row" style="justify-content:space-between;margin-bottom:4px;"><span class="text-sm text-muted">Customer</span><span>${esc(r.customerName || 'Walk-in')}</span></div>
+      <div class="row" style="justify-content:space-between;border-top:1px dashed var(--border-strong);padding-top:8px;margin-top:4px;"><span style="font-weight:700">Total</span><span class="mono" style="font-weight:800;color:var(--rose-700)">${fmtUSD(r.total)}</span></div>
+    </div>
+    <div class="field">
+      <label>Reason for deletion <span style="color:var(--rose-700)">*</span></label>
+      <input class="input" id="delReceiptReason" placeholder="e.g. Customer cancelled, error in sale..." />
+    </div>
+  `, `
+    <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+    <button class="btn btn-danger" onclick="confirmDeleteReceipt('${receiptId}')">Delete Receipt</button>
+  `);
+  setTimeout(() => document.getElementById('delReceiptReason')?.focus(), 150);
+}
+
+function confirmDeleteReceipt(receiptId) {
+  const reason = document.getElementById('delReceiptReason')?.value.trim();
+  if (!reason) return toast('Please enter a reason for deletion', 'error');
+  const r = state.receipts.find(x => x.id === receiptId);
+  if (!r) return toast('Receipt not found', 'error');
+  r.items.forEach(item => {
+    const product = state.products.find(p => p.id === item.productId);
+    if (product) {
+      const before = Number(product.stock) || 0;
+      product.stock = before + Number(item.qty);
+      recordStockMovement(product, Number(item.qty), `Receipt ${r.number} deleted`, r.id, before);
+      syncDoc('products', product);
+    }
+  });
+  if (r.payment === 'debt' && r.customerId) {
+    const customer = state.customers.find(c => c.id === r.customerId);
+    if (customer) {
+      customer.balance = Math.max(0, (customer.balance || 0) - r.total);
+      syncDoc('customers', customer);
+    }
+    const reversalEntry = {
+      id: uid(), customerId: r.customerId, customerName: r.customerName,
+      type: 'payment', amount: r.total, note: `Receipt ${r.number} deleted — reversal`,
+      date: new Date().toISOString(), receiptId: r.id
+    };
+    state.debtHistory.push(reversalEntry); syncDoc('debtHistory', reversalEntry);
+  }
+  state.receipts = state.receipts.filter(x => x.id !== receiptId);
+  persist();
+  if (fbReady()) window.FB.remove('receipts', receiptId);
+  renderReceipts(); renderReports(); refreshDashboard();
+  renderProductsTable(); renderProductGrid(); renderStockHistory();
+  renderDebts(); updateDebtBadge(); closeModal();
+  toast(`Receipt ${r.number} deleted — stock, debts, and reports updated`, 'success');
+}
+
+// ========== EDIT RECEIPT ==========
 window._editReceiptId = null;
 window._editItems = [];
 window._editMeta = { customerName: 'Walk-in', payment: 'cash', mode: 'retail' };
 
 function openEditReceipt(receiptId) {
-  console.log('[openEditReceipt] id =', receiptId);
   const r = state.receipts.find(x => x.id === receiptId);
-  if (!r) { console.error('[openEditReceipt] not found'); return toast('Receipt not found', 'error'); }
+  if (!r) return toast('Receipt not found', 'error');
   if (r.status === 'cancelled') return toast('Cannot edit cancelled receipt', 'warn');
-
   window._editReceiptId = receiptId;
   window._editItems = r.items.map(i => {
     const p = state.products.find(x => x.id === i.productId);
     return { productId: i.productId || null, name: i.name, sku: p ? p.sku : '—', qty: i.qty, price: i.price };
   });
-  window._editMeta = {
-    customerName: r.customerName || 'Walk-in',
-    payment: r.payment,
-    mode: r.mode
-  };
+  window._editMeta = { customerName: r.customerName || 'Walk-in', payment: r.payment, mode: r.mode };
   renderEditReceiptModal();
 }
 
 function renderEditReceiptModal() {
   const r = state.receipts.find(x => x.id === window._editReceiptId);
   if (!r) return;
-
   if (document.getElementById('erCustomer')) {
     window._editMeta.customerName = document.getElementById('erCustomer').value;
     window._editMeta.payment = document.getElementById('erPayment').value;
     window._editMeta.mode = document.getElementById('erMode').value;
   }
-
   const linesHtml = window._editItems.map((item, idx) => `
     <div class="edit-line" data-idx="${idx}">
       <div>
@@ -1373,7 +1566,6 @@ function renderEditReceiptModal() {
       <button type="button" class="btn btn-ghost btn-sm" style="color:var(--rose-700);padding:4px 6px" data-remove-idx="${idx}">✕</button>
     </div>
   `).join('');
-
   openModal('Edit Receipt — ' + r.number, `
     <div class="grid grid-2" style="margin-bottom:12px">
       <div class="field" style="margin-bottom:0">
@@ -1418,18 +1610,14 @@ function renderEditReceiptModal() {
     <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
     <button class="btn btn-primary" id="erSaveBtn">Save Changes</button>
   `, true);
-
   document.querySelectorAll('#erLines .er-qty, #erLines .er-price').forEach(inp => {
     inp.addEventListener('input', recalcEditReceipt);
   });
   document.querySelectorAll('#erLines [data-remove-idx]').forEach(btn => {
     btn.addEventListener('click', () => removeEditLine(parseInt(btn.dataset.removeIdx)));
   });
-  const addBtn = document.getElementById('erAddBtn');
-  if (addBtn) addBtn.addEventListener('click', addProductToEditReceipt);
-  const saveBtn = document.getElementById('erSaveBtn');
-  if (saveBtn) saveBtn.addEventListener('click', saveEditedReceipt);
-
+  document.getElementById('erAddBtn')?.addEventListener('click', addProductToEditReceipt);
+  document.getElementById('erSaveBtn')?.addEventListener('click', saveEditedReceipt);
   recalcEditReceipt();
 }
 
@@ -1437,25 +1625,21 @@ function recalcEditReceipt() {
   let subtotal = 0;
   const lines = document.querySelectorAll('#erLines .edit-line');
   lines.forEach((line, idx) => {
-    const qtyInp = line.querySelector('.er-qty');
-    const priceInp = line.querySelector('.er-price');
-    if (!qtyInp || !priceInp) return;
-    const qty = parseFloat(qtyInp.value) || 0;
-    const price = parseFloat(priceInp.value) || 0;
+    const qty = parseFloat(line.querySelector('.er-qty').value) || 0;
+    const price = parseFloat(line.querySelector('.er-price').value) || 0;
+    window._editItems[idx].qty = qty;
+    window._editItems[idx].price = price;
     const total = qty * price;
-    const totalEl = line.querySelector('.el-total');
-    if (totalEl) totalEl.textContent = fmtUSD(total);
     subtotal += total;
-    if (window._editItems[idx]) {
-      window._editItems[idx].qty = qty;
-      window._editItems[idx].price = price;
-    }
+    document.getElementById('erTotal-' + idx).textContent = fmtUSD(total);
   });
-  const rate = state.settings.rate;
-  const usdEl = document.getElementById('erTotalUSD');
-  const lbpEl = document.getElementById('erTotalLBP');
-  if (usdEl) usdEl.textContent = fmtUSD(subtotal);
-  if (lbpEl) lbpEl.textContent = fmtLBP(subtotal * rate);
+  document.getElementById('erTotalUSD').textContent = fmtUSD(subtotal);
+  document.getElementById('erTotalLBP').textContent = fmtLBP(subtotal * state.settings.rate);
+}
+
+function removeEditLine(idx) {
+  window._editItems.splice(idx, 1);
+  renderEditReceiptModal();
 }
 
 function addProductToEditReceipt() {
@@ -1463,775 +1647,624 @@ function addProductToEditReceipt() {
   const pid = sel.value;
   if (!pid) return toast('Select a product first', 'warn');
   const p = state.products.find(x => x.id === pid);
-  if (!p) return toast('Product not found', 'error');
-  const mode = document.getElementById('erMode').value;
-  const price = mode === 'wholesale' ? p.wholesale : p.retail;
-  window._editItems.push({ productId: p.id, name: p.name, sku: p.sku, qty: 1, price });
-  renderEditReceiptModal();
-}
-
-function removeEditLine(idx) {
-  if (window._editItems.length <= 1) return toast('Receipt must have at least one item', 'warn');
-  window._editItems.splice(idx, 1);
+  if (!p) return;
+  const price = window._editMeta.mode === 'wholesale' ? p.wholesale : p.retail;
+  const existing = window._editItems.find(i => i.productId === pid);
+  if (existing) existing.qty++;
+  else window._editItems.push({ productId: pid, name: p.name, sku: p.sku, qty: 1, price });
   renderEditReceiptModal();
 }
 
 function saveEditedReceipt() {
   const r = state.receipts.find(x => x.id === window._editReceiptId);
   if (!r) return toast('Receipt not found', 'error');
-  if (!window._editItems.length) return toast('Receipt must have at least one item', 'error');
-
-  recalcEditReceipt();
-  const items = window._editItems.map(i => ({
-    productId: i.productId, name: i.name, qty: i.qty, price: i.price, originalPrice: i.price, edited: false
-  }));
-
-  const subtotal = items.reduce((s, i) => s + i.qty * i.price, 0);
+  const stockResult = applyReceiptStockChange(r.items, window._editItems, r);
+  if (!stockResult.ok) return toast(stockResult.message, 'error');
+  const newTotal = window._editItems.reduce((s, i) => s + i.qty * i.price, 0);
   const rate = state.settings.rate;
-  const newPayment = document.getElementById('erPayment').value;
-  const newCustomerName = document.getElementById('erCustomer').value.trim() || 'Walk-in';
-  const newMode = document.getElementById('erMode').value;
   const oldTotal = r.total;
-  const oldPayment = r.payment;
-
-  if (oldPayment === 'debt' && r.customerId) {
-    const oldC = state.customers.find(x => x.id === r.customerId);
-    if (oldC) { oldC.balance = Math.max(0, (oldC.balance || 0) - oldTotal); syncDoc('customers', oldC); }
-    const rev = { id: uid(), customerId: r.customerId, customerName: r.customerName, type: 'payment', amount: oldTotal, note: `Receipt ${r.number} edited — reversal`, date: new Date().toISOString() };
-    state.debtHistory.push(rev); syncDoc('debtHistory', rev);
-  }
-
-  if (newPayment === 'debt') {
-    let cust = state.customers.find(x => x.name.toLowerCase() === newCustomerName.toLowerCase());
-    if (!cust) {
-      cust = { id: uid(), name: newCustomerName, phone: '', email: '', type: 'retail', balance: 0, creditLimit: 0, active: true };
-      state.customers.push(cust); syncDoc('customers', cust);
+  if (r.payment === 'debt' && r.customerId) {
+    const customer = state.customers.find(c => c.id === r.customerId);
+    if (customer) {
+      customer.balance = Math.max(0, (customer.balance || 0) - oldTotal + newTotal);
+      syncDoc('customers', customer);
     }
-    cust.balance = (cust.balance || 0) + subtotal; syncDoc('customers', cust);
-    r.customerId = cust.id; r.customerName = cust.name;
-    const charge = { id: uid(), customerId: cust.id, customerName: cust.name, type: 'charge', amount: subtotal, note: `Receipt ${r.number} edited — new amount`, date: new Date().toISOString(), receiptId: r.id };
-    state.debtHistory.push(charge); syncDoc('debtHistory', charge);
-  } else {
-    r.customerId = null; r.customerName = newCustomerName;
   }
-
-  r.items = items;
-  r.mode = newMode;
-  r.payment = newPayment;
-  r.subtotal = subtotal;
-  r.total = subtotal;
-  r.totalLBP = subtotal * rate;
-  r.rate = rate;
-  if (!r.versions) r.versions = [];
-  r.versions.push({ editedAt: new Date().toISOString(), editedBy: state.user.name, total: subtotal, totalLBP: subtotal * rate, items: items.map(i => ({ ...i })), note: 'Receipt edited' });
-
-  persist();
-  syncDoc('receipts', r);
-  renderReceipts();
-  renderReports();
-  refreshDashboard();
-  renderDebts();
-  updateDebtBadge();
-  closeModal();
-  toast('Receipt updated — reports & debts refreshed', 'success');
+  r.items = window._editItems.map(i => ({ ...i }));
+  r.total = newTotal; r.subtotal = newTotal; r.totalLBP = newTotal * rate; r.rate = rate;
+  r.customerName = window._editMeta.customerName;
+  r.payment = window._editMeta.payment;
+  r.mode = window._editMeta.mode;
+  r.versions = r.versions || [];
+  r.versions.push({
+    editedAt: new Date().toISOString(), editedBy: state.user.name,
+    total: newTotal, totalLBP: newTotal * rate, items: r.items.map(i => ({ ...i })), note: 'Edited'
+  });
+  persist(); syncDoc('receipts', r);
+  renderReceipts(); renderReports(); refreshDashboard();
+  renderProductsTable(); renderProductGrid(); renderStockHistory();
+  renderDebts(); updateDebtBadge(); closeModal();
+  toast('Receipt updated', 'success');
 }
 
-/* ============================================================
-   RECEIPTS TABLE
-   ============================================================ */
-function buildReceiptHTML(r) {
-  const rate = r.rate || state.settings.rate;
-  const lines = r.items.map(i => `
-    <div class="r-line"><span>${esc(i.name)} ×${i.qty}</span>
-      <div class="r-dual"><span class="usd">${fmtUSD(i.price * i.qty)}</span><span class="lbp">${fmtLBP(i.price * i.qty * rate)}</span></div>
-    </div>`).join('');
-  const totalLBP = r.totalLBP != null ? r.totalLBP : r.total * rate;
-  let cashBlock = '';
-  if (r.payment === 'cash' && r.cashUSD != null) {
-    const cUSD = r.changeUSD != null ? r.changeUSD : Math.max(0, r.cashUSD - r.total);
-    const cLBP = r.changeLBP != null ? r.changeLBP : cUSD * rate;
-    cashBlock = `<div class="currency-summary" style="margin-top:6px">
-      <div class="cs-row"><span>Cash Tendered (USD)</span><span>${fmtUSD(r.cashUSD)}</span></div>
-      <div class="cs-row" style="border-top:1px dashed var(--border-strong);padding-top:6px;margin-top:4px"><span>Change (USD)</span><span style="font-weight:800;color:var(--emerald-700)">${fmtUSD(cUSD)}</span></div>
-      <div class="cs-row"><span>Change (LBP)</span><span style="font-weight:800;color:var(--blue-600)">${fmtLBP(cLBP)}</span></div>
-    </div>`;
-  }
-  return `<div class="receipt">
-    ${state.settings.receiptLogo ? `<div style="text-align:center;margin-bottom:6px"><img src="${state.settings.receiptLogo}" style="max-width:130px;max-height:65px;object-fit:contain" /></div>` : ''}<h3>${esc(state.settings.receiptName || 'NEXUS POS')}</h3><div class="r-sub">${esc(state.settings.receiptSubtitle || '')}</div>
-    <div class="r-divider"></div>
-    <div class="r-line"><span>Date:</span><span>${new Date(r.date).toLocaleString()}</span></div>
-    <div class="r-line"><span>Receipt:</span><span>${r.number}</span></div>
-    <div class="r-line"><span>Cashier:</span><span>${esc(r.cashier)}</span></div>
-    <div class="r-line"><span>Customer:</span><span>${esc(r.customerName || 'Walk-in')}</span></div>
-    <div class="r-line"><span>Mode:</span><span>${r.mode}</span></div>
-    <div class="r-divider"></div>${lines}
-    <div class="r-divider"></div>
-    <div class="currency-summary">
-      <div class="cs-row"><span>Subtotal (USD)</span><span>${fmtUSD(r.total)}</span></div>
-      <div class="cs-row"><span>Subtotal (LBP)</span><span>${fmtLBP(totalLBP)}</span></div>
-      <div class="cs-row total"><span>TOTAL (USD)</span><span>${fmtUSD(r.total)}</span></div>
-      <div class="cs-row total"><span>TOTAL (LBP)</span><span>${fmtLBP(totalLBP)}</span></div>
-    </div>${cashBlock}
-    <div class="r-line"><span>Payment:</span><span>${r.payment === 'debt' ? 'DEBT' : 'CASH'}</span></div>
-    <div class="r-meta">Exchange rate: 1 USD = ${Number(rate).toLocaleString()} LBP<br>${esc(state.settings.receiptFooter || 'Thank you!').replace(/\n/g,'<br>')}</div>
-  </div>`;
-}
-
-function showReceipt(r) {
-  openModal('Receipt — ' + r.number, buildReceiptHTML(r), `
-    <button class="btn btn-secondary" onclick="closeModal()">Close</button>
-    <button class="btn btn-primary" onclick="window.print()">Thermal Print</button>
-  `);
-}
-
+// ========== RECEIPTS LIST ==========
 function renderReceipts() {
   const search = (document.getElementById('receiptSearch')?.value || '').toLowerCase();
-  const filtered = state.receipts
-    .filter(r => r.number.toLowerCase().includes(search) || (r.customerName || '').toLowerCase().includes(search))
-    .sort((a, b) => new Date(b.date) - new Date(a.date));
+  const filtered = [...state.receipts]
+    .sort((a, b) => new Date(b.date) - new Date(a.date))
+    .filter(r => !search || r.number.toLowerCase().includes(search) || (r.customerName || '').toLowerCase().includes(search));
+  const visible = filtered.slice(0, UI_PAGE_LIMITS.receiptsTable);
   const tbody = document.getElementById('receiptsTable');
-  if (!filtered.length) {
-    tbody.innerHTML = '<tr><td colspan="11"><div class="empty-state">No receipts found</div></td></tr>';
-    return;
-  }
-  tbody.innerHTML = filtered.map(r => {
-    const rate = r.rate || state.settings.rate;
-    const totalLBP = r.totalLBP != null ? r.totalLBP : r.total * rate;
-    return `
-      <tr>
-        <td class="mono" style="color:var(--blue-600);font-weight:700">${esc(r.number)}</td>
-        <td>${new Date(r.date).toLocaleString()}</td>
-        <td>${esc(r.cashier)}</td>
-        <td>${esc(r.customerName || 'Walk-in')}</td>
-        <td><span class="badge badge-${r.mode === 'wholesale' ? 'violet' : 'blue'}">${r.mode}</span></td>
-        <td>${r.items.reduce((s, i) => s + i.qty, 0)}</td>
-        <td class="mono" style="font-weight:800">${fmtUSD(r.total)}</td>
-        <td class="mono" style="font-weight:700;color:var(--text-500)">${fmtLBP(totalLBP)}</td>
-        <td><span class="badge badge-${r.payment === 'debt' ? 'amber' : 'green'}">${r.payment}</span></td>
-        <td><span class="badge badge-green">${r.status}</span></td>
-        <td style="white-space:nowrap">
-          <button class="btn btn-secondary btn-sm" data-action="view" data-id="${esc(r.id)}" style="margin-right:4px">👁 View</button>
-          <button class="btn btn-primary btn-sm" data-action="edit" data-id="${esc(r.id)}">✏️ Edit</button>
-        </td>
-      </tr>`;
-  }).join('');
-  tbody.querySelectorAll('button[data-action]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const id = btn.dataset.id;
-      if (btn.dataset.action === 'view') {
-        const r = state.receipts.find(x => x.id === id);
-        if (r) showReceipt(r);
-      } else if (btn.dataset.action === 'edit') {
-        openEditReceipt(id);
-      }
-    });
-  });
+  tbody.innerHTML = visible.length ? visible.map(r => `
+    <tr>
+      <td class="mono" style="font-weight:700">${esc(r.number)}</td>
+      <td>${new Date(r.date).toLocaleString()}</td>
+      <td>${esc(r.cashier)}</td>
+      <td>${esc(r.customerName || 'Walk-in')}</td>
+      <td><span class="badge ${r.mode === 'wholesale' ? 'badge-violet' : 'badge-blue'}">${r.mode}</span></td>
+      <td>${r.items.reduce((s, i) => s + i.qty, 0)}</td>
+      <td class="mono" style="font-weight:700">${fmtUSD(r.total)}</td>
+      <td class="mono">${fmtLBP(r.totalLBP)}</td>
+      <td><span class="badge ${r.payment === 'debt' ? 'badge-amber' : 'badge-green'}">${r.payment}</span></td>
+      <td><span class="badge ${r.status === 'completed' ? 'badge-green' : 'badge-gray'}">${r.status}</span></td>
+      <td>
+        <div class="row" style="gap:4px">
+          <button class="btn btn-ghost btn-sm" onclick="showReceiptById('${r.id}')" title="View">👁</button>
+          <button class="btn btn-ghost btn-sm" onclick="openEditReceipt('${r.id}')" title="Edit">✏️</button>
+          <button class="btn btn-ghost btn-sm" style="color:var(--rose-700)" onclick="deleteReceipt('${r.id}')" title="Delete">🗑</button>
+        </div>
+      </td>
+    </tr>`).join('') : '<tr><td colspan="11"><div class="empty-state">No receipts yet — make a sale first</div></td></tr>';
 }
 
-/* ============================================================
-   PRODUCTS
-   ============================================================ */
+function showReceiptById(id) {
+  const r = state.receipts.find(x => x.id === id);
+  if (r) showReceipt(r);
+}
+
+// ========== PRODUCTS ==========
 function renderProductsTable() {
   const search = (document.getElementById('productSearch')?.value || '').toLowerCase();
-  const filtered = state.products.filter(p => p.name.toLowerCase().includes(search) || p.sku.toLowerCase().includes(search) || (p.barcode && p.barcode.includes(search)));
+  const filtered = productMatches(search);
+  const visible = filtered.slice(0, UI_PAGE_LIMITS.productsTable);
   const tbody = document.getElementById('productsTable');
-  if (!filtered.length) { tbody.innerHTML = '<tr><td colspan="8"><div class="empty-state">No products found</div></td></tr>'; return; }
-  tbody.innerHTML = filtered.map(p => {
-    const stockClass = p.stock === 0 ? 'badge-red' : (p.stock <= p.lowStock ? 'badge-amber' : 'badge-green');
+  tbody.innerHTML = visible.length ? visible.map(p => {
+    const out = p.stock === 0;
+    const low = p.stock <= p.lowStock;
     return `<tr>
-      <td class="mono">${esc(p.sku)}</td>
-      <td><span class="barcode-cell ${p.barcode ? '' : 'empty'}">${p.barcode ? esc(p.barcode) : 'no barcode'}</span></td>
-      <td><strong>${esc(p.name)}</strong><div class="text-sm text-muted">${esc(p.category || '')}</div></td>
+      <td class="mono">${esc(p.sku || '—')}</td>
+      <td class="barcode-cell ${p.barcode ? '' : 'empty'}">${p.barcode ? esc(p.barcode) : 'no barcode'}</td>
+      <td><strong>${esc(p.name)}</strong><div class="text-sm text-muted">${esc(p.category || 'General')}</div></td>
       <td class="mono">${fmtUSD(p.retail)}</td>
       <td class="mono">${fmtUSD(p.wholesale)}</td>
-      <td><span class="badge ${stockClass}">${p.stock} units</span></td>
-      <td><span class="badge ${p.stock > 0 ? 'badge-green' : 'badge-red'}">${p.stock > 0 ? 'Active' : 'Out'}</span></td>
-      <td>
-        <button class="btn btn-ghost btn-sm" data-action="edit-product" data-id="${esc(p.id)}">Edit</button>
-        <button class="btn btn-ghost btn-sm" data-action="del-product" data-id="${esc(p.id)}" style="color:var(--rose-700)">Delete</button>
-      </td>
+      <td><span class="badge ${out ? 'badge-red' : low ? 'badge-amber' : 'badge-green'}">${p.stock}</span></td>
+      <td>${out ? '<span class="badge badge-red">Out</span>' : low ? '<span class="badge badge-amber">Low</span>' : '<span class="badge badge-green">OK</span>'}</td>
+      <td><div class="row" style="gap:4px">
+        <button class="btn btn-ghost btn-sm" onclick="openProductModal('${p.id}')">Edit</button>
+        <button class="btn btn-ghost btn-sm" style="color:var(--rose-700)" onclick="deleteProduct('${p.id}')">Del</button>
+      </div></td>
     </tr>`;
-  }).join('');
-  tbody.querySelectorAll('button[data-action]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      if (btn.dataset.action === 'edit-product') openProductModal(btn.dataset.id);
-      else if (btn.dataset.action === 'del-product') deleteProduct(btn.dataset.id);
-    });
-  });
+  }).join('') : '<tr><td colspan="8"><div class="empty-state">No products — click Add Product to get started</div></td></tr>';
 }
 
 function openProductModal(id) {
+  const p = id ? state.products.find(x => x.id === id) : null;
   state.editingProductId = id || null;
-  const p = id ? state.products.find(x => x.id === id) : { sku: '', barcode: '', name: '', category: '', retail: 0, wholesale: 0, cost: 0, stock: 0, lowStock: 5 };
-  openModal(id ? 'Edit Product' : 'New Product', `
-    <div class="grid grid-2">
-      <div class="field"><label>SKU <span class="text-muted" style="text-transform:none;font-weight:500">(optional)</span></label><input class="input" id="pSku" value="${esc(p.sku)}" /></div>
-      <div class="field"><label>Category</label><input class="input" id="pCat" value="${esc(p.category || '')}" /></div>
+  openModal(p ? 'Edit Product' : 'Add Product', `
+    <div class="grid grid-2" style="gap:12px">
+      <div class="field"><label>Name *</label><input class="input" id="pName" value="${esc(p?.name || '')}" /></div>
+      <div class="field"><label>SKU</label><input class="input" id="pSku" value="${esc(p?.sku || '')}" /></div>
     </div>
     <div class="field">
-      <label>Barcode <span class="text-muted" style="text-transform:none;font-weight:500">(optional)</span></label>
-      <div class="row" style="gap:8px">
-        <input class="input" id="pBarcode" value="${esc(p.barcode || '')}" style="flex:1" oninput="checkBarcodeField()" />
-        <button class="btn btn-secondary" onclick="autoGenerateBarcode()">Generate</button>
+      <label>Barcode</label>
+      <div class="row" style="gap:6px">
+        <input class="input mono" id="pBarcode" value="${esc(p?.barcode || '')}" placeholder="Scan or type" />
+        <button type="button" class="btn btn-secondary" onclick="document.getElementById('pBarcode').value=generateBarcode()">Generate</button>
       </div>
-      <div class="helper-text" id="barcodeHelper">Optional. If set, must be unique.</div>
     </div>
-    <div class="field"><label>Product Name *</label><input class="input" id="pName" value="${esc(p.name)}" /></div>
-    <div class="grid grid-3">
-      <div class="field"><label>Retail (USD)</label><input class="input" id="pRetail" type="number" step="0.01" value="${p.retail}" /></div>
-      <div class="field"><label>Wholesale (USD)</label><input class="input" id="pWholesale" type="number" step="0.01" value="${p.wholesale}" /></div>
-      <div class="field"><label>Cost (USD)</label><input class="input" id="pCost" type="number" step="0.01" value="${p.cost}" /></div>
+    <div class="field"><label>Category</label><input class="input" id="pCategory" value="${esc(p?.category || '')}" /></div>
+    <div class="grid grid-2" style="gap:12px">
+      <div class="field"><label>Retail Price (USD)</label><input class="input mono" id="pRetail" type="number" step="0.01" value="${p ? p.retail : 0}" /></div>
+      <div class="field"><label>Wholesale Price (USD)</label><input class="input mono" id="pWholesale" type="number" step="0.01" value="${p ? p.wholesale : 0}" /></div>
     </div>
-    <div class="grid grid-2">
-      <div class="field"><label>Stock Quantity</label><input class="input" id="pStock" type="number" value="${p.stock}" /></div>
-      <div class="field"><label>Low Stock Threshold</label><input class="input" id="pLow" type="number" value="${p.lowStock}" /></div>
+    <div class="grid grid-2" style="gap:12px">
+      <div class="field"><label>Stock</label><input class="input mono" id="pStock" type="number" step="1" value="${p ? p.stock : 0}" /></div>
+      <div class="field"><label>Low Stock Alert</label><input class="input mono" id="pLowStock" type="number" step="1" value="${p ? p.lowStock : 5}" /></div>
     </div>
   `, `
     <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
-    <button class="btn btn-primary" onclick="saveProduct()">Save</button>
+    <button class="btn btn-primary" onclick="saveProduct()">${p ? 'Save' : 'Create'}</button>
   `);
 }
 
-function checkBarcodeField() {
-  const input = document.getElementById('pBarcode');
-  const helper = document.getElementById('barcodeHelper');
-  const val = input.value.trim();
-  if (!val) {
-    helper.textContent = 'Optional. If set, must be unique.';
-    helper.style.color = 'var(--text-500)';
-    input.style.borderColor = '';
-    return;
-  }
-  if (barcodeExists(val, state.editingProductId)) {
-    helper.textContent = '⚠ This barcode is already used.';
-    helper.style.color = 'var(--rose-700)';
-    input.style.borderColor = 'var(--rose)';
-  } else {
-    helper.textContent = '✓ Barcode is unique.';
-    helper.style.color = 'var(--emerald-700)';
-    input.style.borderColor = 'var(--emerald)';
-  }
-}
-function autoGenerateBarcode() {
-  let code, attempts = 0;
-  do { code = generateBarcode(); attempts++; } while (barcodeExists(code, state.editingProductId) && attempts < 20);
-  document.getElementById('pBarcode').value = code;
-  checkBarcodeField();
-}
 function saveProduct() {
-  const id = state.editingProductId;
+  const name = document.getElementById('pName').value.trim();
+  if (!name) return toast('Name required', 'error');
+  const barcode = document.getElementById('pBarcode').value.trim();
+  if (barcode && barcodeExists(barcode, state.editingProductId)) return toast('Barcode already used', 'error');
   const data = {
-    sku: document.getElementById('pSku').value.trim(),
-    barcode: document.getElementById('pBarcode').value.trim(),
-    name: document.getElementById('pName').value.trim(),
-    category: document.getElementById('pCat').value.trim(),
+    id: state.editingProductId || uid(),
+    name, sku: document.getElementById('pSku').value.trim(), barcode,
+    category: document.getElementById('pCategory').value.trim(),
     retail: parseFloat(document.getElementById('pRetail').value) || 0,
     wholesale: parseFloat(document.getElementById('pWholesale').value) || 0,
-    cost: parseFloat(document.getElementById('pCost').value) || 0,
     stock: parseInt(document.getElementById('pStock').value) || 0,
-    lowStock: parseInt(document.getElementById('pLow').value) || 5
+    lowStock: parseInt(document.getElementById('pLowStock').value) || 0
   };
-  if (!data.name) return toast('Product name required', 'error');
-  if (!data.sku) data.sku = 'SKU-' + Date.now().toString().slice(-8);
-  if (data.barcode && barcodeExists(data.barcode, id)) return toast('Barcode already in use', 'error');
-  let saved;
-  if (id) { saved = state.products.find(x => x.id === id); Object.assign(saved, data); }
-  else { saved = { id: uid(), ...data }; state.products.push(saved); }
-  persist(); syncDoc('products', saved);
-  state.editingProductId = null;
-  renderProductsTable(); renderProductGrid(); refreshDashboard();
-  closeModal(); toast(id ? 'Product updated' : 'Product created', 'success');
+  if (state.editingProductId) {
+    const idx = state.products.findIndex(x => x.id === state.editingProductId);
+    const old = state.products[idx];
+    if (old.stock !== data.stock) {
+      recordStockMovement(data, data.stock - old.stock, 'Manual edit', null, old.stock);
+    }
+    state.products[idx] = data;
+  } else {
+    state.products.push(data);
+    if (data.stock !== 0) recordStockMovement(data, data.stock, 'Initial stock', null, 0);
+  }
+  rebuildProductIndexes(); persist(); syncDoc('products', data);
+  renderProductsTable(); renderProductGrid(); refreshDashboard(); renderStockHistory(); closeModal();
+  toast(state.editingProductId ? 'Product updated' : 'Product created', 'success');
 }
+
 function deleteProduct(id) {
-  if (!confirm('Delete this product?')) return;
+  const p = state.products.find(x => x.id === id);
+  if (!p) return;
+  if (!confirm(`Delete "${p.name}"? This cannot be undone.`)) return;
   state.products = state.products.filter(x => x.id !== id);
-  persist(); deleteSyncDoc('products', id);
-  renderProductsTable(); renderProductGrid();
+  rebuildProductIndexes(); persist();
+  if (fbReady()) window.FB.remove('products', id);
+  renderProductsTable(); renderProductGrid(); refreshDashboard();
   toast('Product deleted', 'success');
 }
 
-/* ============================================================
-   CUSTOMERS
-   ============================================================ */
+// ========== CUSTOMERS ==========
 function renderCustomersTable() {
   const search = (document.getElementById('customerSearch')?.value || '').toLowerCase();
-  const filtered = state.customers.filter(c => c.name.toLowerCase().includes(search) || (c.phone || '').includes(search));
+  const filtered = state.customers.filter(c => !search || c.name.toLowerCase().includes(search));
   const tbody = document.getElementById('customersTable');
-  if (!filtered.length) { tbody.innerHTML = '<tr><td colspan="7"><div class="empty-state">No customers</div></td></tr>'; return; }
-  tbody.innerHTML = filtered.map(c => `<tr>
-    <td><strong>${esc(c.name)}</strong></td>
-    <td>${esc(c.phone || '-')}</td>
-    <td><span class="badge badge-${c.type === 'wholesale' ? 'violet' : 'blue'}">${c.type}</span></td>
-    <td class="mono ${c.balance > 0 ? 'text-red' : ''}" style="font-weight:800">${fmtUSD(c.balance || 0)}</td>
-    <td class="mono">${fmtUSD(c.creditLimit || 0)}</td>
-    <td><span class="badge ${c.active ? 'badge-green' : 'badge-gray'}">${c.active ? 'Active' : 'Inactive'}</span></td>
-    <td><button class="btn btn-ghost btn-sm" data-action="edit-customer" data-id="${esc(c.id)}">Edit</button></td>
-  </tr>`).join('');
-  tbody.querySelectorAll('button[data-action="edit-customer"]').forEach(btn => {
-    btn.addEventListener('click', () => openCustomerModal(btn.dataset.id));
-  });
+  tbody.innerHTML = filtered.length ? filtered.map(c => `
+    <tr>
+      <td><strong>${esc(c.name)}</strong></td>
+      <td>${esc(c.phone || '—')}</td>
+      <td><span class="badge badge-blue">${esc(c.type || 'retail')}</span></td>
+      <td class="mono" style="font-weight:700;color:${c.balance > 0 ? 'var(--rose-700)' : 'var(--text-700)'}">${fmtUSD(c.balance)}</td>
+      <td class="mono">${fmtUSD(c.creditLimit || 0)}</td>
+      <td><span class="badge ${c.active !== false ? 'badge-green' : 'badge-gray'}">${c.active !== false ? 'Active' : 'Inactive'}</span></td>
+      <td><div class="row" style="gap:4px">
+        <button class="btn btn-ghost btn-sm" onclick="openCustomerModal('${c.id}')">Edit</button>
+        <button class="btn btn-ghost btn-sm" style="color:var(--rose-700)" onclick="deleteCustomer('${c.id}')">Del</button>
+      </div></td>
+    </tr>`).join('') : '<tr><td colspan="7"><div class="empty-state">No customers yet</div></td></tr>';
 }
+
 function openCustomerModal(id) {
-  const c = id ? state.customers.find(x => x.id === id) : { name: '', phone: '', email: '', type: 'retail', balance: 0, creditLimit: 0, active: true };
-  openModal(id ? 'Edit Customer' : 'New Customer', `
-    <div class="field"><label>Name</label><input class="input" id="cName" value="${esc(c.name)}" /></div>
-    <div class="grid grid-2">
-      <div class="field"><label>Phone</label><input class="input" id="cPhone" value="${esc(c.phone || '')}" /></div>
-      <div class="field"><label>Email</label><input class="input" id="cEmail" value="${esc(c.email || '')}" /></div>
+  const c = id ? state.customers.find(x => x.id === id) : null;
+  openModal(c ? 'Edit Customer' : 'Add Customer', `
+    <div class="field"><label>Name *</label><input class="input" id="cName" value="${esc(c?.name || '')}" /></div>
+    <div class="grid grid-2" style="gap:12px">
+      <div class="field"><label>Phone</label><input class="input" id="cPhone" value="${esc(c?.phone || '')}" /></div>
+      <div class="field"><label>Email</label><input class="input" id="cEmail" value="${esc(c?.email || '')}" /></div>
     </div>
-    <div class="grid grid-2">
+    <div class="grid grid-2" style="gap:12px">
       <div class="field"><label>Type</label><select class="select" id="cType">
-        <option value="retail" ${c.type === 'retail' ? 'selected' : ''}>Retail</option>
-        <option value="wholesale" ${c.type === 'wholesale' ? 'selected' : ''}>Wholesale</option>
+        <option value="retail" ${c?.type === 'retail' ? 'selected' : ''}>Retail</option>
+        <option value="wholesale" ${c?.type === 'wholesale' ? 'selected' : ''}>Wholesale</option>
       </select></div>
-      <div class="field"><label>Credit Limit (USD)</label><input class="input" id="cLimit" type="number" step="0.01" value="${c.creditLimit || 0}" /></div>
+      <div class="field"><label>Credit Limit (USD)</label><input class="input mono" id="cCredit" type="number" step="0.01" value="${c ? c.creditLimit : 0}" /></div>
     </div>
   `, `
     <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
-    <button class="btn btn-primary" onclick="saveCustomer('${id || ''}')">Save</button>
+    <button class="btn btn-primary" onclick="saveCustomer('${id || ''}')">${c ? 'Save' : 'Create'}</button>
   `);
 }
+
 function saveCustomer(id) {
+  const name = document.getElementById('cName').value.trim();
+  if (!name) return toast('Name required', 'error');
   const data = {
-    name: document.getElementById('cName').value.trim(),
+    id: id || uid(), name,
     phone: document.getElementById('cPhone').value.trim(),
     email: document.getElementById('cEmail').value.trim(),
     type: document.getElementById('cType').value,
-    creditLimit: parseFloat(document.getElementById('cLimit').value) || 0
+    creditLimit: parseFloat(document.getElementById('cCredit').value) || 0,
+    balance: id ? (state.customers.find(x => x.id === id)?.balance || 0) : 0,
+    active: true
   };
-  if (!data.name) return toast('Name required', 'error');
-  let saved;
-  if (id) { saved = state.customers.find(x => x.id === id); Object.assign(saved, data); }
-  else { saved = { id: uid(), balance: 0, active: true, ...data }; state.customers.push(saved); }
-  persist(); syncDoc('customers', saved);
-  renderCustomersTable(); updateDebtBadge();
-  closeModal(); toast(id ? 'Customer updated' : 'Customer created', 'success');
+  if (id) {
+    const idx = state.customers.findIndex(x => x.id === id);
+    state.customers[idx] = { ...state.customers[idx], ...data };
+  } else state.customers.push(data);
+  persist(); syncDoc('customers', data);
+  renderCustomersTable(); updateDebtBadge(); closeModal();
+  toast(id ? 'Customer updated' : 'Customer created', 'success');
 }
 
-/* ============================================================
-   SUPPLIERS
-   ============================================================ */
+function deleteCustomer(id) {
+  if (!confirm('Delete this customer?')) return;
+  state.customers = state.customers.filter(x => x.id !== id);
+  persist(); if (fbReady()) window.FB.remove('customers', id);
+  renderCustomersTable(); updateDebtBadge(); toast('Customer deleted', 'success');
+}
+
+// ========== SUPPLIERS ==========
 function renderSuppliersTable() {
   const search = (document.getElementById('supplierSearch')?.value || '').toLowerCase();
-  const filtered = state.suppliers.filter(s => s.name.toLowerCase().includes(search));
-  const tbody = document.getElementById('suppliersTable');
-  if (!filtered.length) { tbody.innerHTML = '<tr><td colspan="5"><div class="empty-state">No suppliers</div></td></tr>'; return; }
-  tbody.innerHTML = filtered.map(s => `<tr>
-    <td><strong>${esc(s.name)}</strong></td>
-    <td>${esc(s.phone || '-')}</td>
-    <td>${esc(s.email || '-')}</td>
-    <td>${esc(s.address || '-')}</td>
-    <td>
-      <button class="btn btn-ghost btn-sm" data-action="edit-supplier" data-id="${esc(s.id)}">Edit</button>
-      <button class="btn btn-ghost btn-sm" data-action="del-supplier" data-id="${esc(s.id)}" style="color:var(--rose-700)">Delete</button>
-    </td>
-  </tr>`).join('');
-  tbody.querySelectorAll('button[data-action]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      if (btn.dataset.action === 'edit-supplier') openSupplierModal(btn.dataset.id);
-      else if (btn.dataset.action === 'del-supplier') deleteSupplier(btn.dataset.id);
-    });
-  });
-}
-function openSupplierModal(id) {
-  const s = id ? state.suppliers.find(x => x.id === id) : { name: '', phone: '', email: '', address: '' };
-  openModal(id ? 'Edit Supplier' : 'New Supplier', `
-    <div class="field"><label>Name</label><input class="input" id="sName" value="${esc(s.name)}" /></div>
-    <div class="field"><label>Phone</label><input class="input" id="sPhone" value="${esc(s.phone || '')}" /></div>
-    <div class="field"><label>Email</label><input class="input" id="sEmail" value="${esc(s.email || '')}" /></div>
-    <div class="field"><label>Address</label><input class="input" id="sAddress" value="${esc(s.address || '')}" /></div>
-  `, `
-    <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
-    <button class="btn btn-primary" onclick="saveSupplier('${id || ''}')">Save</button>
-  `);
-}
-function saveSupplier(id) {
-  const data = {
-    name: document.getElementById('sName').value.trim(),
-    phone: document.getElementById('sPhone').value.trim(),
-    email: document.getElementById('sEmail').value.trim(),
-    address: document.getElementById('sAddress').value.trim()
-  };
-  if (!data.name) return toast('Name required', 'error');
-  let saved;
-  if (id) { saved = state.suppliers.find(x => x.id === id); Object.assign(saved, data); }
-  else { saved = { id: uid(), ...data }; state.suppliers.push(saved); }
-  persist(); syncDoc('suppliers', saved);
-  renderSuppliersTable();
-  closeModal(); toast(id ? 'Supplier updated' : 'Supplier created', 'success');
-}
-function deleteSupplier(id) {
-  if (!confirm('Delete this supplier?')) return;
-  state.suppliers = state.suppliers.filter(x => x.id !== id);
-  persist(); deleteSyncDoc('suppliers', id);
-  renderSuppliersTable();
-  toast('Supplier deleted', 'success');
+  const filtered = state.suppliers.filter(s => !search || s.name.toLowerCase().includes(search));
+  document.getElementById('suppliersTable').innerHTML = filtered.length ? filtered.map(s => `
+    <tr><td><strong>${esc(s.name)}</strong></td><td>${esc(s.phone || '—')}</td><td>${esc(s.email || '—')}</td><td>${esc(s.address || '—')}</td>
+    <td><div class="row" style="gap:4px">
+      <button class="btn btn-ghost btn-sm" onclick="openSupplierModal('${s.id}')">Edit</button>
+      <button class="btn btn-ghost btn-sm" style="color:var(--rose-700)" onclick="deleteSupplier('${s.id}')">Del</button>
+    </div></td></tr>`).join('') : '<tr><td colspan="5"><div class="empty-state">No suppliers yet</div></td></tr>';
 }
 
-/* ============================================================
-   DEBTS
-   ============================================================ */
+function openSupplierModal(id) {
+  const s = id ? state.suppliers.find(x => x.id === id) : null;
+  openModal(s ? 'Edit Supplier' : 'Add Supplier', `
+    <div class="field"><label>Name *</label><input class="input" id="sName" value="${esc(s?.name || '')}" /></div>
+    <div class="grid grid-2" style="gap:12px">
+      <div class="field"><label>Phone</label><input class="input" id="sPhone" value="${esc(s?.phone || '')}" /></div>
+      <div class="field"><label>Email</label><input class="input" id="sEmail" value="${esc(s?.email || '')}" /></div>
+    </div>
+    <div class="field"><label>Address</label><input class="input" id="sAddress" value="${esc(s?.address || '')}" /></div>
+  `, `
+    <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+    <button class="btn btn-primary" onclick="saveSupplier('${id || ''}')">${s ? 'Save' : 'Create'}</button>
+  `);
+}
+
+function saveSupplier(id) {
+  const name = document.getElementById('sName').value.trim();
+  if (!name) return toast('Name required', 'error');
+  const data = { id: id || uid(), name, phone: document.getElementById('sPhone').value.trim(), email: document.getElementById('sEmail').value.trim(), address: document.getElementById('sAddress').value.trim() };
+  if (id) { const i = state.suppliers.findIndex(x => x.id === id); state.suppliers[i] = data; }
+  else state.suppliers.push(data);
+  persist(); syncDoc('suppliers', data); renderSuppliersTable(); closeModal();
+  toast(id ? 'Supplier updated' : 'Supplier created', 'success');
+}
+function deleteSupplier(id) {
+  if (!confirm('Delete supplier?')) return;
+  state.suppliers = state.suppliers.filter(x => x.id !== id);
+  persist(); if (fbReady()) window.FB.remove('suppliers', id);
+  renderSuppliersTable(); toast('Supplier deleted', 'success');
+}
+
+// ========== DEBTS ==========
 function renderDebts() {
   const debtors = state.customers.filter(c => c.balance > 0).sort((a, b) => b.balance - a.balance);
+  document.getElementById('debtList').innerHTML = debtors.length ? debtors.map(c => `
+    <div class="debt-row">
+      <div class="debt-avatar">${esc(c.name[0].toUpperCase())}</div>
+      <div class="debt-info">
+        <div class="debt-name">${esc(c.name)}</div>
+        <div class="debt-meta">${esc(c.phone || 'No phone')} · Credit limit: ${fmtUSD(c.creditLimit || 0)}</div>
+      </div>
+      <div class="debt-amount">${fmtUSD(c.balance)}</div>
+      <button class="btn btn-secondary btn-sm" onclick="openPaymentModal('${c.id}')">Pay</button>
+    </div>`).join('') : '<div class="empty-state">No outstanding debts ✓</div>';
   const total = debtors.reduce((s, c) => s + c.balance, 0);
   document.getElementById('debtTotal').textContent = fmtUSD(total);
-  document.getElementById('debtCount').textContent = debtors.length + ' customers owe money';
-  const list = document.getElementById('debtList');
-  if (!debtors.length) list.innerHTML = '<div class="empty-state">No outstanding debts ✓</div>';
-  else {
-    list.innerHTML = debtors.map(c => `
-      <div class="debt-row">
-        <div class="debt-avatar">${c.name[0].toUpperCase()}</div>
-        <div class="debt-info">
-          <div class="debt-name">${esc(c.name)}</div>
-          <div class="debt-meta">${esc(c.phone || 'No phone')} · Limit ${fmtUSD(c.creditLimit || 0)}</div>
-        </div>
-        <div class="debt-amount">${fmtUSD(c.balance)}</div>
-        <button class="btn btn-sm btn-success" data-action="pay" data-id="${esc(c.id)}">Pay</button>
-      </div>`).join('');
-    list.querySelectorAll('button[data-action="pay"]').forEach(btn => {
-      btn.addEventListener('click', () => recordPayment(btn.dataset.id));
-    });
-  }
-  const history = [...state.debtHistory].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 20);
-  document.getElementById('debtHistory').innerHTML = history.length ? history.map(h => `
+  document.getElementById('debtCount').textContent = `${debtors.length} customer${debtors.length !== 1 ? 's' : ''} owe money`;
+  const recent = [...state.debtHistory].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 15);
+  document.getElementById('debtHistory').innerHTML = recent.length ? recent.map(d => `
     <div class="row" style="padding:8px 0;border-bottom:1px solid var(--border)">
-      <div style="flex:1;min-width:0">
-        <div style="font-weight:700;font-size:12.5px">${esc(h.customerName)}</div>
-        <div class="text-sm text-muted">${new Date(h.date).toLocaleDateString()} · ${esc(h.note || h.type)}</div>
+      <div style="flex:1">
+        <div style="font-size:12px;font-weight:700">${esc(d.customerName || 'Customer')}</div>
+        <div class="text-sm text-muted">${new Date(d.date).toLocaleDateString()} · ${esc(d.note || '')}</div>
       </div>
-      <div class="mono" style="font-weight:800;color:${h.type === 'charge' ? 'var(--rose-700)' : 'var(--emerald-700)'}">
-        ${h.type === 'charge' ? '+' : '−'}${fmtUSD(h.amount)}
-      </div>
-    </div>`).join('') : 'No recent debt activity';
+      <span class="badge ${d.type === 'charge' ? 'badge-amber' : 'badge-green'}">${d.type === 'charge' ? '+' : '−'}${fmtUSD(d.amount)}</span>
+    </div>`).join('') : '<div class="text-sm text-muted">No recent debt activity</div>';
 }
-function recordPayment(customerId) {
+
+function openPaymentModal(customerId) {
   const c = state.customers.find(x => x.id === customerId);
   if (!c) return;
   openModal('Record Payment — ' + c.name, `
-    <div class="field"><label>Payment Amount (USD)</label><input class="input" id="payAmount" type="number" step="0.01" min="0.01" max="${c.balance}" value="${c.balance}" /></div>
-    <div class="field"><label>Note (optional)</label><input class="input" id="payNote" /></div>
+    <div class="field"><label>Amount (USD)</label><input class="input mono" id="payAmount" type="number" step="0.01" min="0" max="${c.balance}" value="${c.balance.toFixed(2)}" /></div>
+    <div class="field"><label>Note (optional)</label><input class="input" id="payNote" placeholder="e.g. Cash payment" /></div>
     <div class="helper-text">Current balance: <strong>${fmtUSD(c.balance)}</strong></div>
   `, `
     <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
-    <button class="btn btn-success" onclick="savePayment('${customerId}')">Record Payment</button>
+    <button class="btn btn-success" onclick="recordPayment('${customerId}')">Record Payment</button>
   `);
 }
-function savePayment(customerId) {
+
+function recordPayment(customerId) {
   const c = state.customers.find(x => x.id === customerId);
-  const amount = parseFloat(document.getElementById('payAmount').value);
+  const amt = parseFloat(document.getElementById('payAmount').value) || 0;
+  if (amt <= 0) return toast('Enter valid amount', 'error');
+  if (amt > c.balance) return toast('Payment exceeds balance', 'error');
   const note = document.getElementById('payNote').value.trim();
-  if (isNaN(amount) || amount <= 0) return toast('Enter a valid amount', 'error');
-  if (amount > c.balance) return toast('Amount exceeds balance', 'error');
-  c.balance -= amount; syncDoc('customers', c);
-  const dh = { id: uid(), customerId, customerName: c.name, type: 'payment', amount, note: note || 'Payment received', date: new Date().toISOString() };
-  state.debtHistory.push(dh); persist(); syncDoc('debtHistory', dh);
-  renderDebts(); updateDebtBadge(); closeModal();
+  c.balance -= amt; syncDoc('customers', c);
+  const entry = { id: uid(), customerId, customerName: c.name, type: 'payment', amount: amt, note: note || 'Payment received', date: new Date().toISOString() };
+  state.debtHistory.push(entry); syncDoc('debtHistory', entry);
+  persist(); renderDebts(); updateDebtBadge(); refreshDashboard(); closeModal();
   toast('Payment recorded', 'success');
 }
 
-/* ============================================================
-   REPORTS
-   ============================================================ */
+// ========== REPORTS ==========
 function renderReports() {
   const total = state.receipts.reduce((s, r) => s + r.total, 0);
-  const count = state.receipts.length;
   document.getElementById('repRevenue').textContent = fmtUSD(total);
-  document.getElementById('repReceipts').textContent = count;
-  document.getElementById('repAvg').textContent = fmtUSD(count ? total / count : 0);
-  const byPayment = { cash: 0, debt: 0 };
-  state.receipts.forEach(r => { byPayment[r.payment] = (byPayment[r.payment] || 0) + r.total; });
+  document.getElementById('repReceipts').textContent = state.receipts.length;
+  document.getElementById('repAvg').textContent = state.receipts.length ? fmtUSD(total / state.receipts.length) : '$0.00';
+  const cash = state.receipts.filter(r => r.payment === 'cash');
+  const debt = state.receipts.filter(r => r.payment === 'debt');
+  const cashTotal = cash.reduce((s, r) => s + r.total, 0);
+  const debtTotal = debt.reduce((s, r) => s + r.total, 0);
   document.getElementById('paymentBreakdown').innerHTML = `
-    <div class="row" style="padding:10px;background:var(--emerald-50);border-radius:9px;margin-bottom:6px">
-      <span class="badge badge-green">Cash</span><div class="spacer"></div>
-      <span class="mono" style="font-weight:800">${fmtUSD(byPayment.cash)}</span>
+    <div class="row" style="justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)">
+      <div><strong>💵 Cash</strong><div class="text-sm text-muted">${cash.length} receipts</div></div>
+      <div class="mono" style="font-weight:800;color:var(--emerald-700)">${fmtUSD(cashTotal)}</div>
     </div>
-    <div class="row" style="padding:10px;background:var(--amber-50);border-radius:9px">
-      <span class="badge badge-amber">Debt</span><div class="spacer"></div>
-      <span class="mono" style="font-weight:800">${fmtUSD(byPayment.debt)}</span>
+    <div class="row" style="justify-content:space-between;padding:10px 0">
+      <div><strong>📝 Debt</strong><div class="text-sm text-muted">${debt.length} receipts</div></div>
+      <div class="mono" style="font-weight:800;color:var(--amber-700)">${fmtUSD(debtTotal)}</div>
     </div>`;
-  const tbody = document.getElementById('reportsReceiptsTable');
-  const sorted = [...state.receipts].sort((a, b) => new Date(b.date) - new Date(a.date));
-  if (!sorted.length) { tbody.innerHTML = '<tr><td colspan="9"><div class="empty-state">No receipts</div></td></tr>'; return; }
-  tbody.innerHTML = sorted.map(r => {
-    const rate = r.rate || state.settings.rate;
-    const totalLBP = r.totalLBP != null ? r.totalLBP : r.total * rate;
-    return `<tr>
-      <td class="mono" style="color:var(--blue-600);font-weight:700">${esc(r.number)}</td>
-      <td>${new Date(r.date).toLocaleString()}</td>
+  const rows = [...state.receipts].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, UI_PAGE_LIMITS.reportRows);
+  document.getElementById('reportsReceiptsTable').innerHTML = rows.length ? rows.map(r => `
+    <tr>
+      <td class="mono" style="font-weight:700">${esc(r.number)}</td>
+      <td>${new Date(r.date).toLocaleDateString()}</td>
       <td>${esc(r.customerName || 'Walk-in')}</td>
-      <td><span class="badge badge-${r.payment === 'debt' ? 'amber' : 'green'}">${r.payment}</span></td>
+      <td><span class="badge ${r.payment === 'debt' ? 'badge-amber' : 'badge-green'}">${r.payment}</span></td>
       <td>${r.items.reduce((s, i) => s + i.qty, 0)}</td>
-      <td class="mono" style="font-weight:800">${fmtUSD(r.total)}</td>
-      <td class="mono" style="color:var(--text-500)">${fmtLBP(totalLBP)}</td>
+      <td class="mono" style="font-weight:700">${fmtUSD(r.total)}</td>
+      <td class="mono">${fmtLBP(r.totalLBP)}</td>
       <td><span class="badge badge-green">${r.status}</span></td>
-      <td style="white-space:nowrap">
-        <button class="btn btn-secondary btn-sm" data-action="view" data-id="${esc(r.id)}" style="margin-right:4px">👁 View</button>
-        <button class="btn btn-primary btn-sm" data-action="edit" data-id="${esc(r.id)}">✏️ Edit</button>
-      </td>
-    </tr>`;
-  }).join('');
-  tbody.querySelectorAll('button[data-action]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const id = btn.dataset.id;
-      if (btn.dataset.action === 'view') { const r = state.receipts.find(x => x.id === id); if (r) showReceipt(r); }
-      else if (btn.dataset.action === 'edit') openEditReceipt(id);
-    });
-  });
+      <td><button class="btn btn-ghost btn-sm" onclick="openEditReceipt('${r.id}')">Edit</button></td>
+    </tr>`).join('') : '<tr><td colspan="9"><div class="empty-state">No receipts yet</div></td></tr>';
 }
 
-/* ============================================================
-   EXPENSES
-   ============================================================ */
+// ========== EXPENSES ==========
 function renderExpenses() {
-  const tbody = document.getElementById('expensesTable');
-  const sorted = [...state.expenses].sort((a, b) => new Date(b.date) - new Date(a.date));
-  if (!sorted.length) { tbody.innerHTML = '<tr><td colspan="5"><div class="empty-state">No expenses</div></td></tr>'; return; }
-  tbody.innerHTML = sorted.map(e => `<tr>
-    <td>${new Date(e.date).toLocaleDateString()}</td>
-    <td><span class="badge badge-blue">${esc(e.category)}</span></td>
-    <td>${esc(e.description || '-')}</td>
-    <td class="mono" style="font-weight:800;color:var(--rose-700)">${fmtUSD(e.amount)}</td>
-    <td><button class="btn btn-ghost btn-sm" data-action="del-expense" data-id="${esc(e.id)}" style="color:var(--rose-700)">Delete</button></td>
-  </tr>`).join('');
-  tbody.querySelectorAll('button[data-action="del-expense"]').forEach(btn => {
-    btn.addEventListener('click', () => deleteExpense(btn.dataset.id));
-  });
+  const rows = [...state.expenses].sort((a, b) => new Date(b.date) - new Date(a.date));
+  document.getElementById('expensesTable').innerHTML = rows.length ? rows.map(e => `
+    <tr>
+      <td>${new Date(e.date).toLocaleDateString()}</td>
+      <td><span class="badge badge-violet">${esc(e.category)}</span></td>
+      <td>${esc(e.description)}</td>
+      <td class="mono" style="font-weight:700;color:var(--rose-700)">${fmtUSD(e.amount)}</td>
+      <td><button class="btn btn-ghost btn-sm" style="color:var(--rose-700)" onclick="deleteExpense('${e.id}')">Del</button></td>
+    </tr>`).join('') : '<tr><td colspan="5"><div class="empty-state">No expenses recorded</div></td></tr>';
 }
+
 function openExpenseModal() {
-  openModal('New Expense', `
-    <div class="field"><label>Category</label><select class="select" id="eCat">
+  openModal('Add Expense', `
+    <div class="field"><label>Category</label><select class="select" id="eCategory">
       <option>Rent</option><option>Utilities</option><option>Salaries</option>
-      <option>Supplies</option><option>Marketing</option><option>Other</option>
+      <option>Supplies</option><option>Transport</option><option>Other</option>
     </select></div>
-    <div class="field"><label>Description</label><input class="input" id="eDesc" /></div>
-    <div class="field"><label>Amount (USD)</label><input class="input" id="eAmount" type="number" step="0.01" min="0" /></div>
+    <div class="field"><label>Description</label><input class="input" id="eDesc" placeholder="e.g. Monthly electricity" /></div>
+    <div class="field"><label>Amount (USD)</label><input class="input mono" id="eAmount" type="number" step="0.01" min="0" /></div>
   `, `
     <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
     <button class="btn btn-primary" onclick="saveExpense()">Save</button>
   `);
 }
+
 function saveExpense() {
-  const amount = parseFloat(document.getElementById('eAmount').value);
-  if (isNaN(amount) || amount <= 0) return toast('Enter a valid amount', 'error');
-  const e = { id: uid(), category: document.getElementById('eCat').value, description: document.getElementById('eDesc').value.trim(), amount, date: new Date().toISOString() };
-  state.expenses.push(e); persist(); syncDoc('expenses', e);
-  renderExpenses(); closeModal(); toast('Expense recorded', 'success');
+  const amount = parseFloat(document.getElementById('eAmount').value) || 0;
+  if (amount <= 0) return toast('Enter valid amount', 'error');
+  const data = {
+    id: uid(), date: new Date().toISOString(),
+    category: document.getElementById('eCategory').value,
+    description: document.getElementById('eDesc').value.trim(),
+    amount
+  };
+  state.expenses.push(data); persist(); syncDoc('expenses', data);
+  renderExpenses(); closeModal(); toast('Expense added', 'success');
 }
+
 function deleteExpense(id) {
-  if (!confirm('Delete this expense?')) return;
+  if (!confirm('Delete expense?')) return;
   state.expenses = state.expenses.filter(x => x.id !== id);
-  persist(); deleteSyncDoc('expenses', id);
+  persist(); if (fbReady()) window.FB.remove('expenses', id);
   renderExpenses(); toast('Expense deleted', 'success');
 }
 
-/* ============================================================
-   USERS
-   ============================================================ */
+// ========== CASH CLOSING ==========
+function renderCashClosing() {
+  const start = new Date(state.settings.cashSessionStart);
+  const cash = state.receipts.filter(r => r.payment === 'cash' && new Date(r.date) >= start);
+  const totalUSD = cash.reduce((s, r) => s + r.total, 0);
+  const totalLBP = cash.reduce((s, r) => s + r.totalLBP, 0);
+  document.getElementById('cashSessionSales').textContent = fmtUSD(totalUSD);
+  document.getElementById('cashSessionCount').textContent = `${cash.length} receipts`;
+  document.getElementById('cashSessionLBP').textContent = fmtLBP(totalLBP);
+  document.getElementById('cashSessionStart').textContent = start.toLocaleString();
+  const closings = [...(state.settings.cashClosings || [])].sort((a, b) => new Date(b.closedAt) - new Date(a.closedAt));
+  document.getElementById('cashClosingsTable').innerHTML = closings.length ? closings.map(c => `
+    <tr>
+      <td>${new Date(c.closedAt).toLocaleString()}</td>
+      <td>${esc(c.cashier)}</td>
+      <td class="mono">${fmtUSD(c.totalUSD)}</td>
+      <td class="mono">${fmtLBP(c.totalLBP)}</td>
+      <td>${c.receiptCount}</td>
+      <td class="mono">${c.countedUSD != null ? fmtUSD(c.countedUSD) : '—'}</td>
+      <td>${esc(c.note || '—')}</td>
+    </tr>`).join('') : '<tr><td colspan="7"><div class="empty-state">No closings yet</div></td></tr>';
+}
+
+function closeCashSession() {
+  const start = new Date(state.settings.cashSessionStart);
+  const cash = state.receipts.filter(r => r.payment === 'cash' && new Date(r.date) >= start);
+  const totalUSD = cash.reduce((s, r) => s + r.total, 0);
+  const totalLBP = cash.reduce((s, r) => s + r.totalLBP, 0);
+  const countedUSD = parseFloat(document.getElementById('cashCountedUSD').value);
+  const note = document.getElementById('cashClosingNote').value.trim();
+  const closing = {
+    id: uid(), closedAt: new Date().toISOString(), cashier: state.user.name,
+    totalUSD, totalLBP, receiptCount: cash.length,
+    countedUSD: isNaN(countedUSD) ? null : countedUSD, note
+  };
+  state.settings.cashClosings = state.settings.cashClosings || [];
+  state.settings.cashClosings.push(closing);
+  state.settings.cashSessionStart = new Date().toISOString();
+  persist();
+  if (fbReady()) window.FB.save('settings', 'main', state.settings);
+  document.getElementById('cashCountedUSD').value = '';
+  document.getElementById('cashClosingNote').value = '';
+  renderCashClosing(); refreshDashboard();
+  toast('Cash session closed — counter reset to zero', 'success');
+}
+
+// ========== USERS ==========
 function renderUsers() {
   const grid = document.getElementById('usersGrid');
-  grid.innerHTML = state.users.map(u => {
-    const perms = ALL_PERMISSIONS.map(p => {
-      const on = u.permissions && u.permissions.includes(p.key);
-      return `<span class="perm-chip ${on ? 'on' : ''}">${on ? '✓ ' : ''}${p.label}</span>`;
-    }).join('');
-    return `<div class="access-card">
+  grid.innerHTML = state.users.map(u => `
+    <div class="access-card">
       <div class="ac-header">
-        <div class="ac-avatar">${esc((u.name || '?')[0].toUpperCase())}</div>
-        <div style="flex:1;min-width:0">
+        <div class="ac-avatar">${esc(u.name[0].toUpperCase())}</div>
+        <div style="flex:1">
           <div class="ac-name">${esc(u.name)}</div>
-          <div class="ac-role">${esc(u.role)} · ${esc(u.email || u.username || '')}</div>
+          <div class="ac-role">${esc(u.role)} · ${esc(u.username)}</div>
         </div>
         <span class="badge ${u.active ? 'badge-green' : 'badge-gray'}">${u.active ? 'Active' : 'Off'}</span>
       </div>
-      <div class="ac-perms">${perms}</div>
+      <div class="ac-perms">${(u.permissions || []).map(p => `<span class="perm-chip on">${esc(p)}</span>`).join('')}</div>
       <div class="row" style="gap:6px">
-        <button class="btn btn-ghost btn-sm" data-action="edit-user" data-id="${esc(u.id)}">Edit</button>
-        ${u.id !== state.user.id ? `<button class="btn btn-ghost btn-sm" data-action="del-user" data-id="${esc(u.id)}" style="color:var(--rose-700)">Delete</button>` : ''}
+        <button class="btn btn-secondary btn-sm" onclick="openUserModal('${u.id}')">Edit</button>
+        ${u.id !== 'u1' ? `<button class="btn btn-ghost btn-sm" style="color:var(--rose-700)" onclick="deleteUser('${u.id}')">Delete</button>` : ''}
       </div>
-    </div>`;
-  }).join('');
-  grid.querySelectorAll('button[data-action]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      if (btn.dataset.action === 'edit-user') openUserModal(btn.dataset.id);
-      else if (btn.dataset.action === 'del-user') deleteUser(btn.dataset.id);
-    });
-  });
+    </div>`).join('');
 }
+
 function openUserModal(id) {
-  const u = id ? state.users.find(x => x.id === id) : { name: '', username: '', email: '', password: '', role: 'cashier', permissions: [...ROLE_DEFAULTS.cashier], active: true };
-  const perms = ALL_PERMISSIONS.map(p => `
-    <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:6px;background:var(--bg-subtle);border-radius:6px;cursor:pointer">
-      <input type="checkbox" data-perm="${p.key}" ${u.permissions.includes(p.key) ? 'checked' : ''} />${p.label}
-    </label>`).join('');
-  openModal(id ? 'Edit User' : 'New User', `
-    <div class="grid grid-2">
-      <div class="field"><label>Full Name</label><input class="input" id="uName" value="${esc(u.name)}" /></div>
-      <div class="field"><label>Username</label><input class="input" id="uUsername" value="${esc(u.username || '')}" /></div>
-    </div>
-    <div class="field"><label>Email</label><input class="input" id="uEmail" value="${esc(u.email || '')}" /></div>
-    ${!id ? '<div class="field"><label>Password</label><input class="input" id="uPassword" type="password" /></div>' : ''}
-    <div class="grid grid-2">
-      <div class="field"><label>Role</label><select class="select" id="uRole" onchange="onRoleChange()">
-        <option value="admin" ${u.role === 'admin' ? 'selected' : ''}>Admin</option>
-        <option value="manager" ${u.role === 'manager' ? 'selected' : ''}>Manager</option>
-        <option value="cashier" ${u.role === 'cashier' ? 'selected' : ''}>Cashier</option>
-      </select></div>
-      <div class="field"><label>Status</label><select class="select" id="uActive">
-        <option value="true" ${u.active ? 'selected' : ''}>Active</option>
-        <option value="false" ${!u.active ? 'selected' : ''}>Deactivated</option>
-      </select></div>
-    </div>
+  const u = id ? state.users.find(x => x.id === id) : null;
+  openModal(u ? 'Edit User' : 'Add User', `
+    <div class="field"><label>Full Name</label><input class="input" id="uName" value="${esc(u?.name || '')}" /></div>
+    <div class="field"><label>Username</label><input class="input" id="uUsername" value="${esc(u?.username || '')}" /></div>
+    <div class="field"><label>Password ${u ? '(leave blank to keep)' : ''}</label><input class="input" id="uPassword" type="password" placeholder="${u ? '••••••••' : 'Enter password'}" /></div>
+    <div class="field"><label>Role</label><select class="select" id="uRole" onchange="applyRoleDefaults()">
+      <option value="admin" ${u?.role === 'admin' ? 'selected' : ''}>Admin</option>
+      <option value="manager" ${u?.role === 'manager' ? 'selected' : ''}>Manager</option>
+      <option value="cashier" ${u?.role === 'cashier' ? 'selected' : ''}>Cashier</option>
+    </select></div>
     <div class="field"><label>Permissions</label>
-      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:4px">${perms}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:var(--bg-subtle);border-radius:8px">
+        ${ALL_PERMISSIONS.map(p => `<label style="display:flex;align-items:center;gap:4px;font-size:12px;cursor:pointer">
+          <input type="checkbox" class="uPerm" value="${p.key}" ${(!u || (u.permissions || []).includes(p.key)) ? 'checked' : ''} />
+          ${p.label}
+        </label>`).join('')}
+      </div>
     </div>
+    <div class="field"><label><input type="checkbox" id="uActive" ${!u || u.active ? 'checked' : ''} /> Active</label></div>
   `, `
     <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
-    <button class="btn btn-primary" onclick="saveUser('${id || ''}')">Save</button>
+    <button class="btn btn-primary" onclick="saveUser('${id || ''}')">${u ? 'Save' : 'Create'}</button>
   `);
 }
-function onRoleChange() {
+
+function applyRoleDefaults() {
   const role = document.getElementById('uRole').value;
   const defaults = ROLE_DEFAULTS[role] || [];
-  document.querySelectorAll('[data-perm]').forEach(cb => { cb.checked = defaults.includes(cb.dataset.perm); });
+  document.querySelectorAll('.uPerm').forEach(cb => { cb.checked = defaults.includes(cb.value); });
 }
+
 function saveUser(id) {
   const name = document.getElementById('uName').value.trim();
   const username = document.getElementById('uUsername').value.trim();
-  const email = document.getElementById('uEmail').value.trim();
-  const role = document.getElementById('uRole').value;
-  const active = document.getElementById('uActive').value === 'true';
-  const permissions = Array.from(document.querySelectorAll('[data-perm]:checked')).map(cb => cb.dataset.perm);
-  if (!name) return toast('Name required', 'error');
-  let saved;
-  if (id) { saved = state.users.find(x => x.id === id); Object.assign(saved, { name, username, email, role, active, permissions }); }
-  else {
-    const password = document.getElementById('uPassword').value;
-    if (password.length < 6) return toast('Password must be 6+ chars', 'error');
-    saved = { id: uid(), name, username, email, password, role, active, permissions };
-    state.users.push(saved);
-  }
-  persist(); syncDoc('users', saved);
+  const password = document.getElementById('uPassword').value;
+  if (!name || !username) return toast('Name and username required', 'error');
+  if (!id && !password) return toast('Password required for new user', 'error');
+  const perms = Array.from(document.querySelectorAll('.uPerm:checked')).map(cb => cb.value);
+  const data = {
+    id: id || uid(), name, username,
+    password: password || (id ? state.users.find(x => x.id === id)?.password : ''),
+    role: document.getElementById('uRole').value,
+    permissions: perms,
+    active: document.getElementById('uActive').checked
+  };
+  if (id) { const i = state.users.findIndex(x => x.id === id); state.users[i] = data; }
+  else state.users.push(data);
+  persist(); syncDoc('users', data);
   renderUsers(); updateLoginUserCount(); closeModal();
   toast(id ? 'User updated' : 'User created', 'success');
 }
+
 function deleteUser(id) {
-  if (id === state.user.id) return toast("You can't delete yourself", 'error');
   if (!confirm('Delete this user?')) return;
   state.users = state.users.filter(x => x.id !== id);
-  persist(); deleteSyncDoc('users', id);
-  renderUsers(); updateLoginUserCount();
-  toast('User deleted', 'success');
+  persist(); if (fbReady()) window.FB.remove('users', id);
+  renderUsers(); updateLoginUserCount(); toast('User deleted', 'success');
 }
 
+// ========== SETTINGS ==========
+function saveSettings() {
+  const rate = parseFloat(document.getElementById('setRate').value);
+  if (rate > 0) state.settings.rate = rate;
+  persist(); if (fbReady()) window.FB.save('settings', 'main', state.settings);
+  renderCart(); toast('Settings saved', 'success');
+}
 
-function renderCashClosing() {
-  const start = new Date(state.settings.cashSessionStart || new Date().toISOString());
-  const rows = state.receipts.filter(r => r.payment === 'cash' && new Date(r.date) >= start && r.status !== 'cancelled');
-  const usd = rows.reduce((a,r)=>a+Number(r.total||0),0);
-  const lbp = rows.reduce((a,r)=>a+Number(r.totalLBP ?? (r.total*(r.rate||state.settings.rate))),0);
-  document.getElementById('cashSessionSales').textContent = fmtUSD(usd);
-  document.getElementById('cashSessionLBP').textContent = fmtLBP(lbp);
-  document.getElementById('cashSessionCount').textContent = rows.length + ' receipts';
-  document.getElementById('cashSessionStart').textContent = start.toLocaleString();
-  const list = state.settings.cashClosings || [];
-  document.getElementById('cashClosingsTable').innerHTML = list.length ? [...list].reverse().map(c=>`<tr><td>${new Date(c.closedAt).toLocaleString()}</td><td>${esc(c.cashier||'')}</td><td>${fmtUSD(c.salesUSD)}</td><td>${fmtLBP(c.salesLBP)}</td><td>${c.receipts}</td><td>${c.countedUSD==null?'—':fmtUSD(c.countedUSD)}</td><td>${esc(c.note||'')}</td></tr>`).join('') : '<tr><td colspan="7"><div class="empty-state">No cash closings yet</div></td></tr>';
-}
-function closeCashSession() {
-  const start = new Date(state.settings.cashSessionStart || new Date().toISOString());
-  const rows = state.receipts.filter(r => r.payment === 'cash' && new Date(r.date) >= start && r.status !== 'cancelled');
-  const salesUSD = rows.reduce((a,r)=>a+Number(r.total||0),0);
-  const salesLBP = rows.reduce((a,r)=>a+Number(r.totalLBP ?? (r.total*(r.rate||state.settings.rate))),0);
-  const raw = document.getElementById('cashCountedUSD').value;
-  const closing = { id: uid(), closedAt: new Date().toISOString(), cashier: state.user?.name || 'Admin', salesUSD, salesLBP, receipts: rows.length, countedUSD: raw === '' ? null : Number(raw), note: document.getElementById('cashClosingNote').value.trim(), sessionStart: start.toISOString() };
-  if (!confirm(`Close cash register?\nCash sales: ${fmtUSD(salesUSD)}\nReceipts: ${rows.length}\nThe counter will reset to zero.`)) return;
-  state.settings.cashClosings = [...(state.settings.cashClosings||[]), closing];
-  state.settings.cashSessionStart = new Date().toISOString();
-  persist(); if (fbReady()) window.FB.save('settings','main',state.settings);
-  document.getElementById('cashCountedUSD').value=''; document.getElementById('cashClosingNote').value='';
-  renderCashClosing(); toast('Cash closed. Counter reset to zero.', 'success');
-}
-function loadReceiptLogo(event) {
-  const file = event.target.files?.[0]; if (!file) return;
-  if (file.size > 1024*1024) return toast('Please use a logo smaller than 1 MB', 'error');
-  const reader = new FileReader(); reader.onload = () => { state.settings.receiptLogo = reader.result; const img=document.getElementById('receiptLogoPreview'); img.src=reader.result; img.style.display='block'; }; reader.readAsDataURL(file);
-}
 function saveReceiptSettings() {
-  state.settings.receiptName = document.getElementById('setReceiptName').value.trim() || 'NEXUS POS';
+  state.settings.receiptName = document.getElementById('setReceiptName').value.trim();
   state.settings.receiptSubtitle = document.getElementById('setReceiptSubtitle').value.trim();
   state.settings.receiptFooter = document.getElementById('setReceiptFooter').value.trim();
-  persist(); if (fbReady()) window.FB.save('settings','main',state.settings);
+  persist(); if (fbReady()) window.FB.save('settings', 'main', state.settings);
   toast('Receipt details saved', 'success');
 }
 
-/* ============================================================
-   SETTINGS
-   ============================================================ */
-function saveSettings() {
-  const rate = parseFloat(document.getElementById('setRate').value);
-  if (isNaN(rate) || rate <= 0) return toast('Enter a valid rate', 'error');
-  state.settings.rate = rate;
-  persist();
-  if (fbReady()) window.FB.save('settings', 'main', state.settings);
-  renderCart();
-  toast('Settings saved', 'success');
+function loadReceiptLogo(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    state.settings.receiptLogo = reader.result;
+    const img = document.getElementById('receiptLogoPreview');
+    img.src = reader.result; img.style.display = 'block';
+    persist(); if (fbReady()) window.FB.save('settings', 'main', state.settings);
+  };
+  reader.readAsDataURL(file);
 }
+
 function exportData() {
-  const data = { users: state.users, products: state.products, customers: state.customers, suppliers: state.suppliers, receipts: state.receipts, expenses: state.expenses, debtHistory: state.debtHistory, settings: state.settings, exportedAt: new Date().toISOString() };
+  const data = {
+    products: state.products, customers: state.customers, suppliers: state.suppliers,
+    receipts: state.receipts, expenses: state.expenses, debtHistory: state.debtHistory,
+    stockHistory: state.stockHistory, users: state.users, settings: state.settings
+  };
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a'); a.href = url; a.download = `Casa_Chaghle-export-${Date.now()}.json`; a.click();
-  URL.revokeObjectURL(url);
-  toast('Data exported', 'success');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'casa-chaghle-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+  a.click();
+  toast('Backup downloaded', 'success');
 }
+
 function resetData() {
-  if (!confirm('⚠ This will permanently delete ALL data. Continue?')) return;
-  if (!confirm('Are you absolutely sure? This cannot be undone.')) return;
-  localStorage.clear();
+  if (!confirm('Reset ALL data? This deletes products, customers, receipts, everything except the admin user.')) return;
+  ['products', 'customers', 'suppliers', 'receipts', 'expenses', 'debtHistory', 'stockHistory', 'settings']
+    .forEach(k => localStorage.removeItem('Casa_Chaghle_' + k));
   location.reload();
 }
 
-/* ============================================================
-   MODAL
-   ============================================================ */
-function openModal(title, body, footer, wide) {
-  const modalEl = document.getElementById('modal');
-  if (wide) modalEl.classList.add('wide'); else modalEl.classList.remove('wide');
-  document.getElementById('modalTitle').textContent = title;
-  document.getElementById('modalBody').innerHTML = body;
-  document.getElementById('modalFooter').innerHTML = footer || '';
-  document.getElementById('modalOverlay').classList.add('active');
-}
-function closeModal() { document.getElementById('modalOverlay').classList.remove('active'); }
-
-/* ============================================================
-   CLOCK
-   ============================================================ */
+// ========== CLOCK & KEYBOARD ==========
 setInterval(() => {
   const el = document.getElementById('clock');
   if (el) el.textContent = new Date().toLocaleTimeString();
 }, 1000);
 
-/* ============================================================
-   KEYBOARD
-   ============================================================ */
-document.addEventListener('keydown', (e) => {
-  const modalOpen = document.getElementById('modalOverlay')?.classList.contains('active');
-  if (modalOpen && document.getElementById('modalTitle')?.textContent === 'Complete Sale') {
-    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); completeSale(); return; }
-    if (e.code === 'Space' && !['TEXTAREA','SELECT'].includes(document.activeElement?.tagName)) { e.preventDefault(); quickTender(); return; }
+document.addEventListener('keydown', e => {
+  if (document.getElementById('loginScreen').style.display !== 'none') {
+    if (e.key === 'Enter') login();
+    return;
   }
-  if (e.key === 'F2') { e.preventDefault(); if (state.user) { showView('pos'); document.getElementById('posSearch')?.focus(); } }
-  if (e.key === 'F4') { e.preventDefault(); if (state.user && state.cart.length) openCheckout(); }
+  if (e.key === 'F2') { e.preventDefault(); showView('pos'); setTimeout(() => document.getElementById('posSearch')?.focus(), 100); }
+  if (e.key === 'F4') { e.preventDefault(); if (state.cart.length) openCheckout(); }
   if (e.key === 'Escape') closeModal();
+  if (e.key === ' ' && document.getElementById('coCashUSD') && document.activeElement !== document.getElementById('coCashUSD')) {
+    e.preventDefault(); quickTender();
+  }
+  if (e.key === 'Enter' && document.getElementById('coCashUSD')) {
+    if (document.activeElement?.id !== 'coCashUSD') completeSale();
+  }
 });
 
-/* ============================================================
-   INIT
-   ============================================================ */
-window.addEventListener('firebase-ready', async () => { updateSyncBadge(); if (window.Casa_Chaghle_FRESH_INSTALL && !localStorage.getItem('Casa_Chaghle_cloud_cleaned_20261201')) { await window.FB.clearWorkspace(); localStorage.setItem('Casa_Chaghle_cloud_cleaned_20261201','1'); window.Casa_Chaghle_FRESH_INSTALL = false; } });
-setTimeout(updateSyncBadge, 1000);
-console.log('[Casa_Chaghle] Ready. Edit-receipt functions are globals:', typeof openEditReceipt);
+// Initialize
+rebuildProductIndexes();
 </script>
 </body>
 </html>
