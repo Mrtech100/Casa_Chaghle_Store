@@ -33,11 +33,13 @@ html, body { height: 100%; font-family: 'Inter', system-ui, sans-serif; backgrou
 ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 4px; }
 button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
 input, select, textarea { font-family: inherit; }
+
 .app { display: grid; grid-template-columns: var(--sidebar-w) 1fr; height: 100vh; }
+
+/* SIDEBAR */
 .sidebar { background: var(--sidebar-bg); border-right: 1px solid var(--sidebar-border); display: flex; flex-direction: column; padding: 20px 0; overflow-y: auto; }
 .brand { display: flex; align-items: center; gap: 12px; padding: 0 20px 24px; border-bottom: 1px solid var(--sidebar-border); margin-bottom: 16px; }
-.brand-logo { width: 40px; height: 40px; border-radius: 10px; background: linear-gradient(135deg, var(--blue-500), var(--violet)); display: grid; place-items: center; font-weight: 800; font-size: 18px; color: white; box-shadow: var(--shadow-glow); flex-shrink: 0; overflow: hidden; }
-.brand-logo img { width: 100%; height: 100%; object-fit: contain; background: white; }
+.brand-logo { width: 40px; height: 40px; border-radius: 10px; background: linear-gradient(135deg, var(--blue-500), var(--violet)); display: grid; place-items: center; font-weight: 800; font-size: 18px; color: white; box-shadow: var(--shadow-glow); flex-shrink: 0; }
 .brand-name { font-weight: 800; font-size: 16px; letter-spacing: -.02em; color: var(--text-900); }
 .brand-tag { font-size: 11px; color: var(--text-500); font-weight: 500; }
 .nav-section { padding: 8px 12px; }
@@ -56,6 +58,8 @@ input, select, textarea { font-family: inherit; }
 .user-info { flex: 1; min-width: 0; }
 .user-name { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text-900); }
 .user-role { font-size: 11px; color: var(--text-500); text-transform: capitalize; }
+
+/* MAIN */
 .main { display: flex; flex-direction: column; overflow: hidden; background: var(--bg-app); }
 .topbar { height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 28px; border-bottom: 1px solid var(--border); background: white; flex-shrink: 0; }
 .page-title { font-size: 18px; font-weight: 700; letter-spacing: -.02em; color: var(--text-900); }
@@ -63,16 +67,18 @@ input, select, textarea { font-family: inherit; }
 .topbar-actions { display: flex; align-items: center; gap: 10px; }
 .icon-btn { width: 38px; height: 38px; border-radius: 9px; background: white; border: 1px solid var(--border); display: grid; place-items: center; color: var(--text-500); transition: all var(--transition); }
 .icon-btn:hover { background: var(--blue-50); color: var(--blue-600); border-color: var(--blue-100); }
-.clock { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--text-700); padding: 8px 14px; background: var(--bg-subtle); border-radius: 9px; border: 1px solid var(--border); font-weight: 600; min-width: 96px; text-align: center; }
+.clock { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--text-700); padding: 8px 14px; background: var(--bg-subtle); border-radius: 9px; border: 1px solid var(--border); font-weight: 600; }
 .content { flex: 1; overflow-y: auto; padding: 24px 28px 32px; }
 .view { display: none; animation: fadeIn .35s ease; }
 .view.active { display: block; }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
 .sync-badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 20px; font-size: 11.5px; font-weight: 700; }
 .sync-badge.online { background: var(--emerald-50); color: var(--emerald-700); }
 .sync-badge.offline { background: var(--amber-50); color: var(--amber-700); }
 .sync-badge::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: pulse 2s infinite; }
 @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
+
 .grid { display: grid; gap: 16px; }
 .grid-4 { grid-template-columns: repeat(4, 1fr); }
 .grid-3 { grid-template-columns: repeat(3, 1fr); }
@@ -90,6 +96,7 @@ input, select, textarea { font-family: inherit; }
 .stat-delta.neg { color: var(--rose-700); }
 .section-title { font-size: 15px; font-weight: 700; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; color: var(--text-900); }
 .section-title small { font-size: 12px; font-weight: 500; color: var(--text-500); }
+
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 18px; border-radius: 9px; font-size: 13.5px; font-weight: 600; transition: all var(--transition); border: 1px solid transparent; white-space: nowrap; }
 .btn-primary { background: linear-gradient(135deg, var(--blue-500), var(--blue-600)); color: white; box-shadow: 0 4px 12px rgba(59,130,246,.3); }
 .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(59,130,246,.4); }
@@ -104,6 +111,7 @@ input, select, textarea { font-family: inherit; }
 .btn-sm { padding: 6px 12px; font-size: 12px; }
 .btn-block { width: 100%; }
 .btn:disabled { opacity: .5; cursor: not-allowed; transform: none !important; }
+
 .input, .select, textarea { width: 100%; padding: 10px 14px; background: white; border: 1px solid var(--border); border-radius: 9px; color: var(--text-900); font-size: 13.5px; transition: all var(--transition); outline: none; }
 .input:focus, .select:focus, textarea:focus { border-color: var(--blue-500); box-shadow: 0 0 0 3px rgba(59,130,246,.15); }
 .input::placeholder { color: var(--text-400); }
@@ -112,6 +120,7 @@ input, select, textarea { font-family: inherit; }
 .search-wrap { position: relative; }
 .search-wrap .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-400); pointer-events: none; }
 .search-wrap .input { padding-left: 42px; }
+
 .table-wrap { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
 table { width: 100%; border-collapse: collapse; }
 th { text-align: left; padding: 14px 16px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--text-500); background: var(--bg-subtle); border-bottom: 1px solid var(--border); white-space: nowrap; }
@@ -130,6 +139,7 @@ tbody tr:hover { background: var(--blue-50); }
 .mono { font-family: 'JetBrains Mono', monospace; font-weight: 500; }
 .barcode-cell { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-500); font-weight: 600; }
 .barcode-cell.empty { color: var(--text-400); font-style: italic; font-weight: 500; }
+
 .pos-grid { display: grid; grid-template-columns: 1fr 420px; gap: 20px; height: calc(100vh - 64px - 48px); }
 .pos-products { display: flex; flex-direction: column; gap: 16px; overflow: hidden; }
 .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; overflow-y: auto; padding-right: 4px; padding-bottom: 8px; }
@@ -172,11 +182,13 @@ tbody tr:hover { background: var(--blue-50); }
 .mode-toggle { display: flex; background: var(--bg-subtle); border-radius: 9px; padding: 3px; gap: 2px; margin-bottom: 12px; border: 1px solid var(--border); }
 .mode-toggle button { flex: 1; padding: 7px; border-radius: 6px; font-size: 12px; font-weight: 700; color: var(--text-500); }
 .mode-toggle button.active { background: white; color: var(--blue-600); box-shadow: var(--shadow-sm); }
+
 .barcode-scan-wrap { position: relative; }
 .barcode-scan-wrap .scan-btn { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); padding: 6px 10px; background: var(--blue-50); color: var(--blue-600); border-radius: 6px; font-size: 11px; font-weight: 700; display: flex; align-items: center; gap: 4px; }
 .barcode-scan-wrap .scan-btn:hover { background: var(--blue-100); }
 .barcode-scan-wrap .input { padding-right: 90px; }
 .scan-active { box-shadow: 0 0 0 3px rgba(59,130,246,.25) !important; border-color: var(--blue-500) !important; }
+
 .modal-overlay { position: fixed; inset: 0; background: rgba(15,23,42,.35); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 20px; }
 .modal-overlay.active { display: flex; }
 .modal { background: white; border: 1px solid var(--border); border-radius: var(--radius-lg); width: 100%; max-width: 540px; max-height: 90vh; overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow-lg); }
@@ -187,6 +199,7 @@ tbody tr:hover { background: var(--blue-50); }
 .modal-close:hover { background: var(--bg-subtle); color: var(--text-900); }
 .modal-body { padding: 24px; overflow-y: auto; flex: 1; background: white; }
 .modal-footer { padding: 16px 24px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 10px; background: var(--bg-subtle); }
+
 .toast-container { position: fixed; top: 20px; right: 20px; z-index: 2000; display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
 .toast { background: white; border: 1px solid var(--border); border-left: 4px solid var(--blue-500); border-radius: 10px; padding: 12px 16px; min-width: 280px; display: flex; align-items: center; gap: 10px; box-shadow: var(--shadow-lg); pointer-events: auto; font-size: 13.5px; font-weight: 600; color: var(--text-900); }
 .toast.success { border-left-color: var(--emerald); }
@@ -197,13 +210,17 @@ tbody tr:hover { background: var(--blue-50); }
 .toast.error .toast-icon { color: var(--rose); }
 .toast.warn .toast-icon { color: var(--amber); }
 .toast.info .toast-icon { color: var(--blue-500); }
+
 .login-screen { position: fixed; inset: 0; display: grid; place-items: center; background: radial-gradient(circle at 30% 30%, #e0eaff 0%, var(--bg-app) 60%); z-index: 3000; padding: 20px; }
 .login-card { background: white; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 40px; width: 100%; max-width: 420px; box-shadow: var(--shadow-lg); }
-.login-logo { width: 60px; height: 60px; border-radius: 14px; background: linear-gradient(135deg, var(--blue-500), var(--violet)); display: grid; place-items: center; font-weight: 800; font-size: 26px; color: white; margin: 0 auto 20px; box-shadow: var(--shadow-glow); overflow: hidden; }
-.login-logo img { width: 100%; height: 100%; object-fit: contain; background: white; }
+.login-logo { width: 60px; height: 60px; border-radius: 14px; background: linear-gradient(135deg, var(--blue-500), var(--violet)); display: grid; place-items: center; font-weight: 800; font-size: 26px; color: white; margin: 0 auto 20px; box-shadow: var(--shadow-glow); }
 .login-title { font-size: 22px; font-weight: 800; text-align: center; letter-spacing: -.03em; margin-bottom: 6px; color: var(--text-900); }
 .login-sub { font-size: 13px; color: var(--text-500); text-align: center; margin-bottom: 28px; }
 .login-hint { font-size: 11.5px; color: var(--text-500); text-align: center; margin-top: 20px; padding: 10px; background: var(--bg-subtle); border-radius: 8px; line-height: 1.6; }
+.login-tabs { display: flex; background: var(--bg-subtle); border-radius: 9px; padding: 3px; gap: 2px; margin-bottom: 20px; border: 1px solid var(--border); }
+.login-tabs button { flex: 1; padding: 8px; border-radius: 6px; font-size: 12.5px; font-weight: 700; color: var(--text-500); }
+.login-tabs button.active { background: white; color: var(--blue-600); box-shadow: var(--shadow-sm); }
+
 .chart-card { padding: 20px; }
 .chart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
 .chart-legend { display: flex; gap: 16px; font-size: 12px; color: var(--text-500); }
@@ -214,6 +231,7 @@ tbody tr:hover { background: var(--blue-50); }
 .bar { width: 100%; border-radius: 6px 6px 0 0; background: linear-gradient(180deg, var(--blue-400), var(--blue-600)); min-height: 4px; }
 .bar-label { font-size: 11px; color: var(--text-500); font-weight: 700; }
 .bar-value { font-size: 10px; color: var(--text-700); font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+
 .receipt { background: white; color: var(--text-900); padding: 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; border-radius: 8px; border: 1px solid var(--border); max-height: 60vh; overflow-y: auto; }
 .receipt h3 { text-align: center; font-size: 15px; margin-bottom: 4px; color: var(--text-900); }
 .receipt .r-sub { text-align: center; font-size: 10px; color: var(--text-500); margin-bottom: 12px; }
@@ -226,12 +244,14 @@ tbody tr:hover { background: var(--blue-50); }
 .receipt .currency-summary { background: var(--bg-subtle); padding: 10px; border-radius: 8px; margin: 10px 0; }
 .receipt .currency-summary .cs-row { display: flex; justify-content: space-between; padding: 3px 0; font-size: 11px; }
 .receipt .currency-summary .cs-row.total { font-weight: 800; font-size: 13px; color: var(--text-900); border-top: 1px dashed var(--border-strong); padding-top: 6px; margin-top: 4px; }
+
 .edit-line { display: grid; grid-template-columns: 1fr 70px 80px 80px 32px; gap: 8px; align-items: center; padding: 10px; background: var(--bg-subtle); border-radius: 9px; margin-bottom: 6px; border: 1px solid var(--border); }
 .edit-line .el-name { font-weight: 700; font-size: 13px; color: var(--text-900); }
 .edit-line .el-sku { font-size: 11px; color: var(--text-500); font-family: 'JetBrains Mono', monospace; }
 .edit-line input { padding: 6px 8px; font-size: 12px; border: 1px solid var(--border); border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-weight: 700; text-align: right; background: white; color: var(--text-900); }
 .edit-line input:focus { outline: none; border-color: var(--blue-500); box-shadow: 0 0 0 2px rgba(59,130,246,.15); }
 .edit-line .el-total { font-family: 'JetBrains Mono', monospace; font-weight: 800; color: var(--blue-600); text-align: right; }
+
 .debt-grid { display: grid; grid-template-columns: 1fr 380px; gap: 20px; }
 .debt-summary { background: linear-gradient(135deg, var(--blue-500), var(--violet)); color: white; padding: 24px; border-radius: var(--radius-lg); box-shadow: var(--shadow-md); }
 .debt-summary .ds-label { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; opacity: .85; }
@@ -245,6 +265,7 @@ tbody tr:hover { background: var(--blue-50); }
 .debt-name { font-weight: 700; font-size: 14px; color: var(--text-900); }
 .debt-meta { font-size: 11.5px; color: var(--text-500); margin-top: 2px; }
 .debt-amount { font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 15px; color: var(--rose-700); }
+
 .user-access-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
 .access-card { background: white; border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
 .access-card:hover { border-color: var(--blue-100); box-shadow: var(--shadow-sm); }
@@ -255,6 +276,7 @@ tbody tr:hover { background: var(--blue-50); }
 .access-card .ac-perms { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
 .perm-chip { font-size: 10.5px; padding: 3px 8px; border-radius: 12px; background: var(--bg-subtle); color: var(--text-700); font-weight: 600; }
 .perm-chip.on { background: var(--blue-50); color: var(--blue-600); }
+
 .row { display: flex; align-items: center; gap: 10px; }
 .spacer { flex: 1; }
 .text-muted { color: var(--text-500); }
@@ -265,6 +287,8 @@ tbody tr:hover { background: var(--blue-50); }
 .empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 60px 20px; color: var(--text-400); text-align: center; gap: 12px; }
 .kbd { display: inline-block; padding: 2px 6px; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 4px; font-size: 10.5px; font-family: 'JetBrains Mono', monospace; color: var(--text-700); font-weight: 700; }
 .helper-text { font-size: 11px; color: var(--text-500); margin-top: 4px; line-height: 1.4; }
+
+/* Compact receipts list and thermal printer layout */
 #view-receipts th, #view-receipts td { padding: 7px 8px; font-size: 11px; }
 #view-receipts .btn-sm { padding: 4px 7px; font-size: 10px; }
 @media print {
@@ -295,14 +319,16 @@ tbody tr:hover { background: var(--blue-50); }
 <!-- LOGIN -->
 <div class="login-screen" id="loginScreen">
   <div class="login-card">
-    <div class="login-logo" id="loginLogo">C</div>
+    <div class="login-logo">N</div>
     <div class="login-title">Casa_Chaghle</div>
-    <div class="login-sub">Sign in to your workspace</div>
+    <div class="login-sub" id="loginSub">Sign in to your workspace</div>
+
     <div id="signInForm">
-      <div class="field"><label>Username</label><input class="input" id="loginUser" autocomplete="username" placeholder="admin" /></div>
-      <div class="field"><label>Password</label><input class="input" id="loginPass" type="password" autocomplete="current-password" placeholder="admin123" /></div>
+      <div class="field"><label>Email or Local Username</label><input class="input" id="loginUser" autocomplete="username" placeholder="Enter username or email" /></div>
+      <div class="field"><label>Password</label><input class="input" id="loginPass" type="password" autocomplete="current-password" placeholder="Enter password" /></div>
       <button class="btn btn-primary btn-block btn-lg" onclick="login()">Sign In</button>
     </div>
+
     <div class="login-hint">
       <div id="firebaseStatusLine">🔌 Firebase: initializing…</div>
       <div style="margin-top:6px" id="loginUserCount">1 user</div>
@@ -314,7 +340,7 @@ tbody tr:hover { background: var(--blue-50); }
 <div class="app" id="app" style="display:none">
   <aside class="sidebar">
     <div class="brand">
-      <div class="brand-logo" id="brandLogo">C</div>
+      <div class="brand-logo">N</div>
       <div class="brand-text"><div class="brand-name">Casa_Chaghle</div><div class="brand-tag">Retail & Wholesale</div></div>
     </div>
     <nav>
@@ -606,52 +632,6 @@ tbody tr:hover { background: var(--blue-50); }
       <!-- SETTINGS -->
       <section class="view" id="view-settings">
         <div class="grid grid-2">
-          <!-- NEW: Admin Account Editing Card -->
-          <div class="card" style="grid-column:1/-1;border:2px solid var(--blue-100);background:linear-gradient(180deg,#f8fbff 0%,white 60%)">
-            <div class="section-title" style="margin-bottom:6px">
-              <span>🔐 Admin Account</span>
-              <span class="badge badge-blue">Live</span>
-            </div>
-            <div class="text-sm text-muted mb-4">Change the administrator's display name, username, and password. The login screen updates instantly. You'll be signed out after changing credentials.</div>
-            <div class="grid grid-2" style="gap:16px">
-              <div class="field" style="margin-bottom:0">
-                <label>Display Name</label>
-                <input class="input" id="adminName" placeholder="Admin User" />
-              </div>
-              <div class="field" style="margin-bottom:0">
-                <label>Username</label>
-                <input class="input" id="adminUsername" placeholder="admin" autocomplete="off" />
-              </div>
-              <div class="field" style="margin-bottom:0">
-                <label>New Password</label>
-                <input class="input" id="adminPassword" type="password" placeholder="Leave blank to keep current" autocomplete="new-password" />
-              </div>
-              <div class="field" style="margin-bottom:0">
-                <label>Confirm New Password</label>
-                <input class="input" id="adminPasswordConfirm" type="password" placeholder="Re-enter new password" autocomplete="new-password" />
-              </div>
-            </div>
-            <div class="row mt-4" style="justify-content:flex-end;gap:10px">
-              <button class="btn btn-secondary" onclick="resetAdminForm()">Reset</button>
-              <button class="btn btn-primary" onclick="saveAdminAccount()">Save Admin Account</button>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="section-title">Brand & Logo</div>
-            <div class="field">
-              <label>App Logo (shown in sidebar & login)</label>
-              <input class="input" id="setAppLogo" type="file" accept="image/*" onchange="loadAppLogo(event)" />
-              <div class="helper-text">Upload a square PNG/JPG (e.g. 128×128). Stored locally and synced to Firebase.</div>
-              <div class="row mt-4" style="gap:12px">
-                <div id="appLogoPreviewWrap" style="display:none;width:64px;height:64px;border-radius:12px;overflow:hidden;border:1px solid var(--border);background:var(--bg-subtle)">
-                  <img id="appLogoPreview" style="width:100%;height:100%;object-fit:contain" />
-                </div>
-                <button class="btn btn-secondary btn-sm" onclick="removeAppLogo()" id="removeAppLogoBtn" style="display:none">Remove Logo</button>
-              </div>
-            </div>
-            <button class="btn btn-primary" onclick="saveAppLogo()">Save Logo</button>
-          </div>
           <div class="card">
             <div class="section-title">Currency & Exchange</div>
             <div class="field"><label>Exchange Rate (LBP per USD)</label><input class="input" id="setRate" type="number" value="90000" /></div>
@@ -659,10 +639,10 @@ tbody tr:hover { background: var(--blue-50); }
           </div>
           <div class="card">
             <div class="section-title">Receipt Details & Logo</div>
-            <div class="field"><label>Receipt / Store Name</label><input class="input" id="setReceiptName" placeholder="Casa_Chaghle" /></div>
+            <div class="field"><label>Receipt / Store Name</label><input class="input" id="setReceiptName" placeholder="NEXUS POS" /></div>
             <div class="field"><label>Receipt Subtitle</label><input class="input" id="setReceiptSubtitle" placeholder="Retail & Wholesale" /></div>
             <div class="field"><label>Phone / Address / Footer</label><textarea class="input" id="setReceiptFooter" rows="3" placeholder="Contact details or thank-you message"></textarea></div>
-            <div class="field"><label>Receipt Logo (optional)</label><input class="input" id="setReceiptLogo" type="file" accept="image/*" onchange="loadReceiptLogo(event)" /><div class="helper-text">Upload a small PNG or JPG logo for printed receipts.</div><img id="receiptLogoPreview" style="display:none;max-width:120px;max-height:70px;margin-top:8px;object-fit:contain" /></div>
+            <div class="field"><label>Logo (optional)</label><input class="input" id="setReceiptLogo" type="file" accept="image/*" onchange="loadReceiptLogo(event)" /><div class="helper-text">Upload a small PNG or JPG logo for printed receipts.</div><img id="receiptLogoPreview" style="display:none;max-width:120px;max-height:70px;margin-top:8px;object-fit:contain" /></div>
             <button class="btn btn-primary" onclick="saveReceiptSettings()">Save Receipt Details</button>
           </div>
           <div class="card">
@@ -755,33 +735,48 @@ window.addEventListener('offline', () => { window.FB.online = false; if (window.
 window.dispatchEvent(new CustomEvent('firebase-ready'));
 </script>
 
+<!-- CASA CHAGHLE SERVER BACKEND ADAPTER (enable only after deploying the companion Firebase package) -->
+<script type="module">
+import { getApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-functions.js";
+const functions = getFunctions(getApp(), 'europe-west1');
+const call = name => httpsCallable(functions, name);
+window.CasaBackend = {
+  createSale: async receipt => (await call('createSale')({ receipt })).data,
+  getMyStaffProfile: async () => (await call('getMyStaffProfile')({})).data,
+  editReceipt: async payload => (await call('editReceipt')(payload)).data,
+  saveProduct: async payload => (await call('saveProduct')(payload)).data,
+  deleteProduct: async id => (await call('deleteProduct')({ id })).data,
+  recordCustomerPayment: async payload => (await call('recordCustomerPayment')(payload)).data,
+  listActivity: async payload => (await call('listActivity')(payload)).data,
+  listProducts: async payload => (await call('listProducts')(payload)).data,
+  listReceipts: async payload => (await call('listReceipts')(payload)).data,
+  getReportSummary: async payload => (await call('getReportSummary')(payload)).data
+};
+window.dispatchEvent(new CustomEvent('casa-backend-ready'));
+</script>
+
 <!-- MAIN APP -->
 <script>
-// ============================================================
-// CLEAN BUILD v4 — Blank POS + Editable Logo + Editable Admin + LIVE CLOCK
-// Only the default admin login remains on first run.
-// ============================================================
-
-// ---- ONE-TIME HARD RESET: wipe ALL Casa_Chaghle_* keys on first run ----
-(function hardResetIfNeeded() {
-  const RESET_FLAG = 'Casa_Chaghle_blank_reset_v3';
-  if (localStorage.getItem(RESET_FLAG) === '1') return;
-  try {
-    Object.keys(localStorage).forEach(k => {
-      if (k.startsWith('Casa_Chaghle_')) localStorage.removeItem(k);
-    });
-    localStorage.setItem(RESET_FLAG, '1');
-  } catch (e) { console.warn('[Reset] Could not clear storage:', e); }
-})();
+window.CASA_BACKEND_MODE = false; // Set true only after deploying Functions, staff records, and Firestore rules.
+const CASA_SERVER_PAGING = { productCursor: null, receiptCursor: null, productQuery: '', productsBusy: false, productRequestId: 0, receiptsBusy: false };
 
 const DB = {
   get(k, fb) { try { const v = localStorage.getItem('Casa_Chaghle_' + k); return v ? JSON.parse(v) : fb; } catch { return fb; } },
   set(k, v) {
     try { localStorage.setItem('Casa_Chaghle_' + k, JSON.stringify(v)); return true; }
-    catch (e) { console.error('[Storage] Could not persist ' + k, e); return false; }
+    catch (e) {
+      console.error('[Storage] Could not persist ' + k, e);
+      if (e && (e.name === 'QuotaExceededError' || e.code === 22)) {
+        window.CASA_STORAGE_FULL = true;
+        setTimeout(() => { if (typeof toast === 'function') toast('Browser storage is full. Cloud backup/export is essential; avoid clearing browser data.', 'error'); }, 0);
+      }
+      return false;
+    }
   }
 };
 
+// Large-catalog UI safeguards: keep DOM output bounded and reuse normalized search data.
 const UI_PAGE_LIMITS = { productGrid: 120, productsTable: 250, receiptsTable: 250, reportRows: 250 };
 let productSearchIndexSource = null;
 let productSearchIndex = [];
@@ -817,6 +812,7 @@ function renderLimitNote(total, shown) {
   return total > shown ? `<div class="text-sm text-muted" style="padding:10px;text-align:center">Showing ${shown.toLocaleString()} of ${total.toLocaleString()} matches. Refine your search to narrow results.</div>` : '';
 }
 const toArr = v => Array.isArray(v) ? v : [];
+// Preserve existing browser data during the backend migration; do not auto-clear local storage.
 
 const ALL_PERMISSIONS = [
   { key: 'pos', label: 'Point of Sale' }, { key: 'products', label: 'Products' },
@@ -831,31 +827,21 @@ const ROLE_DEFAULTS = {
   cashier: ['pos', 'customers', 'debts']
 };
 
-// ===================== STATE — ALL DATA ARRAYS EMPTY =====================
 const state = {
   user: null,
   users: toArr(DB.get('users', [
     { id: 'u1', username: 'admin', password: 'admin123', name: 'Admin User', role: 'admin', permissions: ROLE_DEFAULTS.admin, active: true }
   ])),
-  products: toArr(DB.get('products', [])),
+  products: window.CASA_BACKEND_MODE ? [] : toArr(DB.get('products', [])),
   customers: toArr(DB.get('customers', [])),
   suppliers: toArr(DB.get('suppliers', [])),
-  receipts: toArr(DB.get('receipts', [])),
+  receipts: window.CASA_BACKEND_MODE ? [] : toArr(DB.get('receipts', [])),
   expenses: toArr(DB.get('expenses', [])),
-  debtHistory: toArr(DB.get('debtHistory', [])),
-  stockHistory: toArr(DB.get('stockHistory', [])),
+  debtHistory: window.CASA_BACKEND_MODE ? [] : toArr(DB.get('debtHistory', [])),
+  stockHistory: window.CASA_BACKEND_MODE ? [] : toArr(DB.get('stockHistory', [])),
   cart: [],
   priceMode: 'retail',
-  settings: DB.get('settings', {
-    rate: 90000,
-    appLogo: '',
-    receiptName: 'Casa_Chaghle',
-    receiptSubtitle: 'Retail & Wholesale',
-    receiptFooter: 'Thank you for your business!',
-    receiptLogo: '',
-    cashSessionStart: new Date().toISOString(),
-    cashClosings: []
-  }),
+  settings: DB.get('settings', { rate: 90000, receiptName: 'NEXUS POS', receiptSubtitle: 'Retail & Wholesale', receiptFooter: 'Thank you!', receiptLogo: '', cashSessionStart: new Date().toISOString(), cashClosings: [] }),
   editingProductId: null
 };
 
@@ -866,12 +852,7 @@ state.users = state.users.map(u => ({
 }));
 state.products = state.products.map(p => ({ barcode: '', ...p }));
 if (!state.settings || typeof state.settings.rate !== 'number') state.settings = { rate: 90000 };
-state.settings = {
-  appLogo: '',
-  receiptName: 'Casa_Chaghle', receiptSubtitle: 'Retail & Wholesale',
-  receiptFooter: 'Thank you for your business!', receiptLogo: '',
-  cashSessionStart: new Date().toISOString(), cashClosings: [], ...state.settings
-};
+state.settings = { receiptName: 'NEXUS POS', receiptSubtitle: 'Retail & Wholesale', receiptFooter: 'Thank you!', receiptLogo: '', cashSessionStart: new Date().toISOString(), cashClosings: [], ...state.settings };
 if (!state.settings.cashSessionStart) state.settings.cashSessionStart = new Date().toISOString();
 
 function persist() {
@@ -881,150 +862,7 @@ function persist() {
   DB.set('debtHistory', state.debtHistory); DB.set('stockHistory', state.stockHistory); DB.set('settings', state.settings);
 }
 
-// ===================== NEW: LIVE CLOCK =====================
-function startLiveClock() {
-  const el = document.getElementById('clock');
-  if (!el) return;
-  const tick = () => {
-    const now = new Date();
-    el.textContent = now.toLocaleTimeString('en-GB', { hour12: false }); // HH:MM:SS
-  };
-  tick();
-  setInterval(tick, 1000);
-}
-
-// ===================== NEW: ADMIN ACCOUNT EDITING =====================
-function getAdminUser() {
-  // Find the primary admin account (role === 'admin', not deleted). Fallback to first user.
-  return state.users.find(u => u.role === 'admin' && u.active !== false)
-      || state.users.find(u => u.role === 'admin')
-      || state.users[0];
-}
-
-function fillAdminForm() {
-  const admin = getAdminUser();
-  if (!admin) return;
-  const nameEl = document.getElementById('adminName');
-  const userEl = document.getElementById('adminUsername');
-  const passEl = document.getElementById('adminPassword');
-  const pass2El = document.getElementById('adminPasswordConfirm');
-  if (nameEl) nameEl.value = admin.name || '';
-  if (userEl) userEl.value = admin.username || admin.email || '';
-  if (passEl) passEl.value = '';
-  if (pass2El) pass2El.value = '';
-}
-
-function resetAdminForm() {
-  fillAdminForm();
-  toast('Admin form reset', 'info');
-}
-
-function saveAdminAccount() {
-  const admin = getAdminUser();
-  if (!admin) return toast('No admin account found', 'error');
-
-  const newName = document.getElementById('adminName').value.trim();
-  const newUsername = document.getElementById('adminUsername').value.trim();
-  const newPass = document.getElementById('adminPassword').value;
-  const newPass2 = document.getElementById('adminPasswordConfirm').value;
-
-  if (!newName) return toast('Display name cannot be empty', 'error');
-  if (!newUsername) return toast('Username cannot be empty', 'error');
-
-  // Uniqueness check on username (excluding the admin itself)
-  const clash = state.users.find(u => u.id !== admin.id && (u.username === newUsername || u.email === newUsername));
-  if (clash) return toast('That username is already taken', 'error');
-
-  // Password validation (only if user is changing it)
-  let passwordChanged = false;
-  if (newPass || newPass2) {
-    if (newPass.length < 4) return toast('Password must be at least 4 characters', 'error');
-    if (newPass !== newPass2) return toast('Passwords do not match', 'error');
-    passwordChanged = true;
-  }
-
-  admin.name = newName;
-  admin.username = newUsername;
-  if (passwordChanged) admin.password = newPass;
-
-  persist();
-  if (fbReady()) syncDoc('users', admin);
-  updateLoginUserCount();
-
-  // Update the displayed user chip if this admin is the logged-in user
-  if (state.user && state.user.id === admin.id) {
-    state.user = admin;
-    const nameNode = document.getElementById('userName');
-    const avatarNode = document.getElementById('userAvatar');
-    if (nameNode) nameNode.textContent = admin.name;
-    if (avatarNode) avatarNode.textContent = admin.name[0].toUpperCase();
-  }
-
-  toast('Admin account updated — please sign in again', 'success');
-  // Sign out so the new credentials take effect immediately
-  setTimeout(() => logout(), 900);
-}
-
-// ===================== LOGO HANDLING =====================
-function applyLogoToUI() {
-  const brandLogo = document.getElementById('brandLogo');
-  if (brandLogo) {
-    if (state.settings.appLogo) brandLogo.innerHTML = `<img src="${state.settings.appLogo}" alt="logo" />`;
-    else brandLogo.textContent = 'C';
-  }
-  const loginLogo = document.getElementById('loginLogo');
-  if (loginLogo) {
-    if (state.settings.appLogo) loginLogo.innerHTML = `<img src="${state.settings.appLogo}" alt="logo" />`;
-    else loginLogo.textContent = 'C';
-  }
-}
-
-function loadAppLogo(event) {
-  const file = event.target.files[0];
-  if (!file) return;
-  if (!file.type.startsWith('image/')) return toast('Please select an image file', 'error');
-  if (file.size > 500 * 1024) return toast('Logo too large (max 500KB)', 'warn');
-  const reader = new FileReader();
-  reader.onload = (e) => {
-    const dataUrl = e.target.result;
-    window._pendingAppLogo = dataUrl;
-    const preview = document.getElementById('appLogoPreview');
-    const wrap = document.getElementById('appLogoPreviewWrap');
-    const rm = document.getElementById('removeAppLogoBtn');
-    if (preview) preview.src = dataUrl;
-    if (wrap) wrap.style.display = 'block';
-    if (rm) rm.style.display = 'inline-flex';
-  };
-  reader.readAsDataURL(file);
-}
-
-function saveAppLogo() {
-  const dataUrl = window._pendingAppLogo || (document.getElementById('appLogoPreview')?.src);
-  if (!dataUrl) return toast('No logo selected', 'warn');
-  state.settings.appLogo = dataUrl;
-  persist();
-  applyLogoToUI();
-  if (fbReady()) window.FB.save('settings', 'main', state.settings);
-  window._pendingAppLogo = null;
-  toast('App logo saved', 'success');
-}
-
-function removeAppLogo() {
-  state.settings.appLogo = '';
-  persist();
-  applyLogoToUI();
-  if (fbReady()) window.FB.save('settings', 'main', state.settings);
-  const wrap = document.getElementById('appLogoPreviewWrap');
-  const rm = document.getElementById('removeAppLogoBtn');
-  const preview = document.getElementById('appLogoPreview');
-  if (wrap) wrap.style.display = 'none';
-  if (rm) rm.style.display = 'none';
-  if (preview) preview.src = '';
-  window._pendingAppLogo = null;
-  toast('App logo removed', 'info');
-}
-
-// ===================== STOCK MOVEMENT =====================
+// Central stock ledger: every stock change is recorded locally and synced to Firestore.
 function recordStockMovement(product, change, reason, receiptId = null, beforeOverride = null) {
   const qtyChange = Number(change) || 0;
   if (!product || !qtyChange) return;
@@ -1038,7 +876,6 @@ function recordStockMovement(product, change, reason, receiptId = null, beforeOv
   state.stockHistory.unshift(movement);
   syncDoc('stockHistory', movement);
 }
-
 function stockQuantityMap(items) {
   const map = new Map();
   (items || []).forEach(item => {
@@ -1047,7 +884,6 @@ function stockQuantityMap(items) {
   });
   return map;
 }
-
 function applyReceiptStockChange(oldItems, newItems, receipt) {
   const oldQty = stockQuantityMap(oldItems), newQty = stockQuantityMap(newItems);
   const ids = new Set([...oldQty.keys(), ...newQty.keys()]);
@@ -1070,7 +906,6 @@ function applyReceiptStockChange(oldItems, newItems, receipt) {
   });
   return { ok: true };
 }
-
 function renderStockHistory() {
   const tbody = document.getElementById('stockHistoryTable');
   if (!tbody) return;
@@ -1118,7 +953,7 @@ function applyRemote(key, docs) {
 
 function refreshUIFor(key) {
   if (key === 'products') { renderProductGrid(); renderProductsTable(); refreshDashboard(); }
-  if (key === 'customers') { renderCustomersTable(); updateDebtBadge(); }
+  if (key === 'customers') { renderCustomersTable(); renderDebts(); updateDebtBadge(); }
   if (key === 'suppliers') renderSuppliersTable();
   if (key === 'receipts') { renderReceipts(); renderReports(); refreshDashboard(); }
   if (key === 'expenses') renderExpenses();
@@ -1127,14 +962,82 @@ function refreshUIFor(key) {
   if (key === 'users') { renderUsers(); updateLoginUserCount(); }
 }
 
+async function loadBackendProducts({ reset = true, query = '' } = {}) {
+  if (!window.CasaBackend || (CASA_SERVER_PAGING.productsBusy && !reset)) return;
+  const requestId = ++CASA_SERVER_PAGING.productRequestId;
+  CASA_SERVER_PAGING.productsBusy = true;
+  try {
+    const result = await window.CasaBackend.listProducts({ query, limit: 100, cursor: reset ? null : CASA_SERVER_PAGING.productCursor });
+    if (requestId !== CASA_SERVER_PAGING.productRequestId) return;
+    if (reset) state.products = [];
+    const byId = new Map(state.products.map(p => [p.id, p]));
+    result.items.forEach(p => byId.set(p.id, p));
+    state.products = [...byId.values()];
+    CASA_SERVER_PAGING.productCursor = result.nextCursor;
+    CASA_SERVER_PAGING.productQuery = query;
+    rebuildProductIndexes();
+    DB.set('products', state.products);
+    renderProductGrid(); renderProductsTable(); refreshDashboard();
+  } catch (e) { console.error('[CasaBackend] product page:', e); toast(e.message || 'Could not load products from Firebase', 'error'); }
+  finally { if (requestId === CASA_SERVER_PAGING.productRequestId) CASA_SERVER_PAGING.productsBusy = false; }
+}
+async function loadMoreBackendProducts() { return loadBackendProducts({ reset: false, query: CASA_SERVER_PAGING.productQuery }); }
+async function loadBackendReceipts({ reset = true } = {}) {
+  if (!window.CasaBackend || CASA_SERVER_PAGING.receiptsBusy) return;
+  CASA_SERVER_PAGING.receiptsBusy = true;
+  try {
+    const result = await window.CasaBackend.listReceipts({ limit: 100, cursor: reset ? null : CASA_SERVER_PAGING.receiptCursor });
+    if (reset) state.receipts = [];
+    const byId = new Map(state.receipts.map(r => [r.id, r]));
+    result.items.forEach(r => byId.set(r.id, r));
+    state.receipts = [...byId.values()];
+    CASA_SERVER_PAGING.receiptCursor = result.nextCursor;
+    DB.set('receipts', state.receipts);
+    renderReceipts(); renderReports(); refreshDashboard();
+  } catch (e) { console.error('[CasaBackend] receipt page:', e); toast(e.message || 'Could not load receipts from Firebase', 'error'); }
+  finally { CASA_SERVER_PAGING.receiptsBusy = false; }
+}
+async function loadMoreBackendReceipts() { return loadBackendReceipts({ reset: false }); }
+window.loadMoreBackendProducts = loadMoreBackendProducts; window.loadMoreBackendReceipts = loadMoreBackendReceipts;
+async function refreshBackendActivity() {
+  if (!window.CasaBackend || !window.CASA_BACKEND_MODE) return;
+  try {
+    const [debts, stock] = await Promise.all([
+      window.CasaBackend.listActivity({ collection: 'debtHistory', limit: 100 }),
+      window.CasaBackend.listActivity({ collection: 'stockHistory', limit: 100 })
+    ]);
+    state.debtHistory = debts.items; state.stockHistory = stock.items;
+    DB.set('debtHistory', state.debtHistory); DB.set('stockHistory', state.stockHistory);
+    renderDebts(); renderStockHistory();
+  } catch (e) { console.warn('[CasaBackend] activity refresh:', e); }
+}
+function attachBackendSearch() {
+  const bind = (id, render) => {
+    const el = document.getElementById(id); if (!el || el.dataset.backendBound) return;
+    el.dataset.backendBound = '1';
+    el.addEventListener('input', () => { if (window.CASA_BACKEND_MODE) loadBackendProducts({ reset: true, query: el.value.trim().toLowerCase() }); });
+  };
+  bind('posSearch', renderProductGrid); bind('productSearch', renderProductsTable);
+}
+
 function startFirebaseSync() {
   if (!fbReady()) { updateSyncBadge(); return; }
-  [['products','products'],['customers','customers'],['suppliers','suppliers'],['receipts','receipts'],['expenses','expenses'],['debtHistory','debtHistory'],['stockHistory','stockHistory'],['users','users']]
-    .forEach(([coll, key]) => window.FB.subscribe(coll, docs => applyRemote(key, docs)));
+  if (window.CASA_BACKEND_MODE) {
+    attachBackendSearch();
+    loadBackendProducts({ reset: true });
+    if (hasPerm('reports')) loadBackendReceipts({ reset: true });
+    [['customers','customers'],['suppliers','suppliers'],['expenses','expenses']]
+      .forEach(([coll, key]) => window.FB.subscribe(coll, docs => applyRemote(key, docs)));
+    refreshBackendActivity();
+  } else {
+    [['products','products'],['customers','customers'],['suppliers','suppliers'],['receipts','receipts'],['expenses','expenses'],['debtHistory','debtHistory'],['stockHistory','stockHistory'],['users','users']]
+      .forEach(([coll, key]) => window.FB.subscribe(coll, docs => applyRemote(key, docs)));
+  }
   updateSyncBadge();
 }
 
 function forceSync() {
+  if (window.CASA_BACKEND_MODE) return toast('Bulk browser sync is disabled in secure backend mode. Use the migration tool for imports.', 'warn');
   if (!fbReady()) return toast('Firebase not configured', 'warn');
   persist();
   state.products.forEach(p => syncDoc('products', p));
@@ -1179,6 +1082,14 @@ function toast(msg, type = 'info') {
   setTimeout(() => { el.style.opacity = '0'; el.style.transform = 'translateX(20px)'; setTimeout(() => el.remove(), 300); }, 3000);
 }
 
+function switchAuthTab(tab) {
+  if (!document.getElementById('tabSignIn')) return;
+  document.getElementById('tabSignIn').classList.toggle('active', tab === 'signin');
+  document.getElementById('tabSignUp').classList.toggle('active', tab === 'signup');
+  document.getElementById('signInForm').style.display = tab === 'signin' ? 'block' : 'none';
+  document.getElementById('signUpForm').style.display = tab === 'signup' ? 'block' : 'none';
+  document.getElementById('loginSub').textContent = tab === 'signin' ? 'Sign in to your workspace' : 'Create your account';
+}
 function updateLoginUserCount() {
   const el = document.getElementById('loginUserCount');
   if (el) el.textContent = state.users.length + ' user' + (state.users.length !== 1 ? 's' : '') + ' registered';
@@ -1188,9 +1099,34 @@ updateLoginUserCount();
 async function login() {
   const u = document.getElementById('loginUser').value.trim();
   const p = document.getElementById('loginPass').value;
-  const user = state.users.find(x => (x.username === u || x.email === u) && x.password === p);
+  let user = state.users.find(x => (x.username === u || x.email === u) && x.password === p);
+  if (!user && fbReady() && u.includes('@')) {
+    try {
+      const cred = await window.FB.signIn(u, p);
+      const email = cred.user.email;
+      user = state.users.find(x => x.email === email);
+      if (!user) {
+        user = { id: cred.user.uid, username: email.split('@')[0], email, password: '(firebase)', name: cred.user.displayName || email.split('@')[0], role: 'cashier', permissions: ROLE_DEFAULTS.cashier, active: true };
+        state.users.push(user); persist(); syncDoc('users', user);
+      }
+    } catch (err) { console.warn('[Auth]', err.code || err.message); }
+  }
   if (!user) return toast('Invalid credentials', 'error');
   if (!user.active) return toast('Account deactivated', 'error');
+  if (window.CASA_BACKEND_MODE) {
+    try {
+      if (!window.FB.auth.currentUser) {
+        if (!user.email) throw new Error('This local account has no Firebase Authentication email.');
+        await window.FB.signIn(user.email, p);
+      }
+      if (!window.FB.auth.currentUser) throw new Error('Firebase Authentication is required in backend mode.');
+      const profile = await window.CasaBackend.getMyStaffProfile();
+      user = { ...user, id: profile.uid, name: profile.name || user.name, email: profile.email || user.email, role: profile.role, permissions: ROLE_DEFAULTS[profile.role] || ROLE_DEFAULTS.cashier, active: profile.active };
+      state.users = state.users.map(({ password, ...safeUser }) => safeUser);
+      delete user.password;
+      DB.set('users', state.users);
+    } catch (e) { return toast(e.message || 'Firebase sign-in required for backend mode.', 'error'); }
+  }
   state.user = user;
   document.getElementById('loginScreen').style.display = 'none';
   document.getElementById('app').style.display = 'grid';
@@ -1199,10 +1135,31 @@ async function login() {
   document.getElementById('userAvatar').textContent = user.name[0].toUpperCase();
   applyPermissions();
   toast(`Welcome back, ${user.name.split(' ')[0]}`, 'success');
+  if (window.CASA_BACKEND_MODE) { state.products = []; state.receipts = []; state.debtHistory = []; state.stockHistory = []; rebuildProductIndexes(); }
   refreshAll();
   showView('dashboard');
   startFirebaseSync();
-  startLiveClock();
+}
+
+async function register() {
+  if (window.CASA_BACKEND_MODE) return toast('Self-registration is disabled in secure backend mode. Ask the administrator to provision your Firebase account.', 'warn');
+  const name = document.getElementById('regName').value.trim();
+  const email = document.getElementById('regEmail').value.trim();
+  const password = document.getElementById('regPass').value;
+  if (!name || !email || !password) return toast('All fields required', 'error');
+  if (password.length < 6) return toast('Password must be 6+ chars', 'error');
+  let newId = uid();
+  if (fbReady()) {
+    try { const cred = await window.FB.signUp(email, password, name); newId = cred.user.uid; toast('Firebase account created', 'success'); }
+    catch (err) { if (err.code === 'auth/email-already-in-use') return toast('Email already registered', 'error'); }
+  }
+  const newUser = { id: newId, username: email.split('@')[0], email, password, name, role: 'cashier', permissions: [...ROLE_DEFAULTS.cashier], active: true };
+  state.users.push(newUser); persist(); syncDoc('users', newUser);
+  updateLoginUserCount();
+  toast('Account created — sign in now', 'success');
+  switchAuthTab('signin');
+  document.getElementById('loginUser').value = email;
+  document.getElementById('loginPass').value = password;
 }
 
 async function logout() {
@@ -1255,34 +1212,10 @@ function showView(view, btn) {
   if (view === 'expenses') renderExpenses();
   if (view === 'cashclosing') renderCashClosing();
   if (view === 'users') renderUsers();
-  if (view === 'settings') {
-    document.getElementById('setRate').value = state.settings.rate;
-    document.getElementById('setReceiptName').value = state.settings.receiptName || '';
-    document.getElementById('setReceiptSubtitle').value = state.settings.receiptSubtitle || '';
-    document.getElementById('setReceiptFooter').value = state.settings.receiptFooter || '';
-    const im = document.getElementById('receiptLogoPreview');
-    if (state.settings.receiptLogo) { im.src = state.settings.receiptLogo; im.style.display = 'block'; }
-    const appPreview = document.getElementById('appLogoPreview');
-    const appWrap = document.getElementById('appLogoPreviewWrap');
-    const rmBtn = document.getElementById('removeAppLogoBtn');
-    if (state.settings.appLogo) {
-      if (appPreview) appPreview.src = state.settings.appLogo;
-      if (appWrap) appWrap.style.display = 'block';
-      if (rmBtn) rmBtn.style.display = 'inline-flex';
-    } else {
-      if (appWrap) appWrap.style.display = 'none';
-      if (rmBtn) rmBtn.style.display = 'none';
-    }
-    // NEW: populate admin form
-    fillAdminForm();
-    updateSyncBadge();
-  }
+  if (view === 'settings') { document.getElementById('setRate').value = state.settings.rate; document.getElementById('setReceiptName').value = state.settings.receiptName || ''; document.getElementById('setReceiptSubtitle').value = state.settings.receiptSubtitle || ''; document.getElementById('setReceiptFooter').value = state.settings.receiptFooter || ''; const im=document.getElementById('receiptLogoPreview'); if(state.settings.receiptLogo){im.src=state.settings.receiptLogo;im.style.display='block';} updateSyncBadge(); }
 }
 
-function refreshAll() {
-  refreshDashboard(); renderProductGrid(); renderCart();
-  renderProductsTable(); renderStockHistory(); updateDebtBadge();
-}
+function refreshAll() { refreshDashboard(); renderProductGrid(); renderCart(); renderProductsTable(); renderStockHistory(); updateDebtBadge(); }
 
 function refreshDashboard() {
   const today = new Date().toDateString();
@@ -1356,17 +1289,36 @@ function focusBarcodeScan() {
   toast('Ready to scan', 'info');
   setTimeout(() => input.classList.remove('scan-active'), 2000);
 }
-function handlePosSearchKey(e) {
+async function handlePosSearchKey(e) {
   if (e.key !== 'Enter') return;
   const input = e.target; const code = input.value.trim();
   if (!code) return;
+  if (window.CASA_BACKEND_MODE && window.CasaBackend) {
+    try {
+      CASA_SERVER_PAGING.productRequestId++; // invalidate any slower keystroke search
+      CASA_SERVER_PAGING.productsBusy = false;
+      const result = await window.CasaBackend.listProducts({ query: code.toLowerCase(), limit: 5 });
+      const matches = result.items || [];
+      if (matches.length === 1) {
+        const p = matches[0]; const idx = state.products.findIndex(x => x.id === p.id);
+        if (idx >= 0) state.products[idx] = p; else state.products.push(p);
+        CASA_SERVER_PAGING.productCursor = null; CASA_SERVER_PAGING.productQuery = code.toLowerCase();
+        rebuildProductIndexes();
+        if (p.stock <= 0) return toast(`"${p.name}" out of stock`, 'warn');
+        addToCart(p.id); input.value = ''; renderProductGrid(); toast(`Added: ${p.name}`, 'success'); return;
+      }
+      if (!matches.length) return toast(`No product with "${code}"`, 'error');
+      matches.forEach(p => { if (!state.products.some(x => x.id === p.id)) state.products.push(p); });
+      CASA_SERVER_PAGING.productCursor = result.nextCursor; CASA_SERVER_PAGING.productQuery = code.toLowerCase();
+      rebuildProductIndexes(); renderProductGrid(); toast(`${matches.length} matches — pick from grid`, 'info'); return;
+    } catch (err) { return toast(err.message || 'Product lookup failed', 'error'); }
+  }
   const product = findByBarcode(code);
   if (product) {
     if (product.stock <= 0) return toast(`"${product.name}" out of stock`, 'warn');
     addToCart(product.id); input.value = ''; renderProductGrid(); toast(`Added: ${product.name}`, 'success'); return;
   }
-  const q = code.toLowerCase();
-  const matches = productMatches(q).filter(p => String(p.sku || '').toLowerCase() === q || String(p.name || '').toLowerCase().includes(q));
+  const q = code.toLowerCase(); const matches = productMatches(q).filter(p => String(p.sku || '').toLowerCase() === q || String(p.name || '').toLowerCase().includes(q));
   if (matches.length === 1) { addToCart(matches[0].id); input.value = ''; renderProductGrid(); toast(`Added: ${matches[0].name}`, 'success'); }
   else if (matches.length === 0) toast(`No product with "${code}"`, 'error');
   else toast(`${matches.length} matches — pick from grid`, 'info');
@@ -1376,7 +1328,7 @@ function renderProductGrid() {
   const search = (document.getElementById('posSearch')?.value || '').toLowerCase();
   const filtered = productMatches(search);
   const grid = document.getElementById('productGrid');
-  if (!filtered.length) { grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1">No products found — add products first</div>'; return; }
+  if (!filtered.length) { grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1">No products found</div>'; return; }
   const visible = filtered.slice(0, UI_PAGE_LIMITS.productGrid);
   grid.innerHTML = visible.map(p => {
     const price = state.priceMode === 'wholesale' ? p.wholesale : p.retail;
@@ -1390,7 +1342,7 @@ function renderProductGrid() {
         <div class="pc-price">${fmtUSD(price)}</div>
         <div class="pc-stock ${stockClass}">${out ? 'Out of stock' : p.stock + ' in stock'}</div>
       </div>`;
-  }).join('') + renderLimitNote(filtered.length, visible.length);
+  }).join('') + (window.CASA_BACKEND_MODE && CASA_SERVER_PAGING.productCursor ? `<div class="product-card" style="display:grid;place-items:center"><button class="btn btn-secondary" onclick="loadMoreBackendProducts()">Load next 100 products</button></div>` : renderLimitNote(filtered.length, visible.length));
 }
 
 function addToCart(productId) {
@@ -1460,21 +1412,9 @@ function renderCart() {
   document.getElementById('checkoutBtn').disabled = !state.cart.length;
 }
 
-// ========== MODAL ==========
-function openModal(title, body, footer, wide = false) {
-  document.getElementById('modalTitle').textContent = title;
-  document.getElementById('modalBody').innerHTML = body;
-  document.getElementById('modalFooter').innerHTML = footer || '';
-  document.getElementById('modal').className = 'modal' + (wide ? ' wide' : '');
-  document.getElementById('modalOverlay').classList.add('active');
-}
-function closeModal() {
-  document.getElementById('modalOverlay').classList.remove('active');
-  window._editReceiptId = null;
-  window._editItems = [];
-}
-
-// ========== CHECKOUT ==========
+/* ============================================================
+   CHECKOUT
+   ============================================================ */
 function openCheckout() {
   const subtotal = state.cart.reduce((s, x) => s + x.price * x.qty, 0);
   const rate = state.settings.rate;
@@ -1492,7 +1432,7 @@ function openCheckout() {
         <label>Amount Tendered (USD)</label>
         <div class="row" style="gap:8px">
           <input class="input mono" id="coCashUSD" type="number" step="0.01" min="0" placeholder="0.00" oninput="updateChangeDisplay()" style="flex:1;font-weight:700;font-size:15px" />
-          <button class="btn btn-secondary" id="quickTenderBtn" onclick="quickTender()" title="Fill exact amount">Quick <span class="kbd">Space</span></button>
+          <button class="btn btn-secondary" id="quickTenderBtn" onclick="quickTender()" title="Fill exact amount (Space)" style="padding:10px 14px">Quick <span class="kbd">Space</span></button>
         </div>
       </div>
       <div id="coChangeBox" style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--bg-subtle);padding:8px 12px;border-radius:8px;border:1px dashed var(--border-strong)">
@@ -1510,7 +1450,7 @@ function openCheckout() {
         <label>Customer Name *</label>
         <select class="select" id="coCustomer" onchange="onCustomerSelect()">
           <option value="">— Select existing customer —</option>
-          ${state.customers.filter(c => c.active).map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('')}
+          ${state.customers.filter(c => c.active && c.id !== 'c1').map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('')}
           <option value="__new__">+ New customer</option>
         </select>
       </div>
@@ -1528,7 +1468,7 @@ function openCheckout() {
     </div>
   `, `
     <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
-    <button class="btn btn-success btn-lg" onclick="completeSale()">Complete Sale <span class="kbd">Enter</span></button>
+    <button class="btn btn-success btn-lg" onclick="completeSale()" title="Press Enter">Complete Sale <span class="kbd">Enter</span></button>
   `);
   setTimeout(() => document.getElementById('coCashUSD')?.focus(), 150);
 }
@@ -1574,7 +1514,7 @@ function onCustomerSelect() {
   document.getElementById('coNewCustomerField').style.display = sel === '__new__' ? 'block' : 'none';
 }
 
-function completeSale() {
+async function completeSale() {
   const payment = document.getElementById('coPayment').value;
   let customerId = null, customerName = 'Walk-in', note = '';
   let cashUSD = null, changeUSD = 0, changeLBP = 0;
@@ -1584,9 +1524,11 @@ function completeSale() {
     if (sel === '__new__') {
       const name = document.getElementById('coNewCustomerName').value.trim();
       if (!name) return toast('Please enter customer name', 'error');
-      const newC = { id: uid(), name, phone: '', email: '', type: 'retail', balance: 0, creditLimit: 0, active: true };
-      state.customers.push(newC); syncDoc('customers', newC);
-      customerId = newC.id; customerName = name;
+      if (!window.CASA_BACKEND_MODE) {
+        const newC = { id: uid(), name, phone: '', email: '', type: 'retail', balance: 0, creditLimit: 0, active: true };
+        state.customers.push(newC); syncDoc('customers', newC); customerId = newC.id;
+      }
+      customerName = name;
     } else {
       const c = state.customers.find(x => x.id === sel);
       if (!c) return toast('Customer not found', 'error');
@@ -1609,6 +1551,23 @@ function completeSale() {
     cashUSD, changeUSD, changeLBP,
     versions: [{ editedAt: new Date().toISOString(), editedBy: state.user.name, total, totalLBP: total * rate, items: state.cart.map(i => ({ ...i })), note: 'Initial sale' }]
   };
+  if (window.CASA_BACKEND_MODE) {
+    try {
+      if (!window.CasaBackend) throw new Error('Backend adapter is not loaded. Refresh the page.');
+      const result = await window.CasaBackend.createSale(receipt);
+      receipt.id = result.receiptId; receipt.customerId = result.customerId || customerId;
+      (result.products || []).forEach(update => { const p = state.products.find(x => x.id === update.id); if (p) p.stock = update.stock; });
+      if (payment === 'debt' && receipt.customerId) {
+        const localCustomer = state.customers.find(c => c.id === receipt.customerId);
+        if (localCustomer) localCustomer.balance = (localCustomer.balance || 0) + total;
+        else state.customers.push({ id: receipt.customerId, name: customerName, balance: total, type: 'retail', active: true });
+      }
+      state.receipts.unshift(receipt); persist();
+      state.cart = []; renderCart(); await loadBackendProducts({ reset: true, query: '' }); renderProductGrid(); renderProductsTable(); refreshDashboard(); renderReports(); renderDebts(); updateDebtBadge(); refreshBackendActivity();
+      closeModal(); showReceipt(receipt); toast('Sale committed securely in Firebase', 'success');
+      return;
+    } catch (e) { console.error('[CasaBackend] sale failed:', e); toast(e.message || 'Sale was not completed. Check stock and connection.', 'error'); return; }
+  }
   state.cart.forEach(item => {
     const p = state.products.find(x => x.id === item.productId);
     if (p) {
@@ -1629,128 +1588,1023 @@ function completeSale() {
   closeModal(); showReceipt(receipt); toast('Sale completed', 'success');
 }
 
-// ========== RECEIPT DISPLAY ==========
-function showReceipt(receipt) {
-  const s = state.settings;
-  const itemsHtml = receipt.items.map(i => `
-    <div class="r-line">
-      <div style="flex:1">
-        <div>${esc(i.name)}</div>
-        <div style="font-size:10px;color:var(--text-500)">${i.qty} × ${fmtUSD(i.price)}</div>
+/* ============================================================
+   EDIT RECEIPT
+   ============================================================ */
+window._editReceiptId = null;
+window._editItems = [];
+window._editMeta = { customerName: 'Walk-in', payment: 'cash', mode: 'retail' };
+
+function openEditReceipt(receiptId) {
+  console.log('[openEditReceipt] id =', receiptId);
+  const r = state.receipts.find(x => x.id === receiptId);
+  if (!r) { console.error('[openEditReceipt] not found'); return toast('Receipt not found', 'error'); }
+  if (r.status === 'cancelled') return toast('Cannot edit cancelled receipt', 'warn');
+
+  window._editReceiptId = receiptId;
+  window._editItems = r.items.map(i => {
+    const p = state.products.find(x => x.id === i.productId);
+    return { productId: i.productId || null, name: i.name, sku: p ? p.sku : '—', qty: i.qty, price: i.price };
+  });
+  window._editMeta = {
+    customerName: r.customerName || 'Walk-in',
+    payment: r.payment,
+    mode: r.mode
+  };
+  renderEditReceiptModal();
+}
+
+function renderEditReceiptModal() {
+  const r = state.receipts.find(x => x.id === window._editReceiptId);
+  if (!r) return;
+
+  if (document.getElementById('erCustomer')) {
+    window._editMeta.customerName = document.getElementById('erCustomer').value;
+    window._editMeta.payment = document.getElementById('erPayment').value;
+    window._editMeta.mode = document.getElementById('erMode').value;
+  }
+
+  const linesHtml = window._editItems.map((item, idx) => `
+    <div class="edit-line" data-idx="${idx}">
+      <div>
+        <div class="el-name">${esc(item.name)}</div>
+        <div class="el-sku">SKU: ${esc(item.sku)}</div>
       </div>
-      <div class="r-dual">
-        <div class="usd">${fmtUSD(i.qty * i.price)}</div>
-        <div class="lbp">${fmtLBP(i.qty * i.price * receipt.rate)}</div>
-      </div>
-    </div>`).join('');
-  openModal('Receipt — ' + receipt.number, `
-    <div class="receipt" id="receiptPrint">
-      <h3>${esc(s.receiptName || 'Casa_Chaghle')}</h3>
-      <div class="r-sub">${esc(s.receiptSubtitle || '')}</div>
-      ${s.receiptLogo ? `<div style="text-align:center;margin-bottom:8px"><img src="${s.receiptLogo}" style="max-width:100px;max-height:50px;object-fit:contain" /></div>` : ''}
-      <div class="r-divider"></div>
-      <div class="r-line"><span>Receipt #</span><span>${esc(receipt.number)}</span></div>
-      <div class="r-line"><span>Date</span><span>${new Date(receipt.date).toLocaleString()}</span></div>
-      <div class="r-line"><span>Cashier</span><span>${esc(receipt.cashier)}</span></div>
-      <div class="r-line"><span>Customer</span><span>${esc(receipt.customerName || 'Walk-in')}</span></div>
-      <div class="r-line"><span>Mode</span><span>${receipt.mode === 'wholesale' ? 'Wholesale' : 'Retail'}</span></div>
-      <div class="r-divider"></div>
-      ${itemsHtml}
-      <div class="r-divider"></div>
-      <div class="currency-summary">
-        <div class="cs-row"><span>Subtotal USD</span><span>${fmtUSD(receipt.total)}</span></div>
-        <div class="cs-row"><span>Subtotal LBP</span><span>${fmtLBP(receipt.totalLBP)}</span></div>
-        <div class="cs-row"><span>Rate</span><span>${Number(receipt.rate).toLocaleString()} LBP/USD</span></div>
-        <div class="cs-row total"><span>Total USD</span><span>${fmtUSD(receipt.total)}</span></div>
-        ${receipt.payment === 'cash' && receipt.cashUSD != null ? `
-          <div class="cs-row"><span>Cash Tendered</span><span>${fmtUSD(receipt.cashUSD)}</span></div>
-          <div class="cs-row"><span>Change USD</span><span>${fmtUSD(receipt.changeUSD || 0)}</span></div>
-          <div class="cs-row"><span>Change LBP</span><span>${fmtLBP(receipt.changeLBP || 0)}</span></div>` : ''}
-      </div>
-      <div class="r-line"><span>Payment</span><span>${receipt.payment === 'debt' ? 'Debt' : 'Cash'}</span></div>
-      ${receipt.note ? `<div class="r-meta">Note: ${esc(receipt.note)}</div>` : ''}
-      <div class="r-meta">${esc(s.receiptFooter || '')}</div>
+      <input type="number" class="er-qty" data-idx="${idx}" min="0" step="1" value="${item.qty}" />
+      <input type="number" class="er-price" data-idx="${idx}" min="0" step="0.01" value="${Number(item.price).toFixed(2)}" />
+      <div class="el-total" id="erTotal-${idx}">${fmtUSD(item.qty * item.price)}</div>
+      <button type="button" class="btn btn-ghost btn-sm" style="color:var(--rose-700);padding:4px 6px" data-remove-idx="${idx}">✕</button>
     </div>
+  `).join('');
+
+  openModal('Edit Receipt — ' + r.number, `
+    <div class="grid grid-2" style="margin-bottom:12px">
+      <div class="field" style="margin-bottom:0">
+        <label>Customer</label>
+        <input class="input" id="erCustomer" value="${esc(window._editMeta.customerName)}" />
+      </div>
+      <div class="field" style="margin-bottom:0">
+        <label>Payment</label>
+        <select class="select" id="erPayment">
+          <option value="cash" ${window._editMeta.payment === 'cash' ? 'selected' : ''}>Cash</option>
+          <option value="debt" ${window._editMeta.payment === 'debt' ? 'selected' : ''}>Debt</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label>Mode</label>
+      <select class="select" id="erMode">
+        <option value="retail" ${window._editMeta.mode === 'retail' ? 'selected' : ''}>Retail</option>
+        <option value="wholesale" ${window._editMeta.mode === 'wholesale' ? 'selected' : ''}>Wholesale</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Items</label>
+      <div id="erLines">${linesHtml || '<div class="empty-state">No items — add one below</div>'}</div>
+    </div>
+    <div class="field">
+      <label>Add Product</label>
+      <div class="row" style="gap:8px">
+        <input class="input" id="erProductSearch" placeholder="Search product name / SKU / barcode" style="flex:1" />
+        <select class="select" id="erAddProduct" style="flex:1">
+          <option value="">— Select product —</option>
+          ${(window.CASA_BACKEND_MODE ? [] : state.products).map(p => `<option value="${p.id}">${esc(p.name)} (${fmtUSD(window._editMeta.mode === 'wholesale' ? p.wholesale : p.retail)})</option>`).join('')}
+        </select>
+        <button type="button" class="btn btn-secondary" id="erAddBtn">Add</button>
+      </div>
+    </div>
+    <div style="background:var(--bg-subtle);padding:14px;border-radius:9px;margin-top:8px">
+      <div class="totals-row"><span>Total (USD)</span><span class="mono" id="erTotalUSD" style="font-weight:800">${fmtUSD(0)}</span></div>
+      <div class="totals-row"><span>Total (LBP)</span><span class="mono" id="erTotalLBP" style="font-weight:800">${fmtLBP(0)}</span></div>
+    </div>
+    <div class="helper-text">Editing recalculates totals, updates debt balances, and refreshes reports.</div>
   `, `
+    <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+    <button class="btn btn-primary" id="erSaveBtn">Save Changes</button>
+  `, true);
+
+  document.querySelectorAll('#erLines .er-qty, #erLines .er-price').forEach(inp => {
+    inp.addEventListener('input', recalcEditReceipt);
+  });
+  document.querySelectorAll('#erLines [data-remove-idx]').forEach(btn => {
+    btn.addEventListener('click', () => removeEditLine(parseInt(btn.dataset.removeIdx)));
+  });
+  const addBtn = document.getElementById('erAddBtn');
+  if (addBtn) addBtn.addEventListener('click', addProductToEditReceipt);
+  const productSearch = document.getElementById('erProductSearch');
+  if (productSearch && window.CASA_BACKEND_MODE) productSearch.addEventListener('input', () => searchProductsForReceiptEdit(productSearch.value));
+  const saveBtn = document.getElementById('erSaveBtn');
+  if (saveBtn) saveBtn.addEventListener('click', saveEditedReceipt);
+
+  recalcEditReceipt();
+}
+
+function recalcEditReceipt() {
+  let subtotal = 0;
+  const lines = document.querySelectorAll('#erLines .edit-line');
+  lines.forEach((line, idx) => {
+    const qtyInp = line.querySelector('.er-qty');
+    const priceInp = line.querySelector('.er-price');
+    if (!qtyInp || !priceInp) return;
+    const qty = parseFloat(qtyInp.value) || 0;
+    const price = parseFloat(priceInp.value) || 0;
+    const total = qty * price;
+    const totalEl = line.querySelector('.el-total');
+    if (totalEl) totalEl.textContent = fmtUSD(total);
+    subtotal += total;
+    if (window._editItems[idx]) {
+      window._editItems[idx].qty = qty;
+      window._editItems[idx].price = price;
+    }
+  });
+  const rate = state.settings.rate;
+  const usdEl = document.getElementById('erTotalUSD');
+  const lbpEl = document.getElementById('erTotalLBP');
+  if (usdEl) usdEl.textContent = fmtUSD(subtotal);
+  if (lbpEl) lbpEl.textContent = fmtLBP(subtotal * rate);
+}
+
+async function searchProductsForReceiptEdit(query) {
+  const requestId = (window._editProductSearchId || 0) + 1; window._editProductSearchId = requestId;
+  const select = document.getElementById('erAddProduct');
+  if (!select || !window.CasaBackend) return;
+  const q = String(query || '').trim().toLowerCase();
+  try {
+    const result = await window.CasaBackend.listProducts({ query: q, limit: 50 });
+    if (requestId !== window._editProductSearchId) return;
+    window._editProductResults = result.items || [];
+    select.innerHTML = '<option value="">— Select product —</option>' + window._editProductResults.map(p => `<option value="${p.id}">${esc(p.name)} (${fmtUSD(document.getElementById('erMode').value === 'wholesale' ? p.wholesale : p.retail)})</option>`).join('');
+  } catch (e) { toast(e.message || 'Product search failed', 'error'); }
+}
+
+function addProductToEditReceipt() {
+  const sel = document.getElementById('erAddProduct');
+  const pid = sel.value;
+  if (!pid) return toast('Select a product first', 'warn');
+  const p = (window.CASA_BACKEND_MODE ? (window._editProductResults || []) : state.products).find(x => x.id === pid);
+  if (!p) return toast('Product not found', 'error');
+  const mode = document.getElementById('erMode').value;
+  const price = mode === 'wholesale' ? p.wholesale : p.retail;
+  window._editItems.push({ productId: p.id, name: p.name, sku: p.sku, qty: 1, price });
+  renderEditReceiptModal();
+}
+
+function removeEditLine(idx) {
+  window._editItems.splice(idx, 1);
+  renderEditReceiptModal();
+}
+
+async function saveEditedReceipt() {
+  const r = state.receipts.find(x => x.id === window._editReceiptId);
+  if (!r) return toast('Receipt not found', 'error');
+  if (!window._editItems.length) return toast('Receipt must have at least one item', 'error');
+
+  recalcEditReceipt();
+  const items = window._editItems.map(i => ({
+    productId: i.productId, name: i.name, qty: i.qty, price: i.price, originalPrice: i.price, edited: false
+  }));
+
+  const subtotal = items.reduce((s, i) => s + i.qty * i.price, 0);
+  const rate = state.settings.rate;
+  const newPayment = document.getElementById('erPayment').value;
+  const newCustomerName = document.getElementById('erCustomer').value.trim() || 'Walk-in';
+  const newMode = document.getElementById('erMode').value;
+  const oldTotal = r.total;
+  const oldPayment = r.payment;
+
+  if (window.CASA_BACKEND_MODE) {
+    try {
+      const selectedCustomer = state.customers.find(c => c.name.toLowerCase() === newCustomerName.toLowerCase());
+      if (newPayment === 'debt' && !selectedCustomer) return toast('Choose an existing customer before changing a receipt to debt.', 'error');
+      const result = await window.CasaBackend.editReceipt({ receiptId: r.id, items, payment: newPayment, customerId: selectedCustomer?.id || null, customerName: newCustomerName });
+      if (oldPayment === 'debt' && r.customerId) { const oldCustomer = state.customers.find(c => c.id === r.customerId); if (oldCustomer) oldCustomer.balance = Math.max(0, (oldCustomer.balance || 0) - oldTotal); }
+      if (newPayment === 'debt' && selectedCustomer) selectedCustomer.balance = (selectedCustomer.balance || 0) + subtotal;
+      (result.stockUpdates || []).forEach(update => { const p = state.products.find(x => x.id === update.id); if (p) p.stock = update.stock; });
+      r.items = items; r.mode = newMode; r.payment = newPayment; r.customerId = selectedCustomer?.id || null; r.customerName = newCustomerName;
+      r.subtotal = subtotal; r.total = subtotal; r.totalLBP = subtotal * rate; r.rate = rate;
+      if (!r.versions) r.versions = [];
+      r.versions.push({ editedAt: new Date().toISOString(), editedBy: state.user.name, total: subtotal, totalLBP: subtotal * rate, items: items.map(i => ({ ...i })), note: 'Receipt edited' });
+      persist(); await loadBackendProducts({ reset: true, query: '' }); renderReceipts(); renderReports(); refreshDashboard(); renderProductsTable(); renderProductGrid(); renderStockHistory(); renderDebts(); updateDebtBadge(); await refreshBackendActivity(); closeModal();
+      toast('Receipt updated atomically in Firebase', 'success'); return;
+    } catch (e) { console.error('[CasaBackend] receipt edit failed:', e); toast(e.message || 'Receipt edit failed; no changes were applied.', 'error'); return; }
+  }
+
+  // Apply only the difference between old and edited receipt quantities.
+  const stockResult = applyReceiptStockChange(r.items, items, r);
+  if (!stockResult.ok) return toast(stockResult.message, 'error');
+
+  if (oldPayment === 'debt' && r.customerId) {
+    const oldC = state.customers.find(x => x.id === r.customerId);
+    if (oldC) { oldC.balance = Math.max(0, (oldC.balance || 0) - oldTotal); syncDoc('customers', oldC); }
+    const rev = { id: uid(), customerId: r.customerId, customerName: r.customerName, type: 'payment', amount: oldTotal, note: `Receipt ${r.number} edited — reversal`, date: new Date().toISOString() };
+    state.debtHistory.push(rev); syncDoc('debtHistory', rev);
+  }
+
+  if (newPayment === 'debt') {
+    let cust = state.customers.find(x => x.name.toLowerCase() === newCustomerName.toLowerCase());
+    if (!cust) {
+      cust = { id: uid(), name: newCustomerName, phone: '', email: '', type: 'retail', balance: 0, creditLimit: 0, active: true };
+      state.customers.push(cust); syncDoc('customers', cust);
+    }
+    cust.balance = (cust.balance || 0) + subtotal; syncDoc('customers', cust);
+    r.customerId = cust.id; r.customerName = cust.name;
+    const charge = { id: uid(), customerId: cust.id, customerName: cust.name, type: 'charge', amount: subtotal, note: `Receipt ${r.number} edited — new amount`, date: new Date().toISOString(), receiptId: r.id };
+    state.debtHistory.push(charge); syncDoc('debtHistory', charge);
+  } else {
+    r.customerId = null; r.customerName = newCustomerName;
+  }
+
+  r.items = items;
+  r.mode = newMode;
+  r.payment = newPayment;
+  r.subtotal = subtotal;
+  r.total = subtotal;
+  r.totalLBP = subtotal * rate;
+  r.rate = rate;
+  if (!r.versions) r.versions = [];
+  r.versions.push({ editedAt: new Date().toISOString(), editedBy: state.user.name, total: subtotal, totalLBP: subtotal * rate, items: items.map(i => ({ ...i })), note: 'Receipt edited' });
+
+  persist();
+  syncDoc('receipts', r);
+  renderReceipts();
+  renderReports();
+  refreshDashboard();
+  renderProductsTable();
+  renderProductGrid();
+  renderStockHistory();
+  renderDebts();
+  updateDebtBadge();
+  closeModal();
+  toast('Receipt updated — reports & debts refreshed', 'success');
+}
+
+/* ============================================================
+   RECEIPTS TABLE
+   ============================================================ */
+function buildReceiptHTML(r) {
+  const rate = r.rate || state.settings.rate;
+  const lines = r.items.map(i => `
+    <div class="r-line"><span>${esc(i.name)} ×${i.qty}</span>
+      <div class="r-dual"><span class="usd">${fmtUSD(i.price * i.qty)}</span><span class="lbp">${fmtLBP(i.price * i.qty * rate)}</span></div>
+    </div>`).join('');
+  const totalLBP = r.totalLBP != null ? r.totalLBP : r.total * rate;
+  let cashBlock = '';
+  if (r.payment === 'cash' && r.cashUSD != null) {
+    const cUSD = r.changeUSD != null ? r.changeUSD : Math.max(0, r.cashUSD - r.total);
+    const cLBP = r.changeLBP != null ? r.changeLBP : cUSD * rate;
+    cashBlock = `<div class="currency-summary" style="margin-top:6px">
+      <div class="cs-row"><span>Cash Tendered (USD)</span><span>${fmtUSD(r.cashUSD)}</span></div>
+      <div class="cs-row" style="border-top:1px dashed var(--border-strong);padding-top:6px;margin-top:4px"><span>Change (USD)</span><span style="font-weight:800;color:var(--emerald-700)">${fmtUSD(cUSD)}</span></div>
+      <div class="cs-row"><span>Change (LBP)</span><span style="font-weight:800;color:var(--blue-600)">${fmtLBP(cLBP)}</span></div>
+    </div>`;
+  }
+  return `<div class="receipt">
+    ${state.settings.receiptLogo ? `<div style="text-align:center;margin-bottom:6px"><img src="${state.settings.receiptLogo}" style="max-width:130px;max-height:65px;object-fit:contain" /></div>` : ''}<h3>${esc(state.settings.receiptName || 'NEXUS POS')}</h3><div class="r-sub">${esc(state.settings.receiptSubtitle || '')}</div>
+    <div class="r-divider"></div>
+    <div class="r-line"><span>Date:</span><span>${new Date(r.date).toLocaleString()}</span></div>
+    <div class="r-line"><span>Receipt:</span><span>${r.number}</span></div>
+    <div class="r-line"><span>Cashier:</span><span>${esc(r.cashier)}</span></div>
+    <div class="r-line"><span>Customer:</span><span>${esc(r.customerName || 'Walk-in')}</span></div>
+    <div class="r-line"><span>Mode:</span><span>${r.mode}</span></div>
+    <div class="r-divider"></div>${lines}
+    <div class="r-divider"></div>
+    <div class="currency-summary">
+      <div class="cs-row"><span>Subtotal (USD)</span><span>${fmtUSD(r.total)}</span></div>
+      <div class="cs-row"><span>Subtotal (LBP)</span><span>${fmtLBP(totalLBP)}</span></div>
+      <div class="cs-row total"><span>TOTAL (USD)</span><span>${fmtUSD(r.total)}</span></div>
+      <div class="cs-row total"><span>TOTAL (LBP)</span><span>${fmtLBP(totalLBP)}</span></div>
+    </div>${cashBlock}
+    <div class="r-line"><span>Payment:</span><span>${r.payment === 'debt' ? 'DEBT' : 'CASH'}</span></div>
+    <div class="r-meta">Exchange rate: 1 USD = ${Number(rate).toLocaleString()} LBP<br>${esc(state.settings.receiptFooter || 'Thank you!').replace(/\n/g,'<br>')}</div>
+  </div>`;
+}
+
+function showReceipt(r) {
+  openModal('Receipt — ' + r.number, buildReceiptHTML(r), `
     <button class="btn btn-secondary" onclick="closeModal()">Close</button>
-    <button class="btn btn-primary" onclick="window.print()">Print</button>
+    <button class="btn btn-primary" onclick="window.print()">Thermal Print</button>
   `);
 }
 
-// ========== DELETE RECEIPT ==========
-function deleteReceipt(receiptId) {
-  const r = state.receipts.find(x => x.id === receiptId);
-  if (!r) return toast('Receipt not found', 'error');
-  if (r.status === 'cancelled') return toast('Receipt already cancelled', 'warn');
-  openModal('Delete Receipt — ' + r.number, `
-    <div style="background:var(--rose-50);padding:16px;border-radius:10px;margin-bottom:16px;border:1px solid var(--rose);">
-      <div style="font-weight:800;color:var(--rose-700);margin-bottom:8px;">⚠ Permanent Deletion</div>
-      <div class="text-sm" style="color:var(--text-700);line-height:1.6">
-        This will <strong>permanently remove</strong> the receipt, restore stock quantities, 
-        reverse any debt charges, and update all reports.
-      </div>
-    </div>
-    <div style="background:var(--bg-subtle);padding:14px;border-radius:9px;margin-bottom:12px;">
-      <div class="row" style="justify-content:space-between;margin-bottom:4px;"><span class="text-sm text-muted">Receipt #</span><span class="mono" style="font-weight:700">${esc(r.number)}</span></div>
-      <div class="row" style="justify-content:space-between;margin-bottom:4px;"><span class="text-sm text-muted">Customer</span><span>${esc(r.customerName || 'Walk-in')}</span></div>
-      <div class="row" style="justify-content:space-between;border-top:1px dashed var(--border-strong);padding-top:8px;margin-top:4px;"><span style="font-weight:700">Total</span><span class="mono" style="font-weight:800;color:var(--rose-700)">${fmtUSD(r.total)}</span></div>
+function renderReceipts() {
+  const search = (document.getElementById('receiptSearch')?.value || '').toLowerCase();
+  const filtered = state.receipts
+    .filter(r => String(r.number || '').toLowerCase().includes(search) || String(r.customerName || '').toLowerCase().includes(search))
+    .sort((a, b) => new Date(b.date) - new Date(a.date));
+  const tbody = document.getElementById('receiptsTable');
+  if (!filtered.length) {
+    tbody.innerHTML = '<tr><td colspan="11"><div class="empty-state">No receipts found</div></td></tr>';
+    return;
+  }
+  const visible = filtered.slice(0, UI_PAGE_LIMITS.receiptsTable);
+  tbody.innerHTML = visible.map(r => {
+    const rate = r.rate || state.settings.rate;
+    const totalLBP = r.totalLBP != null ? r.totalLBP : r.total * rate;
+    return `
+      <tr>
+        <td class="mono" style="color:var(--blue-600);font-weight:700">${esc(r.number)}</td>
+        <td>${new Date(r.date).toLocaleString()}</td>
+        <td>${esc(r.cashier)}</td>
+        <td>${esc(r.customerName || 'Walk-in')}</td>
+        <td><span class="badge badge-${r.mode === 'wholesale' ? 'violet' : 'blue'}">${r.mode}</span></td>
+        <td>${r.items.reduce((s, i) => s + i.qty, 0)}</td>
+        <td class="mono" style="font-weight:800">${fmtUSD(r.total)}</td>
+        <td class="mono" style="font-weight:700;color:var(--text-500)">${fmtLBP(totalLBP)}</td>
+        <td><span class="badge badge-${r.payment === 'debt' ? 'amber' : 'green'}">${r.payment}</span></td>
+        <td><span class="badge badge-green">${r.status}</span></td>
+        <td style="white-space:nowrap">
+          <button class="btn btn-secondary btn-sm" data-action="view" data-id="${esc(r.id)}" style="margin-right:4px">👁 View</button>
+          <button class="btn btn-primary btn-sm" data-action="edit" data-id="${esc(r.id)}">✏️ Edit</button>
+        </td>
+      </tr>`;
+  }).join('') + (window.CASA_BACKEND_MODE && CASA_SERVER_PAGING.receiptCursor ? `<tr><td colspan="11"><button class="btn btn-secondary" onclick="loadMoreBackendReceipts()">Load next 100 receipts</button></td></tr>` : (filtered.length > visible.length ? `<tr><td colspan="11">${renderLimitNote(filtered.length, visible.length)}</td></tr>` : ''));
+  tbody.querySelectorAll('button[data-action]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.id;
+      if (btn.dataset.action === 'view') {
+        const r = state.receipts.find(x => x.id === id);
+        if (r) showReceipt(r);
+      } else if (btn.dataset.action === 'edit') {
+        openEditReceipt(id);
+      }
+    });
+  });
+}
+
+/* ============================================================
+   PRODUCTS
+   ============================================================ */
+function renderProductsTable() {
+  const search = (document.getElementById('productSearch')?.value || '').toLowerCase();
+  const filtered = productMatches(search);
+  const tbody = document.getElementById('productsTable');
+  if (!filtered.length) { tbody.innerHTML = '<tr><td colspan="8"><div class="empty-state">No products found</div></td></tr>'; return; }
+  const visible = filtered.slice(0, UI_PAGE_LIMITS.productsTable);
+  tbody.innerHTML = visible.map(p => {
+    const stockClass = p.stock === 0 ? 'badge-red' : (p.stock <= p.lowStock ? 'badge-amber' : 'badge-green');
+    return `<tr>
+      <td class="mono">${esc(p.sku)}</td>
+      <td><span class="barcode-cell ${p.barcode ? '' : 'empty'}">${p.barcode ? esc(p.barcode) : 'no barcode'}</span></td>
+      <td><strong>${esc(p.name)}</strong><div class="text-sm text-muted">${esc(p.category || '')}</div></td>
+      <td class="mono">${fmtUSD(p.retail)}</td>
+      <td class="mono">${fmtUSD(p.wholesale)}</td>
+      <td><span class="badge ${stockClass}">${p.stock} units</span></td>
+      <td><span class="badge ${p.stock > 0 ? 'badge-green' : 'badge-red'}">${p.stock > 0 ? 'Active' : 'Out'}</span></td>
+      <td>
+        <button class="btn btn-ghost btn-sm" data-action="edit-product" data-id="${esc(p.id)}">Edit</button>
+        <button class="btn btn-ghost btn-sm" data-action="del-product" data-id="${esc(p.id)}" style="color:var(--rose-700)">Delete</button>
+      </td>
+    </tr>`;
+  }).join('') + (window.CASA_BACKEND_MODE && CASA_SERVER_PAGING.productCursor ? `<tr><td colspan="8"><button class="btn btn-secondary" onclick="loadMoreBackendProducts()">Load next 100 products</button></td></tr>` : (filtered.length > visible.length ? `<tr><td colspan="8">${renderLimitNote(filtered.length, visible.length)}</td></tr>` : ''));
+  tbody.querySelectorAll('button[data-action]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (btn.dataset.action === 'edit-product') openProductModal(btn.dataset.id);
+      else if (btn.dataset.action === 'del-product') deleteProduct(btn.dataset.id);
+    });
+  });
+}
+
+function openProductModal(id) {
+  state.editingProductId = id || null;
+  const p = id ? state.products.find(x => x.id === id) : { sku: '', barcode: '', name: '', category: '', retail: 0, wholesale: 0, cost: 0, stock: 0, lowStock: 5 };
+  openModal(id ? 'Edit Product' : 'New Product', `
+    <div class="grid grid-2">
+      <div class="field"><label>SKU <span class="text-muted" style="text-transform:none;font-weight:500">(optional)</span></label><input class="input" id="pSku" value="${esc(p.sku)}" /></div>
+      <div class="field"><label>Category</label><input class="input" id="pCat" value="${esc(p.category || '')}" /></div>
     </div>
     <div class="field">
-      <label>Reason for deletion <span style="color:var(--rose-700)">*</span></label>
-      <input class="input" id="delReceiptReason" placeholder="e.g. Customer cancelled, error in sale..." />
+      <label>Barcode <span class="text-muted" style="text-transform:none;font-weight:500">(optional)</span></label>
+      <div class="row" style="gap:8px">
+        <input class="input" id="pBarcode" value="${esc(p.barcode || '')}" style="flex:1" oninput="checkBarcodeField()" />
+        <button class="btn btn-secondary" onclick="autoGenerateBarcode()">Generate</button>
+      </div>
+      <div class="helper-text" id="barcodeHelper">Optional. If set, must be unique.</div>
+    </div>
+    <div class="field"><label>Product Name *</label><input class="input" id="pName" value="${esc(p.name)}" /></div>
+    <div class="grid grid-3">
+      <div class="field"><label>Retail (USD)</label><input class="input" id="pRetail" type="number" step="0.01" value="${p.retail}" /></div>
+      <div class="field"><label>Wholesale (USD)</label><input class="input" id="pWholesale" type="number" step="0.01" value="${p.wholesale}" /></div>
+      <div class="field"><label>Cost (USD)</label><input class="input" id="pCost" type="number" step="0.01" value="${p.cost}" /></div>
+    </div>
+    <div class="grid grid-2">
+      <div class="field"><label>Stock Quantity</label><input class="input" id="pStock" type="number" min="0" step="1" value="${p.stock}" /></div>
+      <div class="field"><label>Low Stock Threshold</label><input class="input" id="pLow" type="number" min="0" step="1" value="${p.lowStock}" /></div>
+    </div>
+    ${id ? `<div class="helper-text">Added: ${p.createdAt ? new Date(p.createdAt).toLocaleString() : 'Date not available for this older product'} · Initial quantity: ${p.initialStock ?? 'Not recorded for older products'}</div>` : '<div class="helper-text">The creation date and initial quantity will be saved in stock movement history.</div>'}
+  `, `
+    <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+    <button class="btn btn-primary" onclick="saveProduct()">Save</button>
+  `);
+}
+
+function checkBarcodeField() {
+  const input = document.getElementById('pBarcode');
+  const helper = document.getElementById('barcodeHelper');
+  const val = input.value.trim();
+  if (!val) {
+    helper.textContent = 'Optional. If set, must be unique.';
+    helper.style.color = 'var(--text-500)';
+    input.style.borderColor = '';
+    return;
+  }
+  if (barcodeExists(val, state.editingProductId)) {
+    helper.textContent = '⚠ This barcode is already used.';
+    helper.style.color = 'var(--rose-700)';
+    input.style.borderColor = 'var(--rose)';
+  } else {
+    helper.textContent = '✓ Barcode is unique.';
+    helper.style.color = 'var(--emerald-700)';
+    input.style.borderColor = 'var(--emerald)';
+  }
+}
+function autoGenerateBarcode() {
+  let code, attempts = 0;
+  do { code = generateBarcode(); attempts++; } while (barcodeExists(code, state.editingProductId) && attempts < 20);
+  document.getElementById('pBarcode').value = code;
+  checkBarcodeField();
+}
+async function saveProduct() {
+  const id = state.editingProductId;
+  const data = {
+    sku: document.getElementById('pSku').value.trim(),
+    barcode: document.getElementById('pBarcode').value.trim(),
+    name: document.getElementById('pName').value.trim(),
+    category: document.getElementById('pCat').value.trim(),
+    retail: parseFloat(document.getElementById('pRetail').value) || 0,
+    wholesale: parseFloat(document.getElementById('pWholesale').value) || 0,
+    cost: parseFloat(document.getElementById('pCost').value) || 0,
+    stock: Math.max(0, parseInt(document.getElementById('pStock').value) || 0),
+    lowStock: Math.max(0, parseInt(document.getElementById('pLow').value) || 5)
+  };
+  if (!data.name) return toast('Product name required', 'error');
+  if (!data.sku) data.sku = 'SKU-' + Date.now().toString().slice(-8);
+  if (data.barcode && barcodeExists(data.barcode, id)) return toast('Barcode already in use', 'error');
+  if (window.CASA_BACKEND_MODE) {
+    try {
+      const result = await window.CasaBackend.saveProduct({ id: id || uid(), ...data });
+      const savedRemote = result.product;
+      const existingIndex = state.products.findIndex(x => x.id === savedRemote.id);
+      if (existingIndex >= 0) state.products[existingIndex] = savedRemote; else state.products.unshift(savedRemote);
+      persist(); rebuildProductIndexes(); state.editingProductId = null;
+      renderProductsTable(); renderProductGrid(); refreshDashboard(); await refreshBackendActivity(); closeModal();
+      toast(id ? 'Product updated securely' : 'Product created with stock history', 'success'); return;
+    } catch (e) { console.error('[CasaBackend] save product:', e); toast(e.message || 'Product save failed.', 'error'); return; }
+  }
+  let saved;
+  if (id) {
+    saved = state.products.find(x => x.id === id);
+    if (!saved) return toast('Product not found', 'error');
+    const before = Number(saved.stock) || 0;
+    Object.assign(saved, data);
+    const stockDelta = data.stock - before;
+    if (stockDelta) recordStockMovement(saved, stockDelta, 'Manual stock adjustment', null, before);
+  } else {
+    const createdAt = new Date().toISOString();
+    saved = { id: uid(), ...data, createdAt, initialStock: data.stock };
+    state.products.push(saved);
+    const movement = {
+      id: uid(), productId: saved.id, productName: saved.name,
+      change: data.stock, before: 0, after: data.stock,
+      reason: 'Product created — initial stock', receiptId: null,
+      date: createdAt, by: state.user?.name || 'System'
+    };
+    state.stockHistory.unshift(movement);
+    syncDoc('stockHistory', movement);
+  }
+  persist(); syncDoc('products', saved);
+  rebuildProductIndexes();
+  state.editingProductId = null;
+  renderProductsTable(); renderProductGrid(); refreshDashboard(); renderStockHistory();
+  closeModal(); toast(id ? 'Product updated' : 'Product created with stock history', 'success');
+}
+async function deleteProduct(id) {
+  if (!confirm('Delete this product?')) return;
+  if (window.CASA_BACKEND_MODE) {
+    try { await window.CasaBackend.deleteProduct(id); state.products = state.products.filter(x => x.id !== id); rebuildProductIndexes(); persist(); renderProductsTable(); renderProductGrid(); toast('Product deleted', 'success'); }
+    catch (e) { toast(e.message || 'Product deletion failed.', 'error'); }
+    return;
+  }
+  state.products = state.products.filter(x => x.id !== id);
+  rebuildProductIndexes();
+  persist(); deleteSyncDoc('products', id);
+  renderProductsTable(); renderProductGrid();
+  toast('Product deleted', 'success');
+}
+
+/* ============================================================
+   CUSTOMERS
+   ============================================================ */
+function renderCustomersTable() {
+  const search = (document.getElementById('customerSearch')?.value || '').toLowerCase();
+  const filtered = state.customers.filter(c => c.name.toLowerCase().includes(search) || (c.phone || '').includes(search));
+  const tbody = document.getElementById('customersTable');
+  if (!filtered.length) { tbody.innerHTML = '<tr><td colspan="7"><div class="empty-state">No customers</div></td></tr>'; return; }
+  tbody.innerHTML = filtered.map(c => `<tr>
+    <td><strong>${esc(c.name)}</strong></td>
+    <td>${esc(c.phone || '-')}</td>
+    <td><span class="badge badge-${c.type === 'wholesale' ? 'violet' : 'blue'}">${c.type}</span></td>
+    <td class="mono ${c.balance > 0 ? 'text-red' : ''}" style="font-weight:800">${fmtUSD(c.balance || 0)}</td>
+    <td class="mono">${fmtUSD(c.creditLimit || 0)}</td>
+    <td><span class="badge ${c.active ? 'badge-green' : 'badge-gray'}">${c.active ? 'Active' : 'Inactive'}</span></td>
+    <td><button class="btn btn-ghost btn-sm" data-action="edit-customer" data-id="${esc(c.id)}">Edit</button></td>
+  </tr>`).join('');
+  tbody.querySelectorAll('button[data-action="edit-customer"]').forEach(btn => {
+    btn.addEventListener('click', () => openCustomerModal(btn.dataset.id));
+  });
+}
+function openCustomerModal(id) {
+  const c = id ? state.customers.find(x => x.id === id) : { name: '', phone: '', email: '', type: 'retail', balance: 0, creditLimit: 0, active: true };
+  openModal(id ? 'Edit Customer' : 'New Customer', `
+    <div class="field"><label>Name</label><input class="input" id="cName" value="${esc(c.name)}" /></div>
+    <div class="grid grid-2">
+      <div class="field"><label>Phone</label><input class="input" id="cPhone" value="${esc(c.phone || '')}" /></div>
+      <div class="field"><label>Email</label><input class="input" id="cEmail" value="${esc(c.email || '')}" /></div>
+    </div>
+    <div class="grid grid-2">
+      <div class="field"><label>Type</label><select class="select" id="cType">
+        <option value="retail" ${c.type === 'retail' ? 'selected' : ''}>Retail</option>
+        <option value="wholesale" ${c.type === 'wholesale' ? 'selected' : ''}>Wholesale</option>
+      </select></div>
+      <div class="field"><label>Credit Limit (USD)</label><input class="input" id="cLimit" type="number" step="0.01" value="${c.creditLimit || 0}" /></div>
     </div>
   `, `
     <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
-    <button class="btn btn-danger" onclick="confirmDeleteReceipt('${receiptId}')">Delete Receipt</button>
+    <button class="btn btn-primary" onclick="saveCustomer('${id || ''}')">Save</button>
   `);
-  setTimeout(() => document.getElementById('delReceiptReason')?.focus(), 150);
+}
+function saveCustomer(id) {
+  const data = {
+    name: document.getElementById('cName').value.trim(),
+    phone: document.getElementById('cPhone').value.trim(),
+    email: document.getElementById('cEmail').value.trim(),
+    type: document.getElementById('cType').value,
+    creditLimit: parseFloat(document.getElementById('cLimit').value) || 0
+  };
+  if (!data.name) return toast('Name required', 'error');
+  let saved;
+  if (id) { saved = state.customers.find(x => x.id === id); Object.assign(saved, data); }
+  else { saved = { id: uid(), balance: 0, active: true, ...data }; state.customers.push(saved); }
+  persist(); syncDoc('customers', saved);
+  renderCustomersTable(); updateDebtBadge();
+  closeModal(); toast(id ? 'Customer updated' : 'Customer created', 'success');
 }
 
-function confirmDeleteReceipt(receiptId) {
-  const reason = document.getElementById('delReceiptReason')?.value.trim();
-  if (!reason) return toast('Please enter a reason for deletion', 'error');
-  const r = state.receipts.find(x => x.id === receiptId);
-  if (!r) return toast('Receipt not found', 'error');
-  r.items.forEach(item => {
-    const product = state.products.find(p => p.id === item.productId);
-    if (product) {
-      const before = Number(product.stock) || 0;
-      product.stock = before + Number(item.qty);
-      recordStockMovement(product, Number(item.qty), `Receipt ${r.number} deleted`, r.id, before);
-      syncDoc('products', product);
-    }
+/* ============================================================
+   SUPPLIERS
+   ============================================================ */
+function renderSuppliersTable() {
+  const search = (document.getElementById('supplierSearch')?.value || '').toLowerCase();
+  const filtered = state.suppliers.filter(s => s.name.toLowerCase().includes(search));
+  const tbody = document.getElementById('suppliersTable');
+  if (!filtered.length) { tbody.innerHTML = '<tr><td colspan="5"><div class="empty-state">No suppliers</div></td></tr>'; return; }
+  tbody.innerHTML = filtered.map(s => `<tr>
+    <td><strong>${esc(s.name)}</strong></td>
+    <td>${esc(s.phone || '-')}</td>
+    <td>${esc(s.email || '-')}</td>
+    <td>${esc(s.address || '-')}</td>
+    <td>
+      <button class="btn btn-ghost btn-sm" data-action="edit-supplier" data-id="${esc(s.id)}">Edit</button>
+      <button class="btn btn-ghost btn-sm" data-action="del-supplier" data-id="${esc(s.id)}" style="color:var(--rose-700)">Delete</button>
+    </td>
+  </tr>`).join('');
+  tbody.querySelectorAll('button[data-action]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (btn.dataset.action === 'edit-supplier') openSupplierModal(btn.dataset.id);
+      else if (btn.dataset.action === 'del-supplier') deleteSupplier(btn.dataset.id);
+    });
   });
-  if (r.payment === 'debt' && r.customerId) {
-    const customer = state.customers.find(c => c.id === r.customerId);
-    if (customer) {
-      customer.balance = Math.max(0, (customer.balance || 0) - r.total);
-      syncDoc('customers', customer);
-    }
-    const reversalEntry = {
-      id: uid(), customerId: r.customerId, customerName: r.customerName,
-      type: 'payment', amount: r.total, note: `Receipt ${r.number} deleted — reversal`,
-      date: new Date().toISOString(), receiptId: r.id
-    };
-    state.debtHistory.push(reversalEntry); syncDoc('debtHistory', reversalEntry);
-  }
-  state.receipts = state.receipts.filter(x => x.id !== receiptId);
-  persist();
-  if (fbReady()) window.FB.remove('receipts', receiptId);
-  renderReceipts(); renderReports(); refreshDashboard();
-  renderProductsTable(); renderProductGrid(); renderStockHistory();
-  renderDebts(); updateDebtBadge(); closeModal();
-  toast(`Receipt ${r.number} deleted — stock, debts, and reports updated`, 'success');
+}
+function openSupplierModal(id) {
+  const s = id ? state.suppliers.find(x => x.id === id) : { name: '', phone: '', email: '', address: '' };
+  openModal(id ? 'Edit Supplier' : 'New Supplier', `
+    <div class="field"><label>Name</label><input class="input" id="sName" value="${esc(s.name)}" /></div>
+    <div class="field"><label>Phone</label><input class="input" id="sPhone" value="${esc(s.phone || '')}" /></div>
+    <div class="field"><label>Email</label><input class="input" id="sEmail" value="${esc(s.email || '')}" /></div>
+    <div class="field"><label>Address</label><input class="input" id="sAddress" value="${esc(s.address || '')}" /></div>
+  `, `
+    <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+    <button class="btn btn-primary" onclick="saveSupplier('${id || ''}')">Save</button>
+  `);
+}
+function saveSupplier(id) {
+  const data = {
+    name: document.getElementById('sName').value.trim(),
+    phone: document.getElementById('sPhone').value.trim(),
+    email: document.getElementById('sEmail').value.trim(),
+    address: document.getElementById('sAddress').value.trim()
+  };
+  if (!data.name) return toast('Name required', 'error');
+  let saved;
+  if (id) { saved = state.suppliers.find(x => x.id === id); Object.assign(saved, data); }
+  else { saved = { id: uid(), ...data }; state.suppliers.push(saved); }
+  persist(); syncDoc('suppliers', saved);
+  renderSuppliersTable();
+  closeModal(); toast(id ? 'Supplier updated' : 'Supplier created', 'success');
+}
+function deleteSupplier(id) {
+  if (!confirm('Delete this supplier?')) return;
+  state.suppliers = state.suppliers.filter(x => x.id !== id);
+  persist(); deleteSyncDoc('suppliers', id);
+  renderSuppliersTable();
+  toast('Supplier deleted', 'success');
 }
 
-// ============================================================
-// === PASTE REMAINDER HERE ===
-// Paste the rest of your original script from addProductToEditReceipt()
-// through the end of the file, EXACTLY as in your source. No changes needed.
-// The two new features (live clock + editable admin) are already wired
-// above. Just make sure the original `window.onload` / init block at the
-// very bottom still calls startLiveClock() — if not, the login() function
-// already starts it, so it will begin ticking once you sign in.
-// ============================================================
+/* ============================================================
+   DEBTS
+   ============================================================ */
+function renderDebts() {
+  const debtors = state.customers.filter(c => c.balance > 0).sort((a, b) => b.balance - a.balance);
+  const total = debtors.reduce((s, c) => s + c.balance, 0);
+  document.getElementById('debtTotal').textContent = fmtUSD(total);
+  document.getElementById('debtCount').textContent = debtors.length + ' customers owe money';
+  const list = document.getElementById('debtList');
+  if (!debtors.length) list.innerHTML = '<div class="empty-state">No outstanding debts ✓</div>';
+  else {
+    list.innerHTML = debtors.map(c => `
+      <div class="debt-row">
+        <div class="debt-avatar">${c.name[0].toUpperCase()}</div>
+        <div class="debt-info">
+          <div class="debt-name">${esc(c.name)}</div>
+          <div class="debt-meta">${esc(c.phone || 'No phone')} · Limit ${fmtUSD(c.creditLimit || 0)}</div>
+        </div>
+        <div class="debt-amount">${fmtUSD(c.balance)}</div>
+        <button class="btn btn-sm btn-success" data-action="pay" data-id="${esc(c.id)}">Pay</button>
+      </div>`).join('');
+    list.querySelectorAll('button[data-action="pay"]').forEach(btn => {
+      btn.addEventListener('click', () => recordPayment(btn.dataset.id));
+    });
+  }
+  const history = [...state.debtHistory].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 20);
+  document.getElementById('debtHistory').innerHTML = history.length ? history.map(h => `
+    <div class="row" style="padding:8px 0;border-bottom:1px solid var(--border)">
+      <div style="flex:1;min-width:0">
+        <div style="font-weight:700;font-size:12.5px">${esc(h.customerName)}</div>
+        <div class="text-sm text-muted">${new Date(h.date).toLocaleDateString()} · ${esc(h.note || h.type)}</div>
+      </div>
+      <div class="mono" style="font-weight:800;color:${h.type === 'charge' ? 'var(--rose-700)' : 'var(--emerald-700)'}">
+        ${h.type === 'charge' ? '+' : '−'}${fmtUSD(h.amount)}
+      </div>
+    </div>`).join('') : 'No recent debt activity';
+}
+function recordPayment(customerId) {
+  const c = state.customers.find(x => x.id === customerId);
+  if (!c) return;
+  openModal('Record Payment — ' + c.name, `
+    <div class="field"><label>Payment Amount (USD)</label><input class="input" id="payAmount" type="number" step="0.01" min="0.01" max="${c.balance}" value="${c.balance}" /></div>
+    <div class="field"><label>Note (optional)</label><input class="input" id="payNote" /></div>
+    <div class="helper-text">Current balance: <strong>${fmtUSD(c.balance)}</strong></div>
+  `, `
+    <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+    <button class="btn btn-success" onclick="savePayment('${customerId}')">Record Payment</button>
+  `);
+}
+async function savePayment(customerId) {
+  const c = state.customers.find(x => x.id === customerId);
+  const amount = parseFloat(document.getElementById('payAmount').value);
+  const note = document.getElementById('payNote').value.trim();
+  if (isNaN(amount) || amount <= 0) return toast('Enter a valid amount', 'error');
+  if (amount > c.balance) return toast('Amount exceeds balance', 'error');
+  if (window.CASA_BACKEND_MODE) {
+    try {
+      const result = await window.CasaBackend.recordCustomerPayment({ customerId, amount, note });
+      c.balance = result.balance;
+      state.debtHistory.unshift({ id: result.historyId, customerId, customerName: result.customerName || c.name, type: 'payment', amount, note: note || 'Payment received', date: new Date().toISOString() });
+      persist(); renderDebts(); updateDebtBadge(); closeModal(); toast('Payment recorded securely in Firebase', 'success');
+    } catch (e) { toast(e.message || 'Payment was not recorded.', 'error'); }
+    return;
+  }
+  c.balance -= amount; syncDoc('customers', c);
+  const dh = { id: uid(), customerId, customerName: c.name, type: 'payment', amount, note: note || 'Payment received', date: new Date().toISOString() };
+  state.debtHistory.push(dh); persist(); syncDoc('debtHistory', dh);
+  renderDebts(); updateDebtBadge(); closeModal();
+  toast('Payment recorded', 'success');
+}
+
+/* ============================================================
+   REPORTS
+   ============================================================ */
+function renderReports() {
+  if (window.CASA_BACKEND_MODE && hasPerm('reports') && window.CasaBackend && !window._reportSummaryLoading) {
+    window._reportSummaryLoading = true;
+    const to = new Date().toISOString().slice(0,10); const fromDate = new Date(); fromDate.setUTCDate(fromDate.getUTCDate() - 364);
+    window.CasaBackend.getReportSummary({ from: fromDate.toISOString().slice(0,10), to }).then(summary => {
+      document.getElementById('repRevenue').textContent = fmtUSD(summary.grossSales);
+      document.getElementById('repReceipts').textContent = summary.receiptCount;
+      document.getElementById('repAvg').textContent = fmtUSD(summary.receiptCount ? summary.grossSales / summary.receiptCount : 0);
+      document.getElementById('paymentBreakdown').innerHTML = `<div class="row"><span class="badge badge-green">Cash</span><div class="spacer"></div><span class="mono">${fmtUSD(summary.cashSales)}</span></div><div class="row"><span class="badge badge-amber">Debt</span><div class="spacer"></div><span class="mono">${fmtUSD(summary.debtSales)}</span></div>`;
+    }).catch(e => console.warn('[CasaBackend] report summary:', e)).finally(() => { window._reportSummaryLoading = false; });
+  }
+  const total = state.receipts.reduce((s, r) => s + r.total, 0);
+  const count = state.receipts.length;
+  document.getElementById('repRevenue').textContent = fmtUSD(total);
+  document.getElementById('repReceipts').textContent = count;
+  document.getElementById('repAvg').textContent = fmtUSD(count ? total / count : 0);
+  const byPayment = { cash: 0, debt: 0 };
+  state.receipts.forEach(r => { byPayment[r.payment] = (byPayment[r.payment] || 0) + r.total; });
+  document.getElementById('paymentBreakdown').innerHTML = `
+    <div class="row" style="padding:10px;background:var(--emerald-50);border-radius:9px;margin-bottom:6px">
+      <span class="badge badge-green">Cash</span><div class="spacer"></div>
+      <span class="mono" style="font-weight:800">${fmtUSD(byPayment.cash)}</span>
+    </div>
+    <div class="row" style="padding:10px;background:var(--amber-50);border-radius:9px">
+      <span class="badge badge-amber">Debt</span><div class="spacer"></div>
+      <span class="mono" style="font-weight:800">${fmtUSD(byPayment.debt)}</span>
+    </div>`;
+  const tbody = document.getElementById('reportsReceiptsTable');
+  const sorted = [...state.receipts].sort((a, b) => new Date(b.date) - new Date(a.date));
+  if (!sorted.length) { tbody.innerHTML = '<tr><td colspan="9"><div class="empty-state">No receipts</div></td></tr>'; return; }
+  const visibleReports = sorted.slice(0, UI_PAGE_LIMITS.reportRows);
+  tbody.innerHTML = visibleReports.map(r => {
+    const rate = r.rate || state.settings.rate;
+    const totalLBP = r.totalLBP != null ? r.totalLBP : r.total * rate;
+    return `<tr>
+      <td class="mono" style="color:var(--blue-600);font-weight:700">${esc(r.number)}</td>
+      <td>${new Date(r.date).toLocaleString()}</td>
+      <td>${esc(r.customerName || 'Walk-in')}</td>
+      <td><span class="badge badge-${r.payment === 'debt' ? 'amber' : 'green'}">${r.payment}</span></td>
+      <td>${r.items.reduce((s, i) => s + i.qty, 0)}</td>
+      <td class="mono" style="font-weight:800">${fmtUSD(r.total)}</td>
+      <td class="mono" style="color:var(--text-500)">${fmtLBP(totalLBP)}</td>
+      <td><span class="badge badge-green">${r.status}</span></td>
+      <td style="white-space:nowrap">
+        <button class="btn btn-secondary btn-sm" data-action="view" data-id="${esc(r.id)}" style="margin-right:4px">👁 View</button>
+        <button class="btn btn-primary btn-sm" data-action="edit" data-id="${esc(r.id)}">✏️ Edit</button>
+      </td>
+    </tr>`;
+  }).join('') + (sorted.length > visibleReports.length ? `<tr><td colspan="9">${renderLimitNote(sorted.length, visibleReports.length)}</td></tr>` : '');
+  tbody.querySelectorAll('button[data-action]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.id;
+      if (btn.dataset.action === 'view') { const r = state.receipts.find(x => x.id === id); if (r) showReceipt(r); }
+      else if (btn.dataset.action === 'edit') openEditReceipt(id);
+    });
+  });
+}
+
+/* ============================================================
+   EXPENSES
+   ============================================================ */
+function renderExpenses() {
+  const tbody = document.getElementById('expensesTable');
+  const sorted = [...state.expenses].sort((a, b) => new Date(b.date) - new Date(a.date));
+  if (!sorted.length) { tbody.innerHTML = '<tr><td colspan="5"><div class="empty-state">No expenses</div></td></tr>'; return; }
+  tbody.innerHTML = sorted.map(e => `<tr>
+    <td>${new Date(e.date).toLocaleDateString()}</td>
+    <td><span class="badge badge-blue">${esc(e.category)}</span></td>
+    <td>${esc(e.description || '-')}</td>
+    <td class="mono" style="font-weight:800;color:var(--rose-700)">${fmtUSD(e.amount)}</td>
+    <td><button class="btn btn-ghost btn-sm" data-action="del-expense" data-id="${esc(e.id)}" style="color:var(--rose-700)">Delete</button></td>
+  </tr>`).join('');
+  tbody.querySelectorAll('button[data-action="del-expense"]').forEach(btn => {
+    btn.addEventListener('click', () => deleteExpense(btn.dataset.id));
+  });
+}
+function openExpenseModal() {
+  openModal('New Expense', `
+    <div class="field"><label>Category</label><select class="select" id="eCat">
+      <option>Rent</option><option>Utilities</option><option>Salaries</option>
+      <option>Supplies</option><option>Marketing</option><option>Other</option>
+    </select></div>
+    <div class="field"><label>Description</label><input class="input" id="eDesc" /></div>
+    <div class="field"><label>Amount (USD)</label><input class="input" id="eAmount" type="number" step="0.01" min="0" /></div>
+  `, `
+    <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+    <button class="btn btn-primary" onclick="saveExpense()">Save</button>
+  `);
+}
+function saveExpense() {
+  const amount = parseFloat(document.getElementById('eAmount').value);
+  if (isNaN(amount) || amount <= 0) return toast('Enter a valid amount', 'error');
+  const e = { id: uid(), category: document.getElementById('eCat').value, description: document.getElementById('eDesc').value.trim(), amount, date: new Date().toISOString() };
+  state.expenses.push(e); persist(); syncDoc('expenses', e);
+  renderExpenses(); closeModal(); toast('Expense recorded', 'success');
+}
+function deleteExpense(id) {
+  if (!confirm('Delete this expense?')) return;
+  state.expenses = state.expenses.filter(x => x.id !== id);
+  persist(); deleteSyncDoc('expenses', id);
+  renderExpenses(); toast('Expense deleted', 'success');
+}
+
+/* ============================================================
+   USERS
+   ============================================================ */
+function renderUsers() {
+  const grid = document.getElementById('usersGrid');
+  grid.innerHTML = state.users.map(u => {
+    const perms = ALL_PERMISSIONS.map(p => {
+      const on = u.permissions && u.permissions.includes(p.key);
+      return `<span class="perm-chip ${on ? 'on' : ''}">${on ? '✓ ' : ''}${p.label}</span>`;
+    }).join('');
+    return `<div class="access-card">
+      <div class="ac-header">
+        <div class="ac-avatar">${esc((u.name || '?')[0].toUpperCase())}</div>
+        <div style="flex:1;min-width:0">
+          <div class="ac-name">${esc(u.name)}</div>
+          <div class="ac-role">${esc(u.role)} · ${esc(u.email || u.username || '')}</div>
+        </div>
+        <span class="badge ${u.active ? 'badge-green' : 'badge-gray'}">${u.active ? 'Active' : 'Off'}</span>
+      </div>
+      <div class="ac-perms">${perms}</div>
+      <div class="row" style="gap:6px">
+        <button class="btn btn-ghost btn-sm" data-action="edit-user" data-id="${esc(u.id)}">Edit</button>
+        ${u.id !== state.user.id ? `<button class="btn btn-ghost btn-sm" data-action="del-user" data-id="${esc(u.id)}" style="color:var(--rose-700)">Delete</button>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+  grid.querySelectorAll('button[data-action]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (btn.dataset.action === 'edit-user') openUserModal(btn.dataset.id);
+      else if (btn.dataset.action === 'del-user') deleteUser(btn.dataset.id);
+    });
+  });
+}
+function openUserModal(id) {
+  const u = id ? state.users.find(x => x.id === id) : { name: '', username: '', email: '', password: '', role: 'cashier', permissions: [...ROLE_DEFAULTS.cashier], active: true };
+  const perms = ALL_PERMISSIONS.map(p => `
+    <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:6px;background:var(--bg-subtle);border-radius:6px;cursor:pointer">
+      <input type="checkbox" data-perm="${p.key}" ${u.permissions.includes(p.key) ? 'checked' : ''} />${p.label}
+    </label>`).join('');
+  openModal(id ? 'Edit User' : 'New User', `
+    <div class="grid grid-2">
+      <div class="field"><label>Full Name</label><input class="input" id="uName" value="${esc(u.name)}" /></div>
+      <div class="field"><label>Username</label><input class="input" id="uUsername" value="${esc(u.username || '')}" /></div>
+    </div>
+    <div class="field"><label>Email</label><input class="input" id="uEmail" value="${esc(u.email || '')}" /></div>
+    ${!id ? '<div class="field"><label>Password</label><input class="input" id="uPassword" type="password" /></div>' : ''}
+    <div class="grid grid-2">
+      <div class="field"><label>Role</label><select class="select" id="uRole" onchange="onRoleChange()">
+        <option value="admin" ${u.role === 'admin' ? 'selected' : ''}>Admin</option>
+        <option value="manager" ${u.role === 'manager' ? 'selected' : ''}>Manager</option>
+        <option value="cashier" ${u.role === 'cashier' ? 'selected' : ''}>Cashier</option>
+      </select></div>
+      <div class="field"><label>Status</label><select class="select" id="uActive">
+        <option value="true" ${u.active ? 'selected' : ''}>Active</option>
+        <option value="false" ${!u.active ? 'selected' : ''}>Deactivated</option>
+      </select></div>
+    </div>
+    <div class="field"><label>Permissions</label>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:4px">${perms}</div>
+    </div>
+  `, `
+    <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+    <button class="btn btn-primary" onclick="saveUser('${id || ''}')">Save</button>
+  `);
+}
+function onRoleChange() {
+  const role = document.getElementById('uRole').value;
+  const defaults = ROLE_DEFAULTS[role] || [];
+  document.querySelectorAll('[data-perm]').forEach(cb => { cb.checked = defaults.includes(cb.dataset.perm); });
+}
+function saveUser(id) {
+  const name = document.getElementById('uName').value.trim();
+  const username = document.getElementById('uUsername').value.trim();
+  const email = document.getElementById('uEmail').value.trim();
+  const role = document.getElementById('uRole').value;
+  const active = document.getElementById('uActive').value === 'true';
+  const permissions = Array.from(document.querySelectorAll('[data-perm]:checked')).map(cb => cb.dataset.perm);
+  if (!name) return toast('Name required', 'error');
+  let saved;
+  if (id) { saved = state.users.find(x => x.id === id); Object.assign(saved, { name, username, email, role, active, permissions }); }
+  else {
+    const password = document.getElementById('uPassword').value;
+    if (password.length < 6) return toast('Password must be 6+ chars', 'error');
+    saved = { id: uid(), name, username, email, password, role, active, permissions };
+    state.users.push(saved);
+  }
+  persist(); syncDoc('users', saved);
+  renderUsers(); updateLoginUserCount(); closeModal();
+  toast(id ? 'User updated' : 'User created', 'success');
+}
+function deleteUser(id) {
+  if (id === state.user.id) return toast("You can't delete yourself", 'error');
+  if (!confirm('Delete this user?')) return;
+  state.users = state.users.filter(x => x.id !== id);
+  persist(); deleteSyncDoc('users', id);
+  renderUsers(); updateLoginUserCount();
+  toast('User deleted', 'success');
+}
+
+
+function renderCashClosing() {
+  const start = new Date(state.settings.cashSessionStart || new Date().toISOString());
+  const rows = state.receipts.filter(r => r.payment === 'cash' && new Date(r.date) >= start && r.status !== 'cancelled');
+  const usd = rows.reduce((a,r)=>a+Number(r.total||0),0);
+  const lbp = rows.reduce((a,r)=>a+Number(r.totalLBP ?? (r.total*(r.rate||state.settings.rate))),0);
+  document.getElementById('cashSessionSales').textContent = fmtUSD(usd);
+  document.getElementById('cashSessionLBP').textContent = fmtLBP(lbp);
+  document.getElementById('cashSessionCount').textContent = rows.length + ' receipts';
+  document.getElementById('cashSessionStart').textContent = start.toLocaleString();
+  const list = state.settings.cashClosings || [];
+  document.getElementById('cashClosingsTable').innerHTML = list.length ? [...list].reverse().map(c=>`<tr><td>${new Date(c.closedAt).toLocaleString()}</td><td>${esc(c.cashier||'')}</td><td>${fmtUSD(c.salesUSD)}</td><td>${fmtLBP(c.salesLBP)}</td><td>${c.receipts}</td><td>${c.countedUSD==null?'—':fmtUSD(c.countedUSD)}</td><td>${esc(c.note||'')}</td></tr>`).join('') : '<tr><td colspan="7"><div class="empty-state">No cash closings yet</div></td></tr>';
+}
+function closeCashSession() {
+  const start = new Date(state.settings.cashSessionStart || new Date().toISOString());
+  const rows = state.receipts.filter(r => r.payment === 'cash' && new Date(r.date) >= start && r.status !== 'cancelled');
+  const salesUSD = rows.reduce((a,r)=>a+Number(r.total||0),0);
+  const salesLBP = rows.reduce((a,r)=>a+Number(r.totalLBP ?? (r.total*(r.rate||state.settings.rate))),0);
+  const raw = document.getElementById('cashCountedUSD').value;
+  const closing = { id: uid(), closedAt: new Date().toISOString(), cashier: state.user?.name || 'Admin', salesUSD, salesLBP, receipts: rows.length, countedUSD: raw === '' ? null : Number(raw), note: document.getElementById('cashClosingNote').value.trim(), sessionStart: start.toISOString() };
+  if (!confirm(`Close cash register?\nCash sales: ${fmtUSD(salesUSD)}\nReceipts: ${rows.length}\nThe counter will reset to zero.`)) return;
+  state.settings.cashClosings = [...(state.settings.cashClosings||[]), closing];
+  state.settings.cashSessionStart = new Date().toISOString();
+  persist(); if (fbReady()) window.FB.save('settings','main',state.settings);
+  document.getElementById('cashCountedUSD').value=''; document.getElementById('cashClosingNote').value='';
+  renderCashClosing(); toast('Cash closed. Counter reset to zero.', 'success');
+}
+function loadReceiptLogo(event) {
+  const file = event.target.files?.[0]; if (!file) return;
+  if (file.size > 1024*1024) return toast('Please use a logo smaller than 1 MB', 'error');
+  const reader = new FileReader(); reader.onload = () => { state.settings.receiptLogo = reader.result; const img=document.getElementById('receiptLogoPreview'); img.src=reader.result; img.style.display='block'; }; reader.readAsDataURL(file);
+}
+function saveReceiptSettings() {
+  state.settings.receiptName = document.getElementById('setReceiptName').value.trim() || 'NEXUS POS';
+  state.settings.receiptSubtitle = document.getElementById('setReceiptSubtitle').value.trim();
+  state.settings.receiptFooter = document.getElementById('setReceiptFooter').value.trim();
+  persist(); if (fbReady()) window.FB.save('settings','main',state.settings);
+  toast('Receipt details saved', 'success');
+}
+
+/* ============================================================
+   SETTINGS
+   ============================================================ */
+function saveSettings() {
+  const rate = parseFloat(document.getElementById('setRate').value);
+  if (isNaN(rate) || rate <= 0) return toast('Enter a valid rate', 'error');
+  state.settings.rate = rate;
+  persist();
+  if (fbReady()) window.FB.save('settings', 'main', state.settings);
+  renderCart();
+  toast('Settings saved', 'success');
+}
+function exportData() {
+  const data = { users: state.users, products: state.products, customers: state.customers, suppliers: state.suppliers, receipts: state.receipts, expenses: state.expenses, debtHistory: state.debtHistory, stockHistory: state.stockHistory, settings: state.settings, exportedAt: new Date().toISOString() };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = `Casa_Chaghle-export-${Date.now()}.json`; a.click();
+  URL.revokeObjectURL(url);
+  toast('Data exported', 'success');
+}
+function resetData() {
+  if (!confirm('⚠ This will permanently delete ALL data. Continue?')) return;
+  if (!confirm('Are you absolutely sure? This cannot be undone.')) return;
+  localStorage.clear();
+  location.reload();
+}
+
+/* ============================================================
+   MODAL
+   ============================================================ */
+function openModal(title, body, footer, wide) {
+  const modalEl = document.getElementById('modal');
+  if (wide) modalEl.classList.add('wide'); else modalEl.classList.remove('wide');
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalBody').innerHTML = body;
+  document.getElementById('modalFooter').innerHTML = footer || '';
+  document.getElementById('modalOverlay').classList.add('active');
+}
+function closeModal() { document.getElementById('modalOverlay').classList.remove('active'); }
+
+/* ============================================================
+   CLOCK — LEBANON TIME (ASIA/BEIRUT)
+   ============================================================ */
+function updateLebanonClock() {
+  const el = document.getElementById('clock');
+  if (!el) return;
+
+  el.textContent = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Beirut',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false
+  }).format(new Date());
+}
+
+// Show the correct time immediately, then update every second.
+updateLebanonClock();
+setInterval(updateLebanonClock, 1000);
+
+/* ============================================================
+   KEYBOARD
+   ============================================================ */
+document.addEventListener('keydown', (e) => {
+  const modalOpen = document.getElementById('modalOverlay')?.classList.contains('active');
+  if (modalOpen && document.getElementById('modalTitle')?.textContent === 'Complete Sale') {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); completeSale(); return; }
+    if (e.code === 'Space' && !['TEXTAREA','SELECT'].includes(document.activeElement?.tagName)) { e.preventDefault(); quickTender(); return; }
+  }
+  if (e.key === 'F2') { e.preventDefault(); if (state.user) { showView('pos'); document.getElementById('posSearch')?.focus(); } }
+  if (e.key === 'F4') { e.preventDefault(); if (state.user && state.cart.length) openCheckout(); }
+  if (e.key === 'Escape') closeModal();
+});
+
+/* ============================================================
+   INIT
+   ============================================================ */
+window.addEventListener('firebase-ready', () => { updateSyncBadge(); });
+setTimeout(updateSyncBadge, 1000);
+console.log('[Casa_Chaghle] Ready. Edit-receipt functions are globals:', typeof openEditReceipt);
 </script>
 </body>
 </html>
