@@ -40,7 +40,7 @@ input, select, textarea { font-family: inherit; }
 .sidebar { background: var(--sidebar-bg); border-right: 1px solid var(--sidebar-border); display: flex; flex-direction: column; padding: 20px 0; overflow-y: auto; }
 .brand { display: flex; align-items: center; gap: 12px; padding: 0 20px 24px; border-bottom: 1px solid var(--sidebar-border); margin-bottom: 16px; }
 .brand-logo { width: 40px; height: 40px; border-radius: 10px; background: linear-gradient(135deg, var(--blue-500), var(--violet)); display: grid; place-items: center; font-weight: 800; font-size: 18px; color: white; box-shadow: var(--shadow-glow); flex-shrink: 0; }
-.brand-name { font-weight: 800; font-size: 16px; letter-spacing: -.02em; color: var(--text-900); }
+.brand-logo img, .login-logo img { width: 100%; height: 100%; object-fit: contain; padding: 4px; border-radius: inherit; }\n.brand-name { font-weight: 800; font-size: 16px; letter-spacing: -.02em; color: var(--text-900); }
 .brand-tag { font-size: 11px; color: var(--text-500); font-weight: 500; }
 .nav-section { padding: 8px 12px; }
 .nav-label { font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: var(--text-500); font-weight: 700; padding: 0 8px 8px; }
@@ -319,7 +319,7 @@ tbody tr:hover { background: var(--blue-50); }
 <!-- LOGIN -->
 <div class="login-screen" id="loginScreen">
   <div class="login-card">
-    <div class="login-logo">N</div>
+    <div class="login-logo" id="loginSystemLogo"><span class="system-logo-fallback">N</span></div>
     <div class="login-title">Casa_Chaghle</div>
     <div class="login-sub" id="loginSub">Sign in to your workspace</div>
 
@@ -340,7 +340,7 @@ tbody tr:hover { background: var(--blue-50); }
 <div class="app" id="app" style="display:none">
   <aside class="sidebar">
     <div class="brand">
-      <div class="brand-logo">N</div>
+      <div class="brand-logo" id="sidebarSystemLogo"><span class="system-logo-fallback">N</span></div>
       <div class="brand-text"><div class="brand-name">Casa_Chaghle</div><div class="brand-tag">Retail & Wholesale</div></div>
     </div>
     <nav>
@@ -539,7 +539,7 @@ tbody tr:hover { background: var(--blue-50); }
         </div>
         <div class="card mt-4">
           <div class="section-title">Stock Movement History <small>Latest 200 changes</small></div>
-          <div class="table-wrap"><table><thead><tr><th>Date & Time</th><th>Product</th><th>Quantity Change</th><th>Stock Before → After</th><th>Reason</th><th>Updated By</th></tr></thead><tbody id="stockHistoryTable"></tbody></table></div>
+          <div class="table-wrap"><table><thead><tr><th>Date & Time</th><th>Product</th><th>Quantity Change</th><th>Stock Before → After</th><th>Reason</th><th>Updated By</th><th>Actions</th></tr></thead><tbody id="stockHistoryTable"></tbody></table></div>
         </div>
       </section>
 
@@ -616,7 +616,7 @@ tbody tr:hover { background: var(--blue-50); }
           <div class="stat-card"><div class="stat-label">Session Started</div><div class="stat-value" style="font-size:16px" id="cashSessionStart">—</div><div class="text-sm text-muted">Current cash register period</div></div>
         </div>
         <div class="card"><div class="section-title">Daily Cash Closing</div><p class="text-sm text-muted mb-4">Review cash sales, enter the counted cash if needed, then close the register. Closing saves a report and starts a new counter at zero.</p><div class="field"><label>Counted Cash (USD) — optional</label><input class="input" id="cashCountedUSD" type="number" step="0.01" min="0" placeholder="Enter physical cash counted" /></div><div class="field"><label>Closing Note</label><input class="input" id="cashClosingNote" placeholder="Optional note" /></div><button class="btn btn-success" onclick="closeCashSession()">Close Cash & Reset Counter</button></div>
-        <div class="card mt-4"><div class="section-title">Previous Cash Closings</div><div class="table-wrap"><table><thead><tr><th>Closed At</th><th>Cashier</th><th>Sales USD</th><th>Sales LBP</th><th>Receipts</th><th>Counted USD</th><th>Note</th></tr></thead><tbody id="cashClosingsTable"></tbody></table></div></div>
+        <div class="card mt-4"><div class="section-title">Previous Cash Closings</div><div class="table-wrap"><table><thead><tr><th>Closed At</th><th>Cashier</th><th>Sales USD</th><th>Sales LBP</th><th>Receipts</th><th>Counted USD</th><th>Note</th><th>Actions</th></tr></thead><tbody id="cashClosingsTable"></tbody></table></div></div>
       </section>
 
       <!-- USERS -->
@@ -636,6 +636,25 @@ tbody tr:hover { background: var(--blue-50); }
             <div class="section-title">Currency & Exchange</div>
             <div class="field"><label>Exchange Rate (LBP per USD)</label><input class="input" id="setRate" type="number" value="90000" /></div>
             <button class="btn btn-primary" onclick="saveSettings()">Save Settings</button>
+          </div>
+          <div class="card">
+            <div class="section-title">System Logo</div>
+            <div class="field">
+              <label>Application Logo</label>
+              <input class="input" id="setSystemLogo" type="file" accept="image/png,image/jpeg,image/webp,image/gif" onchange="loadSystemLogo(event)" />
+              <div class="helper-text">Upload a PNG, JPG, WEBP, or GIF image. This logo appears on the login screen and in the sidebar. Maximum size: 700 KB to keep cloud syncing reliable.</div>
+              <div style="display:flex;align-items:center;gap:14px;margin-top:12px">
+                <div id="systemLogoPreviewWrap" style="width:76px;height:76px;border:1px solid var(--border);border-radius:14px;background:var(--bg-subtle);display:grid;place-items:center;overflow:hidden">
+                  <img id="systemLogoPreview" alt="System logo preview" style="display:none;width:100%;height:100%;object-fit:contain;padding:5px" />
+                  <span id="systemLogoPreviewFallback" style="font-size:26px;font-weight:800;color:var(--blue-600)">N</span>
+                </div>
+                <div class="text-sm text-muted">Preview of your application logo</div>
+              </div>
+            </div>
+            <div class="row" style="flex-wrap:wrap">
+              <button class="btn btn-primary" onclick="saveSystemLogo()">Save System Logo</button>
+              <button class="btn btn-secondary" onclick="removeSystemLogo()">Remove Logo</button>
+            </div>
           </div>
           <div class="card">
             <div class="section-title">Receipt Details & Logo</div>
@@ -841,7 +860,7 @@ const state = {
   stockHistory: window.CASA_BACKEND_MODE ? [] : toArr(DB.get('stockHistory', [])),
   cart: [],
   priceMode: 'retail',
-  settings: DB.get('settings', { rate: 90000, receiptName: 'NEXUS POS', receiptSubtitle: 'Retail & Wholesale', receiptFooter: 'Thank you!', receiptLogo: '', cashSessionStart: new Date().toISOString(), cashClosings: [] }),
+  settings: DB.get('settings', { rate: 90000, receiptName: 'NEXUS POS', receiptSubtitle: 'Retail & Wholesale', receiptFooter: 'Thank you!', receiptLogo: '', systemLogo: '', cashSessionStart: new Date().toISOString(), cashClosings: [] }),
   editingProductId: null
 };
 
@@ -852,7 +871,7 @@ state.users = state.users.map(u => ({
 }));
 state.products = state.products.map(p => ({ barcode: '', ...p }));
 if (!state.settings || typeof state.settings.rate !== 'number') state.settings = { rate: 90000 };
-state.settings = { receiptName: 'NEXUS POS', receiptSubtitle: 'Retail & Wholesale', receiptFooter: 'Thank you!', receiptLogo: '', cashSessionStart: new Date().toISOString(), cashClosings: [], ...state.settings };
+state.settings = { receiptName: 'NEXUS POS', receiptSubtitle: 'Retail & Wholesale', receiptFooter: 'Thank you!', receiptLogo: '', systemLogo: '', cashSessionStart: new Date().toISOString(), cashClosings: [], ...state.settings };
 if (!state.settings.cashSessionStart) state.settings.cashSessionStart = new Date().toISOString();
 
 function persist() {
@@ -915,8 +934,18 @@ function renderStockHistory() {
       <td><strong>${esc(m.productName || 'Unknown product')}</strong></td>
       <td><span class="badge ${m.change > 0 ? 'badge-green' : 'badge-red'}">${m.change > 0 ? '+' : ''}${m.change}</span></td>
       <td>${m.before ?? '—'} → ${m.after ?? '—'}</td>
-      <td>${esc(m.reason || '')}</td><td>${esc(m.by || 'System')}</td></tr>`).join('')
-    : '<tr><td colspan="6"><div class="empty-state">No stock movements recorded yet</div></td></tr>';
+      <td>${esc(m.reason || '')}</td><td>${esc(m.by || 'System')}</td>
+      <td><button class="btn btn-ghost btn-sm" data-action="delete-stock-movement" data-id="${esc(m.id)}" style="color:var(--rose-700)">Delete</button></td></tr>`).join('')
+    : '<tr><td colspan="7"><div class="empty-state">No stock movements recorded yet</div></td></tr>';
+  tbody.querySelectorAll('[data-action="delete-stock-movement"]').forEach(btn => {
+    btn.addEventListener('click', () => deleteStockMovement(btn.dataset.id));
+  });
+}
+function deleteStockMovement(id) {
+  if (!confirm('Delete this stock movement history entry? Current product stock will not change.')) return;
+  state.stockHistory = state.stockHistory.filter(x => x.id !== id);
+  persist(); deleteSyncDoc('stockHistory', id); renderStockHistory();
+  toast('Stock history entry deleted', 'success');
 }
 
 function fbReady() { return window.FB && window.FB.ready; }
@@ -1193,6 +1222,7 @@ const viewMeta = {
 };
 
 function showView(view, btn) {
+  if (view === 'settings') applySystemLogo();
   if (view === 'users' && !hasPerm('users')) return toast('No permission', 'error');
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   document.getElementById('view-' + view).classList.add('active');
@@ -1212,7 +1242,7 @@ function showView(view, btn) {
   if (view === 'expenses') renderExpenses();
   if (view === 'cashclosing') renderCashClosing();
   if (view === 'users') renderUsers();
-  if (view === 'settings') { document.getElementById('setRate').value = state.settings.rate; document.getElementById('setReceiptName').value = state.settings.receiptName || ''; document.getElementById('setReceiptSubtitle').value = state.settings.receiptSubtitle || ''; document.getElementById('setReceiptFooter').value = state.settings.receiptFooter || ''; const im=document.getElementById('receiptLogoPreview'); if(state.settings.receiptLogo){im.src=state.settings.receiptLogo;im.style.display='block';} updateSyncBadge(); }
+  if (view === 'settings') { document.getElementById('setRate').value = state.settings.rate; document.getElementById('setReceiptName').value = state.settings.receiptName || ''; document.getElementById('setReceiptSubtitle').value = state.settings.receiptSubtitle || ''; document.getElementById('setReceiptFooter').value = state.settings.receiptFooter || ''; const im=document.getElementById('receiptLogoPreview'); if(state.settings.receiptLogo){im.src=state.settings.receiptLogo;im.style.display='block';} const sim=document.getElementById('systemLogoPreview'); if(state.settings.systemLogo){sim.src=state.settings.systemLogo;sim.style.display='block';document.getElementById('systemLogoPreviewFallback').style.display='none';} else {sim.style.display='none';document.getElementById('systemLogoPreviewFallback').style.display='block';} updateSyncBadge(); }
 }
 
 function refreshAll() { refreshDashboard(); renderProductGrid(); renderCart(); renderProductsTable(); renderStockHistory(); updateDebtBadge(); }
@@ -1915,6 +1945,7 @@ function renderReceipts() {
         <td style="white-space:nowrap">
           <button class="btn btn-secondary btn-sm" data-action="view" data-id="${esc(r.id)}" style="margin-right:4px">👁 View</button>
           <button class="btn btn-primary btn-sm" data-action="edit" data-id="${esc(r.id)}">✏️ Edit</button>
+          <button class="btn btn-danger btn-sm" data-action="delete" data-id="${esc(r.id)}">Delete</button>
         </td>
       </tr>`;
   }).join('') + (window.CASA_BACKEND_MODE && CASA_SERVER_PAGING.receiptCursor ? `<tr><td colspan="11"><button class="btn btn-secondary" onclick="loadMoreBackendReceipts()">Load next 100 receipts</button></td></tr>` : (filtered.length > visible.length ? `<tr><td colspan="11">${renderLimitNote(filtered.length, visible.length)}</td></tr>` : ''));
@@ -1926,9 +1957,52 @@ function renderReceipts() {
         if (r) showReceipt(r);
       } else if (btn.dataset.action === 'edit') {
         openEditReceipt(id);
+      } else if (btn.dataset.action === 'delete') {
+        deleteReceipt(id);
       }
     });
   });
+}
+async function deleteReceipt(id) {
+  const r = state.receipts.find(x => x.id === id);
+  if (!r) return toast('Receipt not found', 'error');
+  if (!confirm(`Permanently delete receipt ${r.number}? Stock and customer debt balances will be adjusted.`)) return;
+
+  // Restore the quantities consumed by this sale.
+  (r.items || []).forEach(item => {
+    const product = state.products.find(p => p.id === item.productId);
+    if (!product) return;
+    const before = Number(product.stock) || 0;
+    const qty = Number(item.qty) || 0;
+    product.stock = before + qty;
+    recordStockMovement(product, qty, `Receipt ${r.number} deleted — stock restored`, r.id, before);
+    syncDoc('products', product);
+  });
+
+  // Reverse the debt charge associated with the receipt, if applicable.
+  if (r.payment === 'debt' && r.customerId) {
+    const customer = state.customers.find(c => c.id === r.customerId);
+    if (customer) {
+      customer.balance = Math.max(0, (Number(customer.balance) || 0) - Number(r.total || 0));
+      syncDoc('customers', customer);
+    }
+    const reversal = {
+      id: uid(), customerId: r.customerId, customerName: r.customerName || 'Customer',
+      type: 'payment', amount: Number(r.total || 0),
+      note: `Receipt ${r.number} deleted — debt reversal`,
+      date: new Date().toISOString(), receiptId: r.id
+    };
+    state.debtHistory.push(reversal);
+    syncDoc('debtHistory', reversal);
+  }
+
+  state.receipts = state.receipts.filter(x => x.id !== id);
+  persist();
+  deleteSyncDoc('receipts', id);
+  renderReceipts(); renderReports(); refreshDashboard();
+  renderProductsTable(); renderProductGrid(); renderStockHistory();
+  renderDebts(); updateDebtBadge();
+  toast('Receipt deleted and related totals adjusted', 'success');
 }
 
 /* ============================================================
@@ -2106,11 +2180,28 @@ function renderCustomersTable() {
     <td class="mono ${c.balance > 0 ? 'text-red' : ''}" style="font-weight:800">${fmtUSD(c.balance || 0)}</td>
     <td class="mono">${fmtUSD(c.creditLimit || 0)}</td>
     <td><span class="badge ${c.active ? 'badge-green' : 'badge-gray'}">${c.active ? 'Active' : 'Inactive'}</span></td>
-    <td><button class="btn btn-ghost btn-sm" data-action="edit-customer" data-id="${esc(c.id)}">Edit</button></td>
+    <td>
+      <button class="btn btn-ghost btn-sm" data-action="edit-customer" data-id="${esc(c.id)}">Edit</button>
+      <button class="btn btn-ghost btn-sm" data-action="del-customer" data-id="${esc(c.id)}" style="color:var(--rose-700)">Delete</button>
+    </td>
   </tr>`).join('');
-  tbody.querySelectorAll('button[data-action="edit-customer"]').forEach(btn => {
-    btn.addEventListener('click', () => openCustomerModal(btn.dataset.id));
+  tbody.querySelectorAll('button[data-action]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (btn.dataset.action === 'edit-customer') openCustomerModal(btn.dataset.id);
+      else if (btn.dataset.action === 'del-customer') deleteCustomer(btn.dataset.id);
+    });
   });
+}
+function deleteCustomer(id) {
+  const customer = state.customers.find(c => c.id === id);
+  if (!customer) return;
+  if (Number(customer.balance) > 0) {
+    if (!confirm(`This customer has an outstanding balance of ${fmtUSD(customer.balance)}. Delete the customer record anyway? Receipt history will remain.`)) return;
+  } else if (!confirm(`Delete customer ${customer.name}? Receipt history will remain.`)) return;
+  state.customers = state.customers.filter(c => c.id !== id);
+  persist(); deleteSyncDoc('customers', id);
+  renderCustomersTable(); renderDebts(); updateDebtBadge(); refreshDashboard();
+  toast('Customer deleted', 'success');
 }
 function openCustomerModal(id) {
   const c = id ? state.customers.find(x => x.id === id) : { name: '', phone: '', email: '', type: 'retail', balance: 0, creditLimit: 0, active: true };
@@ -2329,6 +2420,7 @@ function renderReports() {
       <td style="white-space:nowrap">
         <button class="btn btn-secondary btn-sm" data-action="view" data-id="${esc(r.id)}" style="margin-right:4px">👁 View</button>
         <button class="btn btn-primary btn-sm" data-action="edit" data-id="${esc(r.id)}">✏️ Edit</button>
+        <button class="btn btn-danger btn-sm" data-action="delete" data-id="${esc(r.id)}">Delete</button>
       </td>
     </tr>`;
   }).join('') + (sorted.length > visibleReports.length ? `<tr><td colspan="9">${renderLimitNote(sorted.length, visibleReports.length)}</td></tr>` : '');
@@ -2337,6 +2429,7 @@ function renderReports() {
       const id = btn.dataset.id;
       if (btn.dataset.action === 'view') { const r = state.receipts.find(x => x.id === id); if (r) showReceipt(r); }
       else if (btn.dataset.action === 'edit') openEditReceipt(id);
+      else if (btn.dataset.action === 'delete') deleteReceipt(id);
     });
   });
 }
@@ -2353,14 +2446,22 @@ function renderExpenses() {
     <td><span class="badge badge-blue">${esc(e.category)}</span></td>
     <td>${esc(e.description || '-')}</td>
     <td class="mono" style="font-weight:800;color:var(--rose-700)">${fmtUSD(e.amount)}</td>
-    <td><button class="btn btn-ghost btn-sm" data-action="del-expense" data-id="${esc(e.id)}" style="color:var(--rose-700)">Delete</button></td>
+    <td>
+      <button class="btn btn-ghost btn-sm" data-action="edit-expense" data-id="${esc(e.id)}">Edit</button>
+      <button class="btn btn-ghost btn-sm" data-action="del-expense" data-id="${esc(e.id)}" style="color:var(--rose-700)">Delete</button>
+    </td>
   </tr>`).join('');
-  tbody.querySelectorAll('button[data-action="del-expense"]').forEach(btn => {
-    btn.addEventListener('click', () => deleteExpense(btn.dataset.id));
+  tbody.querySelectorAll('button[data-action]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (btn.dataset.action === 'edit-expense') openExpenseModal(btn.dataset.id);
+      else if (btn.dataset.action === 'del-expense') deleteExpense(btn.dataset.id);
+    });
   });
 }
-function openExpenseModal() {
-  openModal('New Expense', `
+function openExpenseModal(id) {
+  const e = id ? state.expenses.find(x => x.id === id) : { category: 'Rent', description: '', amount: '' };
+  if (!e) return toast('Expense not found', 'error');
+  openModal(id ? 'Edit Expense' : 'New Expense', `
     <div class="field"><label>Category</label><select class="select" id="eCat">
       <option>Rent</option><option>Utilities</option><option>Salaries</option>
       <option>Supplies</option><option>Marketing</option><option>Other</option>
@@ -2369,15 +2470,24 @@ function openExpenseModal() {
     <div class="field"><label>Amount (USD)</label><input class="input" id="eAmount" type="number" step="0.01" min="0" /></div>
   `, `
     <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
-    <button class="btn btn-primary" onclick="saveExpense()">Save</button>
+    <button class="btn btn-primary" onclick="saveExpense('${id || ''}')">Save</button>
   `);
 }
-function saveExpense() {
+function saveExpense(id) {
   const amount = parseFloat(document.getElementById('eAmount').value);
   if (isNaN(amount) || amount <= 0) return toast('Enter a valid amount', 'error');
-  const e = { id: uid(), category: document.getElementById('eCat').value, description: document.getElementById('eDesc').value.trim(), amount, date: new Date().toISOString() };
-  state.expenses.push(e); persist(); syncDoc('expenses', e);
-  renderExpenses(); closeModal(); toast('Expense recorded', 'success');
+  let e;
+  const data = { category: document.getElementById('eCat').value, description: document.getElementById('eDesc').value.trim(), amount };
+  if (id) {
+    e = state.expenses.find(x => x.id === id);
+    if (!e) return toast('Expense not found', 'error');
+    Object.assign(e, data);
+  } else {
+    e = { id: uid(), ...data, date: new Date().toISOString() };
+    state.expenses.push(e);
+  }
+  persist(); syncDoc('expenses', e);
+  renderExpenses(); closeModal(); toast(id ? 'Expense updated' : 'Expense recorded', 'success');
 }
 function deleteExpense(id) {
   if (!confirm('Delete this expense?')) return;
@@ -2496,7 +2606,16 @@ function renderCashClosing() {
   document.getElementById('cashSessionCount').textContent = rows.length + ' receipts';
   document.getElementById('cashSessionStart').textContent = start.toLocaleString();
   const list = state.settings.cashClosings || [];
-  document.getElementById('cashClosingsTable').innerHTML = list.length ? [...list].reverse().map(c=>`<tr><td>${new Date(c.closedAt).toLocaleString()}</td><td>${esc(c.cashier||'')}</td><td>${fmtUSD(c.salesUSD)}</td><td>${fmtLBP(c.salesLBP)}</td><td>${c.receipts}</td><td>${c.countedUSD==null?'—':fmtUSD(c.countedUSD)}</td><td>${esc(c.note||'')}</td></tr>`).join('') : '<tr><td colspan="7"><div class="empty-state">No cash closings yet</div></td></tr>';
+  document.getElementById('cashClosingsTable').innerHTML = list.length ? [...list].reverse().map(c=>`<tr><td>${new Date(c.closedAt).toLocaleString()}</td><td>${esc(c.cashier||'')}</td><td>${fmtUSD(c.salesUSD)}</td><td>${fmtLBP(c.salesLBP)}</td><td>${c.receipts}</td><td>${c.countedUSD==null?'—':fmtUSD(c.countedUSD)}</td><td>${esc(c.note||'')}</td><td><button class="btn btn-ghost btn-sm" data-action="delete-closing" data-id="${esc(c.id)}" style="color:var(--rose-700)">Delete</button></td></tr>`).join('') : '<tr><td colspan="8"><div class="empty-state">No cash closings yet</div></td></tr>';
+  document.getElementById('cashClosingsTable').querySelectorAll('[data-action="delete-closing"]').forEach(btn => {
+    btn.addEventListener('click', () => deleteCashClosing(btn.dataset.id));
+  });
+}
+function deleteCashClosing(id) {
+  if (!confirm('Delete this saved cash-closing report? This will not change receipts or the current cash counter.')) return;
+  state.settings.cashClosings = (state.settings.cashClosings || []).filter(c => c.id !== id);
+  persist(); if (fbReady()) window.FB.save('settings', 'main', state.settings);
+  renderCashClosing(); toast('Cash-closing report deleted', 'success');
 }
 function closeCashSession() {
   const start = new Date(state.settings.cashSessionStart || new Date().toISOString());
@@ -2512,6 +2631,64 @@ function closeCashSession() {
   document.getElementById('cashCountedUSD').value=''; document.getElementById('cashClosingNote').value='';
   renderCashClosing(); toast('Cash closed. Counter reset to zero.', 'success');
 }
+function applySystemLogo() {
+  const logo = state.settings?.systemLogo || '';
+  ['loginSystemLogo', 'sidebarSystemLogo'].forEach(id => {
+    const container = document.getElementById(id);
+    if (!container) return;
+    container.innerHTML = logo
+      ? `<img src="${logo}" alt="System logo" />`
+      : '<span class="system-logo-fallback">N</span>';
+  });
+  const preview = document.getElementById('systemLogoPreview');
+  const fallback = document.getElementById('systemLogoPreviewFallback');
+  if (preview && fallback) {
+    if (logo) { preview.src = logo; preview.style.display = 'block'; fallback.style.display = 'none'; }
+    else { preview.removeAttribute('src'); preview.style.display = 'none'; fallback.style.display = 'block'; }
+  }
+}
+function loadSystemLogo(event) {
+  const file = event.target.files?.[0];
+  if (!file) return;
+  if (!file.type.startsWith('image/')) { event.target.value = ''; return toast('Please select an image file', 'error'); }
+  if (file.size > 700 * 1024) { event.target.value = ''; return toast('Please use a logo smaller than 700 KB', 'error'); }
+  const reader = new FileReader();
+  reader.onload = () => {
+    const preview = document.getElementById('systemLogoPreview');
+    preview.src = reader.result;
+    preview.style.display = 'block';
+    document.getElementById('systemLogoPreviewFallback').style.display = 'none';
+  };
+  reader.readAsDataURL(file);
+}
+function saveSystemLogo() {
+  const input = document.getElementById('setSystemLogo');
+  const file = input.files?.[0];
+  if (!file) return toast('Choose a logo image first', 'warn');
+  const reader = new FileReader();
+  reader.onload = () => {
+    state.settings.systemLogo = reader.result;
+    persist();
+    if (fbReady()) window.FB.save('settings', 'main', state.settings);
+    applySystemLogo();
+    input.value = '';
+    toast('System logo updated', 'success');
+  };
+  reader.onerror = () => toast('Could not read the selected image', 'error');
+  reader.readAsDataURL(file);
+}
+function removeSystemLogo() {
+  if (!state.settings.systemLogo) return toast('No custom system logo is set', 'info');
+  if (!confirm('Remove the custom system logo and restore the default N logo?')) return;
+  state.settings.systemLogo = '';
+  persist();
+  if (fbReady()) window.FB.save('settings', 'main', state.settings);
+  const input = document.getElementById('setSystemLogo');
+  if (input) input.value = '';
+  applySystemLogo();
+  toast('System logo removed', 'success');
+}
+
 function loadReceiptLogo(event) {
   const file = event.target.files?.[0]; if (!file) return;
   if (file.size > 1024*1024) return toast('Please use a logo smaller than 1 MB', 'error');
