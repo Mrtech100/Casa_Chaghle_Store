@@ -2541,7 +2541,7 @@ function openUserModal(id) {
       <div class="field"><label>Username</label><input class="input" id="uUsername" value="${esc(u.username || '')}" /></div>
     </div>
     <div class="field"><label>Email</label><input class="input" id="uEmail" value="${esc(u.email || '')}" /></div>
-    ${!id ? '<div class="field"><label>Password</label><input class="input" id="uPassword" type="password" /></div>' : ''}
+    <div class="field"><label>Password${id ? ' (leave blank to keep current)' : ''}</label><input class="input" id="uPassword" type="password" autocomplete="new-password" /></div>
     <div class="grid grid-2">
       <div class="field"><label>Role</label><select class="select" id="uRole" onchange="onRoleChange()">
         <option value="admin" ${u.role === 'admin' ? 'selected' : ''}>Admin</option>
@@ -2575,7 +2575,13 @@ function saveUser(id) {
   const permissions = Array.from(document.querySelectorAll('[data-perm]:checked')).map(cb => cb.dataset.perm);
   if (!name) return toast('Name required', 'error');
   let saved;
-  if (id) { saved = state.users.find(x => x.id === id); Object.assign(saved, { name, username, email, role, active, permissions }); }
+  if (id) {
+  const newPass = document.getElementById('uPassword').value;
+  if (newPass && newPass.length < 6) return toast('Password must be 6+ chars', 'error');
+  saved = state.users.find(x => x.id === id);
+  Object.assign(saved, { name, username, email, role, active, permissions });
+  if (newPass) saved.password = newPass;
+}
   else {
     const password = document.getElementById('uPassword').value;
     if (password.length < 6) return toast('Password must be 6+ chars', 'error');
