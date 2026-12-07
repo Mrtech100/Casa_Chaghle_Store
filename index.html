@@ -661,7 +661,7 @@ tbody tr:hover { background: var(--blue-50); }
           </div>
           <div class="card">
             <div class="section-title">Receipt Details & Logo</div>
-            <div class="field"><label>Receipt / Store Name</label><input class="input" id="setReceiptName" placeholder="NEXUS POS" /></div>
+            <div class="field"><label>Receipt / Store Name</label><input class="input" id="setReceiptName" placeholder="Casa_Chaghle" /></div>
             <div class="field"><label>Receipt Subtitle</label><input class="input" id="setReceiptSubtitle" placeholder="Retail & Wholesale" /></div>
             <div class="field"><label>Phone / Address / Footer</label><textarea class="input" id="setReceiptFooter" rows="3" placeholder="Contact details or thank-you message"></textarea></div>
             <div class="field"><label>Logo (optional)</label><input class="input" id="setReceiptLogo" type="file" accept="image/*" onchange="loadReceiptLogo(event)" /><div class="helper-text">Upload a small PNG or JPG logo for printed receipts.</div><img id="receiptLogoPreview" style="display:none;max-width:120px;max-height:70px;margin-top:8px;object-fit:contain" /></div>
@@ -866,7 +866,7 @@ const state = {
   stockHistory: window.CASA_BACKEND_MODE ? [] : toArr(DB.get('stockHistory', [])),
   cart: [],
   priceMode: 'retail',
-  settings: DB.get('settings', { rate: 90000, receiptName: 'NEXUS POS', receiptSubtitle: 'Retail & Wholesale', receiptFooter: 'Thank you!', receiptLogo: '', systemLogo: '', cashSessionStart: new Date().toISOString(), cashClosings: [] }),
+  settings: DB.get('settings', { rate: 90000, receiptName: 'Casa_Chaghle', receiptSubtitle: 'Retail & Wholesale', receiptFooter: 'Thank you!', receiptLogo: '', systemLogo: '', cashSessionStart: new Date().toISOString(), cashClosings: [] }),
   editingProductId: null
 };
 
@@ -877,7 +877,7 @@ state.users = state.users.map(u => ({
 }));
 state.products = state.products.map(p => normalizeProductUnits({ barcode: '', ...p }));
 if (!state.settings || typeof state.settings.rate !== 'number') state.settings = { rate: 90000 };
-state.settings = { receiptName: 'NEXUS POS', receiptSubtitle: 'Retail & Wholesale', receiptFooter: 'Thank you!', receiptLogo: '', systemLogo: '', cashSessionStart: new Date().toISOString(), cashClosings: [], ...state.settings };
+state.settings = { receiptName: 'Casa_Chaghle', receiptSubtitle: 'Retail & Wholesale', receiptFooter: 'Thank you!', receiptLogo: '', systemLogo: '', cashSessionStart: new Date().toISOString(), cashClosings: [], ...state.settings };
 if (!state.settings.cashSessionStart) state.settings.cashSessionStart = new Date().toISOString();
 
 function persist() {
@@ -1960,7 +1960,7 @@ function buildReceiptHTML(r) {
     </div>`;
   }
   return `<div class="receipt">
-    ${state.settings.receiptLogo ? `<div style="text-align:center;margin-bottom:6px"><img src="${state.settings.receiptLogo}" style="max-width:130px;max-height:65px;object-fit:contain" /></div>` : ''}<h3>${esc(state.settings.receiptName || 'NEXUS POS')}</h3><div class="r-sub">${esc(state.settings.receiptSubtitle || '')}</div>
+    ${state.settings.receiptLogo ? `<div style="text-align:center;margin-bottom:6px"><img src="${state.settings.receiptLogo}" style="max-width:130px;max-height:65px;object-fit:contain" /></div>` : ''}<h3>${esc(state.settings.receiptName || 'Casa_Chaghle')}</h3><div class="r-sub">${esc(state.settings.receiptSubtitle || '')}</div>
     <div class="r-divider"></div>
     <div class="r-line"><span>Date:</span><span>${new Date(r.date).toLocaleString()}</span></div>
     <div class="r-line"><span>Receipt:</span><span>${r.number}</span></div>
@@ -3022,7 +3022,7 @@ function loadReceiptLogo(event) {
   const reader = new FileReader(); reader.onload = () => { state.settings.receiptLogo = reader.result; const img=document.getElementById('receiptLogoPreview'); img.src=reader.result; img.style.display='block'; }; reader.readAsDataURL(file);
 }
 function saveReceiptSettings() {
-  state.settings.receiptName = document.getElementById('setReceiptName').value.trim() || 'NEXUS POS';
+  state.settings.receiptName = document.getElementById('setReceiptName').value.trim() || 'Casa_Chaghle';
   state.settings.receiptSubtitle = document.getElementById('setReceiptSubtitle').value.trim();
   state.settings.receiptFooter = document.getElementById('setReceiptFooter').value.trim();
   persist(); if (fbReady()) window.FB.save('settings','main',state.settings);
