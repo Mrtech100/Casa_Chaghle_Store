@@ -532,6 +532,9 @@ tbody tr:hover { background: var(--blue-50); }
             <input class="input" id="productSearch" placeholder="Search by name, SKU, or barcode..." oninput="renderProductsTable()" />
           </div>
           <div class="spacer"></div>
+          <input type="file" id="productExcelFile" accept=".xlsx,.xls,.csv" style="display:none" onchange="importProductsExcel(event)" />
+          <button class="btn btn-secondary" onclick="downloadProductExcelTemplate()">↓ Excel Template</button>
+          <button class="btn btn-secondary" onclick="document.getElementById('productExcelFile').click()">↑ Import Excel</button>
           <button class="btn btn-primary" onclick="openProductModal()">+ Add Product</button>
         </div>
         <div class="table-wrap">
@@ -775,6 +778,9 @@ window.CasaBackend = {
 window.dispatchEvent(new CustomEvent('casa-backend-ready'));
 </script>
 
+<!-- Excel import/export support (SheetJS) -->
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
 <!-- MAIN APP -->
 <script>
 window.CASA_BACKEND_MODE = false; // Set true only after deploying Functions, staff records, and Firestore rules.
@@ -807,11 +813,11 @@ function rebuildProductIndexes() {
     product: p,
     name: String(p.name || '').toLowerCase(),
     sku: String(p.sku || '').toLowerCase(),
-    barcode: String(p.barcode || '').toLowerCase()
+    barcode: [p.barcode || '', ...(p.units || []).map(u => u.barcode || '')].join(' ').toLowerCase()
   }));
   barcodeLookupSource = state.products;
   barcodeLookup = new Map();
-  state.products.forEach(p => { if (p.barcode) barcodeLookup.set(String(p.barcode).trim(), p); });
+  state.products.forEach(p => { if (p.barcode) barcodeLookup.set(String(p.barcode).trim(), { product: p, unit: baseProductUnit(p) }); (p.units || []).forEach(u => { if (u.barcode) barcodeLookup.set(String(u.barcode).trim(), { product: p, unit: u }); }); });
 }
 function getProductSearchIndex() {
   if (productSearchIndexSource !== state.products) rebuildProductIndexes();
@@ -869,7 +875,7 @@ state.users = state.users.map(u => ({
   permissions: u.permissions || ROLE_DEFAULTS[u.role] || ROLE_DEFAULTS.cashier,
   active: u.active !== false
 }));
-state.products = state.products.map(p => ({ barcode: '', ...p }));
+state.products = state.products.map(p => normalizeProductUnits({ barcode: '', ...p }));
 if (!state.settings || typeof state.settings.rate !== 'number') state.settings = { rate: 90000 };
 state.settings = { receiptName: 'NEXUS POS', receiptSubtitle: 'Retail & Wholesale', receiptFooter: 'Thank you!', receiptLogo: '', systemLogo: '', cashSessionStart: new Date().toISOString(), cashClosings: [], ...state.settings };
 if (!state.settings.cashSessionStart) state.settings.cashSessionStart = new Date().toISOString();
@@ -899,7 +905,7 @@ function stockQuantityMap(items) {
   const map = new Map();
   (items || []).forEach(item => {
     if (!item.productId) return;
-    map.set(item.productId, (map.get(item.productId) || 0) + (Number(item.qty) || 0));
+    map.set(item.productId, (map.get(item.productId) || 0) + itemStockQuantity(item));
   });
   return map;
 }
@@ -973,7 +979,7 @@ function applyRemote(key, docs) {
   if (!docs) return;
   const local = state[key] || [];
   const byId = new Map(local.map(x => [x.id, x]));
-  docs.forEach(d => { if (d.id) byId.set(d.id, { ...(byId.get(d.id) || {}), ...d, id: d.id }); });
+  docs.forEach(d => { if (d.id) byId.set(d.id, normalizeProductUnits({ ...(byId.get(d.id) || {}), ...d, id: d.id })); });
   state[key] = Array.from(byId.values());
   if (key === 'products') rebuildProductIndexes();
   DB.set(key, state[key]);
@@ -1087,8 +1093,36 @@ const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 
 const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 function hasPerm(perm) { return state.user && state.user.permissions && state.user.permissions.includes(perm); }
-function findByBarcode(code) { const c = String(code || '').trim(); return c ? (getBarcodeLookup().get(c) || null) : null; }
-function barcodeExists(b, excl = null) { const c = String(b || '').trim(); return c ? state.products.some(p => p.barcode === c && p.id !== excl) : false; }
+function normalizeProductUnits(product) {
+  const p = product || {};
+  p.baseUnit = String(p.baseUnit || 'Piece');
+  p.units = Array.isArray(p.units) ? p.units.filter(u => u && Number(u.factor) > 1).map((u, i) => ({
+    id: String(u.id || ('unit-' + i)), name: String(u.name || 'Pack'), factor: Math.max(1, Number(u.factor) || 1),
+    barcode: String(u.barcode || ''), retail: Math.max(0, Number(u.retail ?? (Number(p.retail || 0) * (Number(u.factor) || 1))) || 0),
+    wholesale: Math.max(0, Number(u.wholesale ?? (Number(p.wholesale || 0) * (Number(u.factor) || 1))) || 0),
+    cost: Math.max(0, Number(u.cost ?? (Number(p.cost || 0) * (Number(u.factor) || 1))) || 0)
+  })) : [];
+  return p;
+}
+function findBarcodeMatch(code) {
+  const c = String(code || '').trim(); if (!c) return null;
+  for (const p of state.products) {
+    if (String(p.barcode || '').trim() === c) return { product: p, unit: baseProductUnit(p) };
+    const unit = (p.units || []).find(u => String(u.barcode || '').trim() === c);
+    if (unit) return { product: p, unit };
+  }
+  return null;
+}
+function findByBarcode(code) { const match = findBarcodeMatch(code); return match ? match.product : null; }
+function barcodeExists(b, excl = null) {
+  const c = String(b || '').trim(); if (!c) return false;
+  return state.products.some(p => p.id !== excl && (String(p.barcode || '').trim() === c || (p.units || []).some(u => String(u.barcode || '').trim() === c)));
+}
+function baseProductUnit(p) { return { id: 'base', name: p.baseUnit || 'Piece', factor: 1, barcode: p.barcode || '', retail: Number(p.retail) || 0, wholesale: Number(p.wholesale) || 0, cost: Number(p.cost) || 0 }; }
+function productSellUnits(p) { return [baseProductUnit(p), ...((p.units || []).map(u => ({ ...u, factor: Math.max(1, Number(u.factor) || 1) })))]; }
+function cartLineKey(productId, unitId) { return String(productId) + '::' + String(unitId || 'base'); }
+function itemStockQuantity(item) { return Number(item.stockQty ?? ((Number(item.qty) || 0) * (Number(item.unitFactor) || 1))) || 0; }
+
 function generateBarcode() {
   let code = '629';
   for (let i = 0; i < 9; i++) code += Math.floor(Math.random() * 10);
@@ -1296,7 +1330,7 @@ function refreshDashboard() {
   document.getElementById('lowStockList').innerHTML = lowStock.length ? lowStock.map(p => `
     <div class="row" style="padding:10px;border-radius:9px;background:var(--bg-subtle);margin-bottom:6px">
       <div style="flex:1;font-size:13px;font-weight:700">${esc(p.name)}</div>
-      <span class="badge ${p.stock === 0 ? 'badge-red' : 'badge-amber'}">${p.stock} left</span>
+      <span class="badge ${p.stock === 0 ? 'badge-red' : 'badge-amber'}">${p.stock} ${esc(p.baseUnit || 'units')} left</span>
     </div>`).join('') : '<div class="empty-state">All stock healthy ✓</div>';
 }
 
@@ -1323,6 +1357,12 @@ async function handlePosSearchKey(e) {
   if (e.key !== 'Enter') return;
   const input = e.target; const code = input.value.trim();
   if (!code) return;
+  const localBarcodeMatch = findBarcodeMatch(code);
+  if (localBarcodeMatch) {
+    const { product, unit } = localBarcodeMatch;
+    if (Number(product.stock) < Number(unit.factor || 1)) return toast(`Not enough stock for ${unit.name}`, 'warn');
+    addToCartUnit(product.id, unit.id, unit); input.value = ''; renderProductGrid(); toast(`Added: ${product.name} (${unit.name})`, 'success'); return;
+  }
   if (window.CASA_BACKEND_MODE && window.CasaBackend) {
     try {
       CASA_SERVER_PAGING.productRequestId++; // invalidate any slower keystroke search
@@ -1330,15 +1370,17 @@ async function handlePosSearchKey(e) {
       const result = await window.CasaBackend.listProducts({ query: code.toLowerCase(), limit: 5 });
       const matches = result.items || [];
       if (matches.length === 1) {
-        const p = matches[0]; const idx = state.products.findIndex(x => x.id === p.id);
+        const p = normalizeProductUnits(matches[0]); const idx = state.products.findIndex(x => x.id === p.id);
         if (idx >= 0) state.products[idx] = p; else state.products.push(p);
         CASA_SERVER_PAGING.productCursor = null; CASA_SERVER_PAGING.productQuery = code.toLowerCase();
         rebuildProductIndexes();
+        const packageMatch = findBarcodeMatch(code);
+        if (packageMatch) { addToCartUnit(packageMatch.product.id, packageMatch.unit.id, packageMatch.unit); input.value = ''; renderProductGrid(); toast(`Added: ${p.name} (${packageMatch.unit.name})`, 'success'); return; }
         if (p.stock <= 0) return toast(`"${p.name}" out of stock`, 'warn');
         addToCart(p.id); input.value = ''; renderProductGrid(); toast(`Added: ${p.name}`, 'success'); return;
       }
       if (!matches.length) return toast(`No product with "${code}"`, 'error');
-      matches.forEach(p => { if (!state.products.some(x => x.id === p.id)) state.products.push(p); });
+      matches.forEach(raw => { const p = normalizeProductUnits(raw); if (!state.products.some(x => x.id === p.id)) state.products.push(p); });
       CASA_SERVER_PAGING.productCursor = result.nextCursor; CASA_SERVER_PAGING.productQuery = code.toLowerCase();
       rebuildProductIndexes(); renderProductGrid(); toast(`${matches.length} matches — pick from grid`, 'info'); return;
     } catch (err) { return toast(err.message || 'Product lookup failed', 'error'); }
@@ -1365,44 +1407,70 @@ function renderProductGrid() {
     const out = p.stock === 0;
     const stockClass = out ? 'out' : (p.stock <= p.lowStock ? 'low' : '');
     return `
-      <div class="product-card ${out ? 'out' : ''}" ${out ? '' : `onclick="addToCart('${p.id}')"`}>
+      <div class="product-card ${out ? 'out' : ''}" ${out ? '' : `onclick="chooseProductUnit('${p.id}')"`}>
         ${p.barcode ? `<div class="pc-barcode">${esc(p.barcode)}</div>` : ''}
         <div class="pc-cat">${esc(p.category || 'General')}</div>
         <div class="pc-name">${esc(p.name)}</div>
         <div class="pc-price">${fmtUSD(price)}</div>
-        <div class="pc-stock ${stockClass}">${out ? 'Out of stock' : p.stock + ' in stock'}</div>
+        <div class="pc-stock ${stockClass}">${out ? 'Out of stock' : p.stock + ' ' + esc(p.baseUnit || 'units') + ' in stock'}</div>
       </div>`;
   }).join('') + (window.CASA_BACKEND_MODE && CASA_SERVER_PAGING.productCursor ? `<div class="product-card" style="display:grid;place-items:center"><button class="btn btn-secondary" onclick="loadMoreBackendProducts()">Load next 100 products</button></div>` : renderLimitNote(filtered.length, visible.length));
 }
 
-function addToCart(productId) {
-  const p = state.products.find(x => x.id === productId);
-  if (!p) return; if (p.stock <= 0) return toast('Out of stock', 'warn');
-  const price = state.priceMode === 'wholesale' ? p.wholesale : p.retail;
-  const existing = state.cart.find(x => x.productId === productId);
-  if (existing) { if (existing.qty >= p.stock) return toast('Not enough stock', 'warn'); existing.qty++; }
-  else state.cart.push({ productId, name: p.name, price, originalPrice: price, qty: 1, edited: false });
+function chooseProductUnit(productId) {
+  const p = state.products.find(x => x.id === productId); if (!p) return;
+  const units = productSellUnits(p);
+  if (units.length === 1) return addToCartUnit(p.id, 'base', units[0]);
+  openModal('Choose Selling Unit — ' + p.name, `
+    <div class="helper-text" style="margin-bottom:10px">Available stock: ${Number(p.stock) || 0} ${esc(p.baseUnit || 'units')}</div>
+    <div class="grid" style="gap:8px">${units.map(u => {
+      const available = Math.floor((Number(p.stock) || 0) / u.factor);
+      const price = state.priceMode === 'wholesale' ? u.wholesale : u.retail;
+      return `<button class="btn btn-secondary" style="display:flex;justify-content:space-between;align-items:center;padding:12px" ${available < 1 ? 'disabled' : ''} onclick="addChosenProductUnit('${p.id}','${u.id}',${u.factor});closeModal()"><span><strong>${esc(u.name)}</strong><small style="display:block;color:var(--text-500)">${u.factor} ${esc(p.baseUnit || 'units')} · ${available} available</small></span><strong>${fmtUSD(price)}</strong></button>`;
+    }).join('')}</div>
+  `, `<button class="btn btn-secondary" onclick="closeModal()">Cancel</button>`);
+}
+function addChosenProductUnit(productId, unitId, factor) {
+  const p = state.products.find(x => x.id === productId); if (!p) return;
+  const unit = productSellUnits(p).find(u => u.id === unitId) || productSellUnits(p).find(u => u.factor === Number(factor));
+  if (unit) addToCartUnit(productId, unitId, unit);
+}
+function addToCart(productId) { const p = state.products.find(x => x.id === productId); if (p) addToCartUnit(productId, 'base', baseProductUnit(p)); }
+function addToCartUnit(productId, unitId, unit) {
+  const p = state.products.find(x => x.id === productId); if (!p || !unit) return;
+  const factor = Math.max(1, Number(unit.factor) || 1);
+  const key = cartLineKey(productId, unitId);
+  const alreadyReserved = state.cart.filter(x => x.productId === productId).reduce((sum, x) => sum + itemStockQuantity(x), 0);
+  if (alreadyReserved + factor > (Number(p.stock) || 0)) return toast('Not enough stock', 'warn');
+  const price = state.priceMode === 'wholesale' ? Number(unit.wholesale) || 0 : Number(unit.retail) || 0;
+  const existing = state.cart.find(x => x.key === key);
+  if (existing) existing.qty++;
+  else state.cart.push({ key, productId, unitId: unit.id || 'base', unitName: unit.name || p.baseUnit || 'Piece', unitFactor: factor, name: p.name, price, originalPrice: price, qty: 1, edited: false });
   renderCart();
 }
-function updateQty(productId, delta) {
-  const item = state.cart.find(x => x.productId === productId);
+function updateQty(key, delta) {
+  const item = state.cart.find(x => x.key === key || x.productId === key);
   if (!item) return;
-  const p = state.products.find(x => x.id === productId);
+  const p = state.products.find(x => x.id === item.productId);
   const newQty = item.qty + delta;
-  if (newQty <= 0) state.cart = state.cart.filter(x => x.productId !== productId);
-  else if (newQty > p.stock) return toast('Not enough stock', 'warn');
-  else item.qty = newQty;
+  if (newQty <= 0) state.cart = state.cart.filter(x => x !== item);
+  else {
+    const reservedOther = state.cart.filter(x => x.productId === item.productId && x !== item).reduce((sum, x) => sum + itemStockQuantity(x), 0);
+    if (reservedOther + newQty * (Number(item.unitFactor) || 1) > (Number(p?.stock) || 0)) return toast('Not enough stock', 'warn');
+    item.qty = newQty;
+  }
   renderCart();
 }
+
 function updateItemPrice(productId, value) {
-  const item = state.cart.find(x => x.productId === productId);
+  const item = state.cart.find(x => x.key === productId || x.productId === productId);
   if (!item) return;
   const np = parseFloat(value);
   if (isNaN(np) || np < 0) return;
   item.price = np; item.edited = Math.abs(np - item.originalPrice) > 0.001;
   renderCart();
 }
-function removeFromCart(productId) { state.cart = state.cart.filter(x => x.productId !== productId); renderCart(); }
+function removeFromCart(key) { state.cart = state.cart.filter(x => x.key !== key && x.productId !== key); renderCart(); }
 function clearCart() { state.cart = []; renderCart(); }
 
 function renderCart() {
@@ -1417,20 +1485,20 @@ function renderCart() {
     items.innerHTML = state.cart.map(item => `
       <div class="cart-item">
         <div class="ci-info">
-          <div class="ci-name">${esc(item.name)}</div>
+          <div class="ci-name">${esc(item.name)} <span class="text-sm text-muted">(${esc(item.unitName || 'Piece')})</span></div>
           <div class="row" style="gap:6px;margin-top:4px">
             <span class="ci-price">Unit:</span>
             <input class="ci-price-input ${item.edited ? 'edited' : ''}" type="number" step="0.01" min="0" value="${item.price.toFixed(2)}"
-                   onchange="updateItemPrice('${item.productId}', this.value)" title="Edit unit price" />
+                   onchange="updateItemPrice('${item.key || item.productId}', this.value)" title="Edit unit price" />
           </div>
         </div>
         <div class="qty-control">
-          <button class="qty-btn" onclick="updateQty('${item.productId}', -1)">−</button>
+          <button class="qty-btn" onclick="updateQty('${item.key || item.productId}', -1)">−</button>
           <span class="qty-val">${item.qty}</span>
-          <button class="qty-btn" onclick="updateQty('${item.productId}', 1)">+</button>
+          <button class="qty-btn" onclick="updateQty('${item.key || item.productId}', 1)">+</button>
         </div>
         <div class="ci-total">${fmtUSD(item.price * item.qty)}</div>
-        <button class="ci-remove" onclick="removeFromCart('${item.productId}')">
+        <button class="ci-remove" onclick="removeFromCart('${item.key || item.productId}')">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
         </button>
       </div>`).join('');
@@ -1575,13 +1643,14 @@ async function completeSale() {
     id: uid(), number: 'R-' + Date.now().toString().slice(-8),
     date: new Date().toISOString(), cashier: state.user.name,
     customerId, customerName, mode: state.priceMode,
-    items: state.cart.map(i => ({ ...i })),
+    items: state.cart.map(i => ({ ...i, stockQty: itemStockQuantity(i) })),
     subtotal: total, total, totalLBP: total * rate, rate,
     payment, status: 'completed', note,
     cashUSD, changeUSD, changeLBP,
-    versions: [{ editedAt: new Date().toISOString(), editedBy: state.user.name, total, totalLBP: total * rate, items: state.cart.map(i => ({ ...i })), note: 'Initial sale' }]
+    versions: [{ editedAt: new Date().toISOString(), editedBy: state.user.name, total, totalLBP: total * rate, items: state.cart.map(i => ({ ...i, stockQty: itemStockQuantity(i) })), note: 'Initial sale' }]
   };
   if (window.CASA_BACKEND_MODE) {
+    if (state.cart.some(i => Number(i.unitFactor || 1) !== 1)) return toast('Package sales need the matching Firebase createSale stock-conversion update before enabling this in cloud mode. Use local mode or update the backend first.', 'error');
     try {
       if (!window.CasaBackend) throw new Error('Backend adapter is not loaded. Refresh the page.');
       const result = await window.CasaBackend.createSale(receipt);
@@ -1602,8 +1671,9 @@ async function completeSale() {
     const p = state.products.find(x => x.id === item.productId);
     if (p) {
       const before = Number(p.stock) || 0;
-      p.stock -= item.qty;
-      recordStockMovement(p, -item.qty, `Sale ${receipt.number}`, receipt.id, before);
+      const stockQty = itemStockQuantity(item);
+      p.stock -= stockQty;
+      recordStockMovement(p, -stockQty, `Sale ${receipt.number} — ${item.qty} ${item.unitName || p.baseUnit || 'unit'}`, receipt.id, before);
       syncDoc('products', p);
     }
   });
@@ -1634,7 +1704,7 @@ function openEditReceipt(receiptId) {
   window._editReceiptId = receiptId;
   window._editItems = r.items.map(i => {
     const p = state.products.find(x => x.id === i.productId);
-    return { productId: i.productId || null, name: i.name, sku: p ? p.sku : '—', qty: i.qty, price: i.price };
+    return { productId: i.productId || null, name: i.name, sku: p ? p.sku : '—', qty: i.qty, price: i.price, unitId: i.unitId || 'base', unitName: i.unitName || p?.baseUnit || 'Piece', unitFactor: Number(i.unitFactor) || 1 };
   });
   window._editMeta = {
     customerName: r.customerName || 'Walk-in',
@@ -1657,8 +1727,8 @@ function renderEditReceiptModal() {
   const linesHtml = window._editItems.map((item, idx) => `
     <div class="edit-line" data-idx="${idx}">
       <div>
-        <div class="el-name">${esc(item.name)}</div>
-        <div class="el-sku">SKU: ${esc(item.sku)}</div>
+        <div class="el-name">${esc(item.name)} (${esc(item.unitName || 'Piece')})</div>
+        <div class="el-sku">SKU: ${esc(item.sku)} · ${Number(item.unitFactor) || 1} base units per ${esc(item.unitName || 'unit')}</div>
       </div>
       <input type="number" class="er-qty" data-idx="${idx}" min="0" step="1" value="${item.qty}" />
       <input type="number" class="er-price" data-idx="${idx}" min="0" step="0.01" value="${Number(item.price).toFixed(2)}" />
@@ -1775,7 +1845,7 @@ function addProductToEditReceipt() {
   if (!p) return toast('Product not found', 'error');
   const mode = document.getElementById('erMode').value;
   const price = mode === 'wholesale' ? p.wholesale : p.retail;
-  window._editItems.push({ productId: p.id, name: p.name, sku: p.sku, qty: 1, price });
+  window._editItems.push({ productId: p.id, name: p.name, sku: p.sku, qty: 1, price, unitId: 'base', unitName: p.baseUnit || 'Piece', unitFactor: 1 });
   renderEditReceiptModal();
 }
 
@@ -1791,7 +1861,7 @@ async function saveEditedReceipt() {
 
   recalcEditReceipt();
   const items = window._editItems.map(i => ({
-    productId: i.productId, name: i.name, qty: i.qty, price: i.price, originalPrice: i.price, edited: false
+    productId: i.productId, name: i.name, qty: i.qty, price: i.price, unitId: i.unitId || 'base', unitName: i.unitName || 'Piece', unitFactor: Number(i.unitFactor) || 1, stockQty: (Number(i.qty) || 0) * (Number(i.unitFactor) || 1), originalPrice: i.price, edited: false
   }));
 
   const subtotal = items.reduce((s, i) => s + i.qty * i.price, 0);
@@ -1803,6 +1873,7 @@ async function saveEditedReceipt() {
   const oldPayment = r.payment;
 
   if (window.CASA_BACKEND_MODE) {
+    if (items.some(i => Number(i.unitFactor || 1) !== 1)) return toast('Editing package quantities requires the matching Firebase editReceipt stock-conversion update first.', 'error');
     try {
       const selectedCustomer = state.customers.find(c => c.name.toLowerCase() === newCustomerName.toLowerCase());
       if (newPayment === 'debt' && !selectedCustomer) return toast('Choose an existing customer before changing a receipt to debt.', 'error');
@@ -1874,7 +1945,7 @@ async function saveEditedReceipt() {
 function buildReceiptHTML(r) {
   const rate = r.rate || state.settings.rate;
   const lines = r.items.map(i => `
-    <div class="r-line"><span>${esc(i.name)} ×${i.qty}</span>
+    <div class="r-line"><span>${esc(i.name)} (${esc(i.unitName || 'Piece')}) ×${i.qty}</span>
       <div class="r-dual"><span class="usd">${fmtUSD(i.price * i.qty)}</span><span class="lbp">${fmtLBP(i.price * i.qty * rate)}</span></div>
     </div>`).join('');
   const totalLBP = r.totalLBP != null ? r.totalLBP : r.total * rate;
@@ -1973,7 +2044,7 @@ async function deleteReceipt(id) {
     const product = state.products.find(p => p.id === item.productId);
     if (!product) return;
     const before = Number(product.stock) || 0;
-    const qty = Number(item.qty) || 0;
+    const qty = itemStockQuantity(item);
     product.stock = before + qty;
     recordStockMovement(product, qty, `Receipt ${r.number} deleted — stock restored`, r.id, before);
     syncDoc('products', product);
@@ -2008,6 +2079,192 @@ async function deleteReceipt(id) {
 /* ============================================================
    PRODUCTS
    ============================================================ */
+
+/* ============================================================
+   PRODUCT EXCEL IMPORT
+   Expected columns:
+   SKU, Category, barcode, product name, retail, wholesale,
+   cost, stock quantity, Low Stock Threshold
+   ============================================================ */
+const PRODUCT_IMPORT_COLUMNS = [
+  'SKU', 'Category', 'barcode', 'product name', 'retail',
+  'wholesale', 'cost', 'stock quantity', 'Low Stock Threshold'
+];
+
+function downloadProductExcelTemplate() {
+  if (!window.XLSX) return toast('Excel support is still loading. Please try again.', 'error');
+  const sample = [[
+    'SKU', 'Category', 'barcode', 'product name', 'retail',
+    'wholesale', 'cost', 'stock quantity', 'Low Stock Threshold'
+  ], [
+    'SKU-0001', 'Beverages', '528000000001', 'Sample Product',
+    2.50, 2.20, 1.50, 100, 10
+  ]];
+  const ws = XLSX.utils.aoa_to_sheet(sample);
+  ws['!cols'] = [{wch:16},{wch:18},{wch:18},{wch:28},{wch:12},{wch:12},{wch:12},{wch:18},{wch:22}];
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'Products');
+  XLSX.writeFile(wb, 'Casa_Chaghle_Product_Import_Template.xlsx');
+}
+
+function normalizeProductImportHeader(value) {
+  return String(value ?? '').trim().toLowerCase().replace(/[\s_\-]+/g, '').replace(/[^a-z0-9]/g, '');
+}
+
+function productImportNumber(value, label, rowNumber, integer = false) {
+  if (value === '' || value === null || value === undefined) return 0;
+  const parsed = Number(String(value).replace(/,/g, '').trim());
+  if (!Number.isFinite(parsed) || parsed < 0 || (integer && !Number.isInteger(parsed))) {
+    throw new Error(`Invalid ${label} at Excel row ${rowNumber}.`);
+  }
+  return parsed;
+}
+
+async function importProductsExcel(event) {
+  const input = event.target;
+  const file = input.files?.[0];
+  if (!file) return;
+  try {
+    if (!window.XLSX) throw new Error('Excel reader is not available. Refresh the page and try again.');
+    if (file.size > 10 * 1024 * 1024) throw new Error('Please select an Excel file smaller than 10 MB.');
+
+    const buffer = await file.arrayBuffer();
+    const workbook = XLSX.read(buffer, { type: 'array', cellDates: false });
+    const sheetName = workbook.SheetNames[0];
+    if (!sheetName) throw new Error('The selected workbook has no worksheet.');
+    const sheet = workbook.Sheets[sheetName];
+    const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '', raw: false });
+    if (rows.length < 2) throw new Error('The worksheet must contain a header row and at least one product.');
+
+    const headerMap = new Map();
+    rows[0].forEach((header, index) => {
+      const key = normalizeProductImportHeader(header);
+      if (key) headerMap.set(key, index);
+    });
+    const aliases = {
+      sku: ['sku'],
+      category: ['category'],
+      barcode: ['barcode'],
+      name: ['productname', 'name'],
+      retail: ['retail'],
+      wholesale: ['wholesale'],
+      cost: ['cost'],
+      stock: ['stockquantity', 'stock', 'quantity'],
+      lowStock: ['lowstockthreshold', 'lowstock']
+    };
+    const columnIndexes = {};
+    const missing = [];
+    Object.entries(aliases).forEach(([field, names]) => {
+      const found = names.find(name => headerMap.has(name));
+      if (found) columnIndexes[field] = headerMap.get(found);
+      else missing.push(PRODUCT_IMPORT_COLUMNS[Object.keys(aliases).indexOf(field)]);
+    });
+    if (missing.length) throw new Error('Missing Excel columns: ' + missing.join(', ') + '. Use the Excel Template button for the correct arrangement.');
+
+    const existingSkus = new Set(state.products.map(p => String(p.sku || '').trim().toLowerCase()).filter(Boolean));
+    const existingBarcodes = new Set(state.products.map(p => String(p.barcode || '').trim()).filter(Boolean));
+    const prepared = [];
+    const errors = [];
+    for (let i = 1; i < rows.length; i++) {
+      const row = rows[i];
+      if (!row || row.every(value => String(value ?? '').trim() === '')) continue;
+      const excelRow = i + 1;
+      try {
+        const read = field => String(row[columnIndexes[field]] ?? '').trim();
+        const name = read('name');
+        if (!name) throw new Error(`Product name is required at Excel row ${excelRow}.`);
+        const sku = read('sku') || ('SKU-' + Date.now().toString().slice(-7) + '-' + prepared.length);
+        const barcode = read('barcode');
+        if (existingSkus.has(sku.toLowerCase())) throw new Error(`Duplicate SKU "${sku}" at Excel row ${excelRow}.`);
+        if (barcode && existingBarcodes.has(barcode)) throw new Error(`Duplicate barcode "${barcode}" at Excel row ${excelRow}.`);
+        const data = {
+          sku, category: read('category'), barcode, name,
+          retail: productImportNumber(read('retail'), 'retail price', excelRow),
+          wholesale: productImportNumber(read('wholesale'), 'wholesale price', excelRow),
+          cost: productImportNumber(read('cost'), 'cost', excelRow),
+          stock: productImportNumber(read('stock'), 'stock quantity', excelRow, true),
+          lowStock: productImportNumber(read('lowStock'), 'Low Stock Threshold', excelRow, true)
+        };
+        prepared.push(data);
+        existingSkus.add(sku.toLowerCase());
+        if (barcode) existingBarcodes.add(barcode);
+      } catch (error) {
+        errors.push(error.message);
+      }
+    }
+    if (!prepared.length) {
+      const detail = errors.slice(0, 5).join('\n');
+      throw new Error('No valid products were found.' + (detail ? '\n' + detail : ''));
+    }
+    if (prepared.length > 10000) throw new Error('A maximum of 10,000 products can be imported at once.');
+    const proceed = confirm(
+      `Import ${prepared.length} new product(s)?\n` +
+      `${errors.length} row(s) will be skipped because of missing or invalid data.\n\n` +
+      'Existing products will not be overwritten.'
+    );
+    if (!proceed) return;
+
+    let imported = 0;
+    const failures = [...errors];
+    for (const data of prepared) {
+      const createdAt = new Date().toISOString();
+      const id = uid();
+      const product = { id, ...data, createdAt, initialStock: data.stock };
+      try {
+        if (window.CASA_BACKEND_MODE) {
+          const result = await window.CasaBackend.saveProduct(product);
+          const saved = result.product;
+          state.products.push(saved);
+          const movement = {
+            id: uid(), productId: saved.id, productName: saved.name,
+            change: data.stock, before: 0, after: data.stock,
+            reason: 'Product imported — initial stock', receiptId: null,
+            date: createdAt, by: state.user?.name || 'System'
+          };
+          state.stockHistory.unshift(movement);
+          // Backend product creation is authoritative; stock history is synced through
+          // the normal Firestore document path when available.
+          syncDoc('stockHistory', movement);
+        } else {
+          state.products.push(product);
+          const movement = {
+            id: uid(), productId: id, productName: data.name,
+            change: data.stock, before: 0, after: data.stock,
+            reason: 'Product imported — initial stock', receiptId: null,
+            date: createdAt, by: state.user?.name || 'System'
+          };
+          state.stockHistory.unshift(movement);
+          syncDoc('products', product);
+          syncDoc('stockHistory', movement);
+        }
+        imported++;
+      } catch (error) {
+        console.error('[Product Excel Import]', data.sku, error);
+        failures.push(`SKU ${data.sku}: ${error.message || 'Save failed'}`);
+      }
+    }
+
+    persist();
+    rebuildProductIndexes();
+    renderProductsTable();
+    renderProductGrid();
+    refreshDashboard();
+    renderStockHistory();
+    input.value = '';
+    if (failures.length) {
+      const summary = failures.slice(0, 8).join('\n');
+      toast(`Imported ${imported} product(s). ${failures.length} row(s) skipped or failed.`, 'warn');
+      alert(`Import completed.\nImported: ${imported}\nSkipped/failed: ${failures.length}\n\n${summary}${failures.length > 8 ? '\n…more details in the browser console.' : ''}`);
+    } else {
+      toast(`Successfully imported ${imported} product(s).`, 'success');
+    }
+  } catch (error) {
+    console.error('[Product Excel Import]', error);
+    toast(error.message || 'Excel import failed.', 'error');
+    input.value = '';
+  }
+}
+
 function renderProductsTable() {
   const search = (document.getElementById('productSearch')?.value || '').toLowerCase();
   const filtered = productMatches(search);
@@ -2022,9 +2279,10 @@ function renderProductsTable() {
       <td><strong>${esc(p.name)}</strong><div class="text-sm text-muted">${esc(p.category || '')}</div></td>
       <td class="mono">${fmtUSD(p.retail)}</td>
       <td class="mono">${fmtUSD(p.wholesale)}</td>
-      <td><span class="badge ${stockClass}">${p.stock} units</span></td>
+      <td><span class="badge ${stockClass}">${p.stock} ${esc(p.baseUnit || 'units')}</span></td>
       <td><span class="badge ${p.stock > 0 ? 'badge-green' : 'badge-red'}">${p.stock > 0 ? 'Active' : 'Out'}</span></td>
       <td>
+        <button class="btn btn-ghost btn-sm" data-action="receive-stock" data-id="${esc(p.id)}">Receive</button>
         <button class="btn btn-ghost btn-sm" data-action="edit-product" data-id="${esc(p.id)}">Edit</button>
         <button class="btn btn-ghost btn-sm" data-action="del-product" data-id="${esc(p.id)}" style="color:var(--rose-700)">Delete</button>
       </td>
@@ -2033,42 +2291,98 @@ function renderProductsTable() {
   tbody.querySelectorAll('button[data-action]').forEach(btn => {
     btn.addEventListener('click', () => {
       if (btn.dataset.action === 'edit-product') openProductModal(btn.dataset.id);
+      else if (btn.dataset.action === 'receive-stock') receiveProductStock(btn.dataset.id);
       else if (btn.dataset.action === 'del-product') deleteProduct(btn.dataset.id);
     });
   });
 }
 
+function packageUnitRows(units) {
+  return (units || []).map((u, i) => `<div class="package-unit-row" data-unit-row style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:end;padding:8px;border:1px solid var(--border);border-radius:8px;margin-bottom:7px">
+    <div class="field"><label>Package name</label><input class="input" data-unit-name value="${esc(u.name || '')}" placeholder="Pack / Carton" /></div>
+    <div class="field"><label>Contains</label><input class="input" data-unit-factor type="number" min="2" step="1" value="${Number(u.factor) || 6}" /></div>
+    <div class="field"><label>Barcode</label><input class="input" data-unit-barcode value="${esc(u.barcode || '')}" placeholder="Optional" /></div>
+    <div class="field"><label>Retail $</label><input class="input" data-unit-retail type="number" min="0" step="0.01" value="${Number(u.retail) || 0}" /></div>
+    <div class="field"><label>Wholesale $</label><input class="input" data-unit-wholesale type="number" min="0" step="0.01" value="${Number(u.wholesale) || 0}" /></div>
+    <div class="field"><label>Cost $</label><input class="input" data-unit-cost type="number" min="0" step="0.01" value="${Number(u.cost) || 0}" /></div>
+    <button type="button" class="btn btn-ghost btn-sm" onclick="this.closest('[data-unit-row]').remove()" title="Remove package">✕</button>
+  </div>`).join('');
+}
+function addPackageUnitRow() {
+  const host = document.getElementById('pPackageUnits'); if (!host) return;
+  host.insertAdjacentHTML('beforeend', packageUnitRows([{ id: 'unit-' + uid(), name: 'Pack', factor: 6, barcode: '', retail: 0, wholesale: 0, cost: 0 }]));
+}
+function collectPackageUnits() {
+  return [...document.querySelectorAll('#pPackageUnits [data-unit-row]')].map(row => ({
+    id: row.dataset.unitId || ('unit-' + uid()), name: row.querySelector('[data-unit-name]').value.trim(),
+    factor: Math.max(1, parseInt(row.querySelector('[data-unit-factor]').value, 10) || 1),
+    barcode: row.querySelector('[data-unit-barcode]').value.trim(),
+    retail: Math.max(0, parseFloat(row.querySelector('[data-unit-retail]').value) || 0),
+    wholesale: Math.max(0, parseFloat(row.querySelector('[data-unit-wholesale]').value) || 0),
+    cost: Math.max(0, parseFloat(row.querySelector('[data-unit-cost]').value) || 0)
+  })).filter(u => u.name && u.factor > 1);
+}
 function openProductModal(id) {
   state.editingProductId = id || null;
-  const p = id ? state.products.find(x => x.id === id) : { sku: '', barcode: '', name: '', category: '', retail: 0, wholesale: 0, cost: 0, stock: 0, lowStock: 5 };
+  const p = id ? normalizeProductUnits(state.products.find(x => x.id === id) || {}) : { sku: '', barcode: '', name: '', category: '', retail: 0, wholesale: 0, cost: 0, stock: 0, lowStock: 5, baseUnit: 'Piece', units: [] };
   openModal(id ? 'Edit Product' : 'New Product', `
     <div class="grid grid-2">
       <div class="field"><label>SKU <span class="text-muted" style="text-transform:none;font-weight:500">(optional)</span></label><input class="input" id="pSku" value="${esc(p.sku)}" /></div>
       <div class="field"><label>Category</label><input class="input" id="pCat" value="${esc(p.category || '')}" /></div>
     </div>
     <div class="field">
-      <label>Barcode <span class="text-muted" style="text-transform:none;font-weight:500">(optional)</span></label>
-      <div class="row" style="gap:8px">
-        <input class="input" id="pBarcode" value="${esc(p.barcode || '')}" style="flex:1" oninput="checkBarcodeField()" />
-        <button class="btn btn-secondary" onclick="autoGenerateBarcode()">Generate</button>
-      </div>
-      <div class="helper-text" id="barcodeHelper">Optional. If set, must be unique.</div>
+      <label>Barcode <span class="text-muted" style="text-transform:none;font-weight:500">(base unit barcode)</span></label>
+      <div class="row" style="gap:8px"><input class="input" id="pBarcode" value="${esc(p.barcode || '')}" style="flex:1" oninput="checkBarcodeField()" /><button class="btn btn-secondary" onclick="autoGenerateBarcode()">Generate</button></div>
+      <div class="helper-text" id="barcodeHelper">Optional. All product and package barcodes must be unique.</div>
     </div>
     <div class="field"><label>Product Name *</label><input class="input" id="pName" value="${esc(p.name)}" /></div>
     <div class="grid grid-3">
-      <div class="field"><label>Retail (USD)</label><input class="input" id="pRetail" type="number" step="0.01" value="${p.retail}" /></div>
-      <div class="field"><label>Wholesale (USD)</label><input class="input" id="pWholesale" type="number" step="0.01" value="${p.wholesale}" /></div>
-      <div class="field"><label>Cost (USD)</label><input class="input" id="pCost" type="number" step="0.01" value="${p.cost}" /></div>
+      <div class="field"><label>Retail (USD / base unit)</label><input class="input" id="pRetail" type="number" min="0" step="0.01" value="${p.retail}" /></div>
+      <div class="field"><label>Wholesale (USD / base unit)</label><input class="input" id="pWholesale" type="number" min="0" step="0.01" value="${p.wholesale}" /></div>
+      <div class="field"><label>Cost (USD / base unit)</label><input class="input" id="pCost" type="number" min="0" step="0.01" value="${p.cost}" /></div>
     </div>
-    <div class="grid grid-2">
-      <div class="field"><label>Stock Quantity</label><input class="input" id="pStock" type="number" min="0" step="1" value="${p.stock}" /></div>
-      <div class="field"><label>Low Stock Threshold</label><input class="input" id="pLow" type="number" min="0" step="1" value="${p.lowStock}" /></div>
+    <div class="grid grid-3">
+      <div class="field"><label>Base Unit</label><input class="input" id="pBaseUnit" value="${esc(p.baseUnit || 'Piece')}" placeholder="Bottle, Piece, Kg" /></div>
+      <div class="field"><label>Stock Quantity (${esc(p.baseUnit || 'Piece')})</label><input class="input" id="pStock" type="number" min="0" step="0.001" value="${p.stock}" /></div>
+      <div class="field"><label>Low Stock Threshold</label><input class="input" id="pLow" type="number" min="0" step="0.001" value="${p.lowStock}" /></div>
     </div>
-    ${id ? `<div class="helper-text">Added: ${p.createdAt ? new Date(p.createdAt).toLocaleString() : 'Date not available for this older product'} · Initial quantity: ${p.initialStock ?? 'Not recorded for older products'}</div>` : '<div class="helper-text">The creation date and initial quantity will be saved in stock movement history.</div>'}
+    <div style="border-top:1px solid var(--border);padding-top:12px;margin-top:8px">
+      <div class="row" style="align-items:center;margin-bottom:8px"><strong>Units & Packaging</strong><span class="spacer"></span><button type="button" class="btn btn-secondary btn-sm" onclick="addPackageUnitRow()">+ Add package</button></div>
+      <div class="helper-text" style="margin-bottom:8px">Define how many base units each pack/carton contains. Each package can have its own barcode and retail/wholesale price. Inventory is always stored in the base unit.</div>
+      <div id="pPackageUnits">${packageUnitRows(p.units || [])}</div>
+    </div>
+    ${id ? `<div class="helper-text">Added: ${p.createdAt ? new Date(p.createdAt).toLocaleString() : 'Date not available for this older product'} · Initial quantity: ${p.initialStock ?? 'Not recorded for this older product'}</div>` : '<div class="helper-text">The creation date and initial quantity will be saved in stock movement history.</div>'}
   `, `
     <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
     <button class="btn btn-primary" onclick="saveProduct()">Save</button>
   `);
+}
+
+function receiveProductStock(productId) {
+  const p = state.products.find(x => x.id === productId); if (!p) return;
+  const units = productSellUnits(p);
+  openModal('Receive Stock — ' + p.name, `
+    <div class="helper-text" style="margin-bottom:10px">Current inventory: ${Number(p.stock) || 0} ${esc(p.baseUnit || 'units')}</div>
+    <div class="field"><label>Received as</label><select class="select" id="receiveUnit">${units.map(u => `<option value="${esc(u.id)}" data-factor="${u.factor}">${esc(u.name)} (${u.factor} ${esc(p.baseUnit || 'units')})</option>`).join('')}</select></div>
+    <div class="field"><label>Quantity received</label><input class="input" id="receiveQty" type="number" min="0.001" step="0.001" value="1" /></div>
+    <div class="field"><label>Reason / Supplier note</label><input class="input" id="receiveReason" value="Stock received" /></div>
+    <div class="helper-text" id="receivePreview">Stock will increase by ${units[0].factor} ${esc(p.baseUnit || 'units')}</div>
+  `, `<button class="btn btn-secondary" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="saveReceivedStock('${p.id}')">Add Stock</button>`);
+  const update = () => { const sel = document.getElementById('receiveUnit'); const factor = Number(sel.selectedOptions[0]?.dataset.factor || 1); const qty = Number(document.getElementById('receiveQty').value || 0); document.getElementById('receivePreview').textContent = `Stock will increase by ${qty * factor} ${p.baseUnit || 'units'}`; };
+  document.getElementById('receiveUnit').addEventListener('change', update); document.getElementById('receiveQty').addEventListener('input', update);
+}
+async function saveReceivedStock(productId) {
+  const p = state.products.find(x => x.id === productId); if (!p) return;
+  const unit = productSellUnits(p).find(u => u.id === document.getElementById('receiveUnit').value);
+  const qty = Number(document.getElementById('receiveQty').value); if (!unit || !Number.isFinite(qty) || qty <= 0) return toast('Enter a valid received quantity', 'error');
+  if (window.CASA_BACKEND_MODE && Number(unit.factor) !== 1) return toast('Receiving package quantities in cloud mode requires the matching Firebase stock-adjustment endpoint update first.', 'error');
+  const delta = qty * Number(unit.factor || 1); const before = Number(p.stock) || 0; p.stock = before + delta;
+  recordStockMovement(p, delta, `${document.getElementById('receiveReason').value.trim() || 'Stock received'} (${qty} ${unit.name})`, null, before);
+  if (window.CASA_BACKEND_MODE) {
+    try { await window.CasaBackend.saveProduct({ id: p.id, ...p }); }
+    catch (e) { p.stock = before; toast(e.message || 'Stock receipt failed', 'error'); return; }
+  } else syncDoc('products', p);
+  persist(); rebuildProductIndexes(); renderProductsTable(); renderProductGrid(); refreshDashboard(); renderStockHistory(); closeModal(); toast(`Added ${delta} ${p.baseUnit || 'units'} to stock`, 'success');
 }
 
 function checkBarcodeField() {
@@ -2107,16 +2421,22 @@ async function saveProduct() {
     retail: parseFloat(document.getElementById('pRetail').value) || 0,
     wholesale: parseFloat(document.getElementById('pWholesale').value) || 0,
     cost: parseFloat(document.getElementById('pCost').value) || 0,
-    stock: Math.max(0, parseInt(document.getElementById('pStock').value) || 0),
-    lowStock: Math.max(0, parseInt(document.getElementById('pLow').value) || 5)
+    stock: Math.max(0, parseFloat(document.getElementById('pStock').value) || 0),
+    lowStock: Math.max(0, parseFloat(document.getElementById('pLow').value) || 5),
+    baseUnit: document.getElementById('pBaseUnit').value.trim() || 'Piece',
+    units: collectPackageUnits()
   };
   if (!data.name) return toast('Product name required', 'error');
   if (!data.sku) data.sku = 'SKU-' + Date.now().toString().slice(-8);
   if (data.barcode && barcodeExists(data.barcode, id)) return toast('Barcode already in use', 'error');
+  const packageCodes = data.units.map(u => u.barcode).filter(Boolean);
+  if (new Set(packageCodes).size !== packageCodes.length) return toast('A package barcode is repeated', 'error');
+  for (const code of packageCodes) if (barcodeExists(code, id) || code === data.barcode) return toast('A package barcode is already used', 'error');
+  if (data.units.some(u => !u.name || u.factor <= 1)) return toast('Each package needs a name and a quantity greater than 1', 'error');
   if (window.CASA_BACKEND_MODE) {
     try {
       const result = await window.CasaBackend.saveProduct({ id: id || uid(), ...data });
-      const savedRemote = result.product;
+      const savedRemote = normalizeProductUnits(result.product);
       const existingIndex = state.products.findIndex(x => x.id === savedRemote.id);
       if (existingIndex >= 0) state.products[existingIndex] = savedRemote; else state.products.unshift(savedRemote);
       persist(); rebuildProductIndexes(); state.editingProductId = null;
@@ -2145,6 +2465,7 @@ async function saveProduct() {
     state.stockHistory.unshift(movement);
     syncDoc('stockHistory', movement);
   }
+  normalizeProductUnits(saved);
   persist(); syncDoc('products', saved);
   rebuildProductIndexes();
   state.editingProductId = null;
